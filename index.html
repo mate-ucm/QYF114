@@ -218,15 +218,17 @@ main{max-width:1100px;margin:0 auto;padding:20px 28px 40px}
 .unit[open]>summary .car{transform:rotate(90deg)}
 .list{padding:8px 20px 16px}
 /* Sesiones */
-.ses{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:12px 0;border-bottom:1px dashed var(--border)}
-.ses:last-child{border-bottom:none}
+.ses{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:12px 14px;margin:8px 0;border-radius:12px;background:#f0f5fb;border-left:4px solid #b9cde3}
+.ses.taller{background:#eff8f2;border-left-color:#a9d4b7}
+.ses.evaluacion{background:#fcf1f1;border-left-color:#e3b1b1}
+.ses.consulta{background:#f4f4f6;border-left-color:#c9cbd1}
 .when{text-align:center}
 .when .code{display:block;font-weight:700;border-radius:8px;padding:3px 0;color:#fff;background:var(--blue)}
 .when .date{display:block;font-size:.82rem;color:var(--muted);margin-top:3px}
 .ses.taller .code{background:var(--green)} .ses.evaluacion .code{background:var(--red)} .ses.consulta .code{background:#6b7280}
 .ses .title{font-weight:600;margin-bottom:6px}
 .ses .soon{display:inline-block;font-size:.78rem;color:var(--muted);background:#eef1f5;border-radius:20px;padding:2px 10px}
-.ses.hoy{background:linear-gradient(90deg,#fffbea,transparent);border-radius:10px}
+.ses.hoy{background:#fff8e1;border-left-color:#c8a84b;box-shadow:0 0 0 2px #e9d9a6 inset}
 .flag{font-size:.72rem;font-weight:700;border-radius:20px;padding:1px 8px;margin-left:8px;background:var(--gold);color:var(--dark);vertical-align:middle}
 /* Documentos */
 .docs{display:flex;flex-wrap:wrap;gap:8px}
