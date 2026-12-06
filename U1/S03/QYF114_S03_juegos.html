@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QYF 114 · Juegos · Sesión 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Source+Sans+3:wght@300;400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{
+  --ucm-blue:#1a3a5c; --ucm-gold:#c8a84b; --ucm-light:#e8eef4; --ucm-dark:#0d1f30;
+  --success:#2d6a4f; --success-light:#d8f3dc; --root-color:#8b1a1a; --root-light:#fdecea;
+  --warn:#7b3f00; --warn-light:#fff3e0; --violet:#5b2a86; --violet-light:#f1e9f8;
+  --text:#1a1a2e; --text-muted:#4a5568; --bg:#f7f9fc; --card:#fff; --border:#d1dbe8;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;font-family:'Source Sans 3',sans-serif;color:var(--text);background:var(--bg);line-height:1.55}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600;color:var(--ucm-blue)}
+
+/* ── Barra superior ── */
+.topbar{position:sticky;top:0;z-index:50;background:var(--ucm-dark);color:#fff;
+  display:flex;align-items:center;gap:.6rem;padding:.45rem 1rem;flex-wrap:wrap;
+  box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.brand{font-family:'Playfair Display',serif;color:var(--ucm-gold);font-size:1rem;margin-right:.4rem;white-space:nowrap}
+#mainNav{display:flex;gap:.3rem;flex-wrap:wrap;flex:1}
+#mainNav button{background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;
+  font:600 .8rem 'Source Sans 3',sans-serif;padding:.3rem .65rem;border-radius:6px;cursor:pointer}
+#mainNav button:hover{border-color:var(--ucm-gold)}
+#mainNav button.active{background:var(--ucm-gold);color:var(--ucm-dark);border-color:var(--ucm-gold)}
+#mainNav button .t{font-weight:300;opacity:.75;margin-left:.25rem}
+.tools{display:flex;gap:.4rem;align-items:center}
+.tools button{background:#24425f;border:none;color:#fff;border-radius:6px;padding:.3rem .6rem;cursor:pointer;font:600 .78rem 'Source Sans 3'}
+.tools button.on{background:var(--violet)}
+#clock{font-family:'JetBrains Mono',monospace;font-size:.85rem;background:#24425f;padding:.25rem .55rem;border-radius:6px;min-width:9.5rem;text-align:center}
+#clock.late{background:var(--root-color)}
+
+/* ── Banner ── */
+.banner{background:linear-gradient(120deg,var(--ucm-blue),#0f2a44);color:#fff;padding:1.6rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.banner .tag{color:var(--ucm-gold);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+.banner h1{color:#fff;margin:.2rem 0;font-size:2rem}
+.banner p{margin:0;opacity:.85}
+.header-graph svg{display:block}
+@media (max-width:700px){.header-graph{display:none}}
+
+/* ── Secciones ── */
+main{max-width:1180px;margin:0 auto;padding:1.2rem 1.4rem 3rem}
+.section{display:none;animation:fade .35s}
+.section.visible{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.mhead{display:flex;align-items:center;gap:.8rem;border-bottom:3px solid var(--ucm-gold);padding-bottom:.3rem;margin:.6rem 0 1rem}
+.mhead .badge{background:var(--ucm-blue);color:#fff;font:600 1rem 'Source Sans 3';padding:.15rem .6rem;border-radius:6px}
+.mhead h2{margin:0;font-size:1.7rem}
+.mhead .min{margin-left:auto;color:var(--text-muted);font-size:.9rem}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem 1.3rem;margin:1rem 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.card-title{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--ucm-blue);margin-bottom:.4rem}
+.def-box{background:var(--ucm-light);border-left:5px solid var(--ucm-blue);border-radius:8px;padding:.8rem 1.1rem;margin:.8rem 0}
+.theorem-box{background:var(--violet-light);border-left:5px solid var(--violet);border-radius:8px;padding:.8rem 1.1rem;margin:.8rem 0}
+.example-box{background:#fffbea;border-left:5px solid var(--ucm-gold);border-radius:8px;padding:.8rem 1.1rem;margin:.8rem 0}
+.example-box .lbl{font-weight:600;color:var(--warn);font-size:.85rem;letter-spacing:.05em}
+.result-box{background:var(--success-light);border-left:5px solid var(--success);border-radius:8px;padding:.6rem 1rem;margin:.6rem 0}
+.warn-box{background:var(--warn-light);border-left:5px solid #c76b00;border-radius:8px;padding:.7rem 1rem;margin:.8rem 0}
+.geo-box{background:linear-gradient(120deg,#e8f1f8,#e6f4ea);border:1px solid var(--border);border-radius:12px;padding:1rem 1.2rem;margin:1rem 0}
+.geo-box .emoji{font-size:1.8rem;margin-right:.4rem;vertical-align:middle}
+.math-block{background:#f2f5f9;border-radius:8px;padding:.5rem;margin:.6rem 0;text-align:center;overflow-x:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+@media (max-width:800px){.grid2,.grid3{grid-template-columns:1fr}}
+.calc-tag{display:inline-block;font-size:.72rem;font-weight:600;border-radius:20px;padding:.05rem .55rem;margin-left:.4rem;vertical-align:middle}
+.calc-no{background:var(--root-light);color:var(--root-color)}
+.calc-si{background:var(--success-light);color:var(--success)}
+
+/* Pasos revelables */
+.steps .step{display:none;background:#f4f6f9;border-left:4px solid var(--ucm-blue);border-radius:6px;padding:.45rem .9rem;margin:.4rem 0}
+.steps .step.shown{display:block;animation:fade .3s}
+.btnrow{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
+.btn{background:var(--ucm-blue);color:#fff;border:none;border-radius:8px;padding:.4rem .9rem;font:600 .85rem 'Source Sans 3';cursor:pointer}
+.btn.gold{background:var(--ucm-gold);color:var(--ucm-dark)}
+.btn.ghost{background:transparent;color:var(--ucm-blue);border:1px solid var(--ucm-blue)}
+.hidden-ans{display:none}
+.hidden-ans.visible{display:block;animation:fade .3s}
+
+/* Preguntas */
+.q{display:flex;gap:.8rem;align-items:flex-start;padding:.55rem .2rem;border-bottom:1px dashed var(--border)}
+.q:last-child{border-bottom:none}
+.q .n{background:var(--ucm-blue);color:#fff;font-weight:600;border-radius:50%;min-width:2rem;height:2rem;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.q .body{flex:1}
+.q .ans{color:var(--success);font-weight:600;display:none;margin-top:.2rem}
+.q .ans.visible{display:block}
+
+/* Control */
+.check{border:2px solid var(--violet);border-radius:12px;padding:.8rem 1.1rem;margin:1rem 0;background:#fff}
+.check .head{color:var(--violet);font-weight:600;letter-spacing:.05em;font-size:.85rem}
+
+/* Notas docente */
+.explora{background:#fdf8e8;border-left:6px solid var(--ucm-gold);border-radius:10px;padding:.8rem 1.1rem;margin:.8rem 0}
+.explora .lbl{font:700 .78rem 'Source Sans 3';letter-spacing:.08em;color:#92400e}
+.exgrid{display:grid;grid-template-columns:repeat(11,1fr);gap:.35rem;margin:.6rem 0}
+.exgrid button{border:2px solid var(--ucm-gold);background:#fff;border-radius:8px;padding:.35rem 0;cursor:pointer;font:600 1rem 'JetBrains Mono',monospace;color:var(--ucm-dark)}
+.exgrid button .d{display:block;font-size:.7rem;min-height:1.1rem;color:#475569}
+.exgrid button.fin{background:#d8f3dc;border-color:#2d6a4f}.exgrid button.per{background:#fdecea;border-color:#8b1a1a}
+.nota{display:none;border:2px dashed var(--violet);background:var(--violet-light);border-radius:10px;padding:.6rem 1rem;margin:1rem 0;font-size:.85rem}
+body.notas .nota{display:block}
+.nota b.h{color:var(--violet);letter-spacing:.06em;font-size:.75rem;display:block}
+
+/* Tabla */
+table.t{border-collapse:collapse;margin:.6rem auto;min-width:60%}
+table.t th{background:var(--ucm-blue);color:#fff;padding:.35rem .8rem;font-weight:600}
+table.t td{border-bottom:1px solid var(--border);padding:.35rem .8rem;text-align:center}
+table.t td.x{color:var(--success);font-weight:700;opacity:0;transition:opacity .3s}
+table.t.solved td.x{opacity:1}
+
+/* Herramienta */
+.tool{background:var(--ucm-dark);color:#fff;border-radius:12px;padding:1rem 1.2rem;margin:1rem 0}
+.tool h3{color:var(--ucm-gold);margin:.1rem 0 .6rem;font-size:1.15rem}
+.tool label{font-size:.85rem;opacity:.85}
+.tool input{font:600 1rem 'JetBrains Mono',monospace;width:6.5rem;padding:.3rem .4rem;border-radius:6px;border:none;margin:0 .2rem}
+.tool .out{background:#fff;color:var(--text);border-radius:8px;padding:.6rem .9rem;margin-top:.7rem;min-height:2.4rem}
+.tool .tabs button{background:#24425f;color:#fff;border:none;border-radius:6px;padding:.3rem .7rem;margin-right:.3rem;cursor:pointer;font:600 .8rem 'Source Sans 3'}
+.tool .tabs button.active{background:var(--ucm-gold);color:var(--ucm-dark)}
+
+/* Errores */
+.err{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.5rem 0}
+.err .bad{background:var(--root-light);border-left:4px solid var(--root-color);border-radius:6px;padding:.4rem .8rem}
+.err .good{background:var(--success-light);border-left:4px solid var(--success);border-radius:6px;padding:.4rem .8rem}
+
+/* Mapa */
+.mapa svg{width:100%;height:auto}
+.top-link{display:block;text-align:right;margin-top:1.5rem}
+.top-link a{color:var(--ucm-blue);font-size:.85rem;cursor:pointer;text-decoration:underline}
+footer{text-align:center;color:var(--text-muted);font-size:.8rem;padding:1.2rem;border-top:1px solid var(--border)}
+.big{font-size:1.25rem}
+
+/* ══ Juegos ══ */
+.game{background:#fff;border:3px solid var(--ucm-gold);border-radius:16px;padding:1rem 1.2rem;margin:1.2rem 0;box-shadow:0 4px 14px rgba(200,168,75,.18)}
+.game-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:.6rem}
+.game-head h3{margin:0;font-size:1.3rem}
+.game-head h3 .z{color:var(--ucm-gold)}
+.score{font-family:'JetBrains Mono',monospace;background:var(--ucm-dark);color:#fff;border-radius:8px;padding:.25rem .7rem;font-size:.9rem}
+.gmsg{min-height:1.8rem;margin:.5rem 0;font-weight:600;font-size:1.05rem}
+.gmsg.ok{color:var(--success)} .gmsg.bad{color:var(--root-color)}
+.final{background:var(--ucm-dark);color:#fff;border-radius:12px;padding:1rem;text-align:center;font-size:1.2rem;margin-top:.6rem}
+.final b{color:var(--ucm-gold)}
+/* Clasificador */
+.pool{min-height:70px;background:#f4f6f9;border-radius:12px;padding:.5rem;text-align:center}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:4.8rem;min-height:2.8rem;padding:.3rem .7rem;margin:.25rem;
+  border-radius:10px;background:var(--ucm-light);border:2px solid var(--ucm-blue);cursor:grab;font-size:1.15rem;user-select:none;transition:transform .15s}
+.chip:hover{transform:translateY(-2px)}
+.chip.sel{outline:4px solid var(--ucm-gold);transform:scale(1.07)}
+.chip.ok{background:var(--success-light);border-color:var(--success);cursor:default}
+.chip.shake{animation:shake .45s;background:var(--root-light);border-color:var(--root-color)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.bins{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin-top:.8rem}
+@media (max-width:800px){.bins{grid-template-columns:1fr 1fr}}
+.bin{min-height:170px;border:3px dashed;border-radius:14px;padding:.4rem;text-align:center;cursor:pointer;transition:background .2s}
+.bin .bt{font-weight:700;font-size:1.05rem;margin-bottom:.3rem}
+.bin .bs{font-size:.78rem;opacity:.8;display:block;font-weight:400}
+.bin.over{background:#fffbea}
+.bin.bN{border-color:#5b2a86;color:#5b2a86}.bin.bZ{border-color:#b46414;color:#b46414}
+.bin.bQ{border-color:#2d6a4f;color:#2d6a4f}.bin.bI{border-color:#8b1a1a;color:#8b1a1a}
+.bin .chip{cursor:default;color:var(--text)}
+/* Memorice */
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem}
+@media (max-width:700px){.mem-grid{grid-template-columns:repeat(3,1fr)}}
+.mcard{height:100px;perspective:700px;cursor:pointer}
+.mcard .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.mcard.flip .inner,.mcard.done .inner{transform:rotateY(180deg)}
+.mcard .fc,.mcard .bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.mcard .bk{background:linear-gradient(135deg,var(--ucm-blue),var(--ucm-dark));color:var(--ucm-gold);font:600 2rem 'Playfair Display',serif}
+.mcard .fc{background:#fff;border:3px solid var(--ucm-blue);transform:rotateY(180deg);font-size:1.35rem}
+.mcard.done .fc{background:var(--success-light);border-color:var(--success)}
+.mcard.wrong .fc{background:var(--root-light);border-color:var(--root-color)}
+/* Relámpago */
+.vf-stmt{font-size:1.9rem;text-align:center;padding:1.2rem .5rem;min-height:5.5rem}
+.vf-bar{height:12px;background:#e5e9f0;border-radius:6px;overflow:hidden}
+.vf-bar div{height:100%;background:var(--ucm-gold);width:100%;transition:width .1s linear}
+.vf-btns{display:flex;gap:1rem;justify-content:center;margin:1rem 0}
+.vf-btns button{font:700 1.4rem 'Source Sans 3';border:none;border-radius:14px;padding:.7rem 2.6rem;cursor:pointer;color:#fff}
+.vf-btns .v{background:var(--success)} .vf-btns .f{background:var(--root-color)}
+.vf-btns button:disabled{opacity:.35;cursor:default}
+.vf-exp{text-align:center;font-size:1.1rem;min-height:2.4rem}
+.vf-dots{display:flex;gap:.35rem;justify-content:center;margin-top:.5rem}
+.vf-dots span{width:16px;height:16px;border-radius:50%;background:#d1dbe8}
+.vf-dots span.ok{background:var(--success)} .vf-dots span.bad{background:var(--root-color)} .vf-dots span.cur{outline:3px solid var(--ucm-gold)}
+</style>
+</head>
+<body>
+<header class="banner"><div class="header-text"><div class="tag">Matemáticas I · QYF 114 · Unidad I · Sesión 3</div><h1>Juegos para practicar · Sesión 3</h1><p>Expresiones algebraicas, factorización y ecuaciones.</p></div></header>
+<main>
+<section class="section visible">
+<div class="game" id="gA">
+    <div class="game-head">
+      <h3><span class="z">⚡</span> Relámpago: ¿Verdadero o falso?</h3>
+      <span class="score" id="gAscore">Puntaje 0 / 8</span>
+    </div>
+    <p style="margin:.2rem 0">8 afirmaciones, <b>15 segundos</b> cada una, <b>sin calculadora</b>. Respondan antes de que se acabe la barra.</p>
+    <div class="vf-bar"><div id="gAbar"></div></div>
+    <div class="vf-stmt" id="gAstmt">Presiona <b>Comenzar</b></div>
+    <div class="vf-btns"><button class="v" id="gAv" onclick="vfAns('gA',true)" disabled>✔ Verdadero</button><button class="f" id="gAf" onclick="vfAns('gA',false)" disabled>✗ Falso</button></div>
+    <div class="vf-exp" id="gAexp"></div>
+    <div class="vf-dots" id="gAdots"></div>
+    <div class="btnrow" style="justify-content:center"><button class="btn gold" id="gAgo" onclick="vfStart('gA')">▶ Comenzar</button><button class="btn" id="gAnext" onclick="vfNext('gA')" style="display:none">Siguiente ▶</button></div>
+    <div id="gAfinal"></div>
+  </div>
+<div class="game" id="g2">
+    <div class="game-head">
+      <h3><span class="z">⚡</span> Memorice: expresión ↔ factorización</h3>
+      <span class="score" id="g2score">Parejas 0/6 · Intentos 0</span>
+    </div>
+    <p style="margin:.2rem 0">Da vuelta dos cartas: si la <b>expresión</b> y su <b>factorización</b> coinciden, quedan descubiertas.</p>
+    <div class="mem-grid" id="g2grid"></div>
+    <div class="gmsg" id="g2msg"></div>
+    <div class="btnrow"><button class="btn gold" onclick="g2Init()">↺ Nueva partida</button></div>
+  </div>
+<div class="game" id="gC">
+    <div class="game-head">
+      <h3><span class="z">⚡</span> ¿Dónde está el error?</h3>
+      <span class="score" id="gCscore">Encontrados 0 / 4</span>
+    </div>
+    <p style="margin:.2rem 0">Cada desarrollo tiene <b>un</b> paso incorrecto. Hagan clic en el paso que está mal.</p>
+    <div id="gCbox"></div>
+    <div class="btnrow"><button class="btn gold" onclick="gCInit()">↺ Reiniciar</button></div>
+  </div>
+<div class="card" style="text-align:center;color:var(--text-muted)">Juegos para practicar. Si te equivocas, lee la explicación y vuelve a jugar: cada partida cambia el orden.</div>
+</section>
+</main>
+<footer>Matemáticas I · QYF 114 · Universidad Católica del Maule · Depto. de Matemática, Física y Estadística</footer>
+<script>
+function typeset(el){if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise(el?[el]:undefined)}
+function fmt(s){s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ── M3: el truco del cálculo mental ── */
+function truco(){
+  const out=document.getElementById('tout');
+  const a=parseInt(document.getElementById('ta').value), b=parseInt(document.getElementById('tb').value);
+  if(isNaN(a)||isNaN(b)){out.textContent='Ingresa dos enteros.';return}
+  if((a+b)%2!==0){out.innerHTML='<b style="color:#8b1a1a">'+a+' y '+b+' no tienen un entero justo en el medio.</b> El truco funciona igual con \\(n=\\tfrac{a+b}{2}\\), pero ya no es tan “mental”.';typeset(out);return}
+  const n=(a+b)/2, d=Math.abs(a-b)/2;
+  out.innerHTML=`\\(${a}\\cdot${b}=(${n}+${d})(${n}-${d})=${n}^2-${d}^2=${n*n}-${d*d}=\\boxed{${a*b}}\\)`;
+  typeset(out);
+}
+
+/* ── M5: verificador de ecuaciones cuadráticas ── */
+function nfmt(x,d=4){return Number(x.toFixed(d)).toLocaleString('es-CL',{maximumFractionDigits:d})}
+function cuadratica(){
+  const out=document.getElementById('qout');
+  const g=id=>parseFloat(document.getElementById(id).value.replace(',','.'));
+  const a=g('qa'),b=g('qb'),c=g('qc');
+  if([a,b,c].some(isNaN)){out.textContent='Ingresa a, b y c.';return}
+  if(a===0){out.innerHTML='Con \\(a=0\\) no es cuadrática: \\('+nfmt(b)+'x+'+nfmt(c)+'=0\\).';typeset(out);return}
+  const D=b*b-4*a*c;
+  let h=`\\(\\Delta=b^2-4ac=${nfmt(D)}\\)`;
+  if(D<0) h+=' &nbsp; → <b>no hay soluciones reales</b>.';
+  else if(D===0) h+=` &nbsp; → una solución: \\(x=${nfmt(-b/(2*a))}\\)`;
+  else{const r=Math.sqrt(D);h+=` &nbsp; → \\(x=\\dfrac{${nfmt(-b)}\\pm\\sqrt{${nfmt(D)}}}{${nfmt(2*a)}}\\): \\(\\;x_1\\approx${nfmt((-b+r)/(2*a))},\\;x_2\\approx${nfmt((-b-r)/(2*a))}\\)`;}
+  out.innerHTML=h; typeset(out);
+}
+
+/* ── Juego A: V/F relámpago (potencias y raíces) ── */
+const VF={gA:[
+  {s:'(x+3)^2=x^2+9',v:false,e:'Falta el doble producto: \\((x+3)^2=x^2+6x+9\\). Prueben con \\(x=1\\): \\(16\\neq10\\).'},
+  {s:'(x+4)(x-4)=x^2-16',v:true,e:'Suma por diferencia: \\(x^2-4^2\\).'},
+  {s:'(2x)^2=2x^2',v:false,e:'\\((2x)^2=4x^2\\): el cuadrado afecta también al 2.'},
+  {s:'(x-1)^2=x^2-2x+1',v:true,e:'Cuadrado de un binomio: \\(x^2-2\\cdot x\\cdot1+1^2\\).'},
+  {s:'(x+2)(x+3)=x^2+5x+6',v:true,e:'\\(2+3=5\\) y \\(2\\cdot3=6\\).'},
+  {s:'-3^2=9',v:false,e:'\\(-3^2=-(3^2)=-9\\). En cambio \\((-3)^2=9\\).'},
+  {s:'(a-b)^2=a^2-b^2',v:false,e:'\\((a-b)^2=a^2-2ab+b^2\\). Con \\(a=3,b=1\\): \\(4\\neq8\\).'},
+  {s:'x(x+5)=x^2+5x',v:true,e:'Propiedad distributiva.'}
+]};
+const VFT=15, vs={};
+function vfDots(g){const d=document.getElementById(g+'dots');d.innerHTML='';const st=vs[g];
+  for(let k=0;k<VF[g].length;k++){const s=document.createElement('span');
+    if(st.res[k]===true)s.className='ok';else if(st.res[k]===false)s.className='bad';else if(k===st.i)s.className='cur';d.appendChild(s)}}
+function vfStart(g){
+  vs[g]={i:-1,pts:0,int:null,t:0,order:shuffle([...VF[g].keys()]),res:[]};
+  document.getElementById(g+'go').style.display='none'; document.getElementById(g+'final').innerHTML='';
+  document.getElementById(g+'score').textContent=`Puntaje 0 / ${VF[g].length}`; vfNext(g);
+}
+function vfNext(g){
+  const st=vs[g]; st.i++; document.getElementById(g+'next').style.display='none'; document.getElementById(g+'exp').innerHTML='';
+  if(st.i>=VF[g].length) return vfEnd(g);
+  const it=VF[g][st.order[st.i]], el=document.getElementById(g+'stmt');
+  el.innerHTML='\\('+it.s+'\\)'; typeset(el);
+  [g+'v',g+'f'].forEach(id=>document.getElementById(id).disabled=false);
+  st.t=Date.now(); clearInterval(st.int); vfDots(g);
+  st.int=setInterval(()=>{const r=1-(Date.now()-st.t)/(VFT*1000);
+    document.getElementById(g+'bar').style.width=Math.max(0,r*100)+'%';
+    if(r<=0) vfAns(g,null);},100);
+}
+function vfAns(g,v){
+  const st=vs[g]; clearInterval(st.int); [g+'v',g+'f'].forEach(id=>document.getElementById(id).disabled=true);
+  const it=VF[g][st.order[st.i]], ok=(v===it.v), ex=document.getElementById(g+'exp');
+  st.res[st.i]=ok; if(ok) st.pts++;
+  ex.innerHTML=(v===null?'<b style="color:var(--root-color)">⏰ ¡Se acabó el tiempo!</b> ':(ok?'<b style="color:var(--success)">✔ ¡Bien!</b> ':'<b style="color:var(--root-color)">✗ No.</b> '))+
+    'Es <b>'+(it.v?'verdadero':'falso')+'</b>: '+it.e;
+  typeset(ex); document.getElementById(g+'score').textContent=`Puntaje ${st.pts} / ${VF[g].length}`; vfDots(g);
+  const nx=document.getElementById(g+'next'); nx.style.display='inline-block'; nx.textContent=st.i===VF[g].length-1?'Ver resultado ▶':'Siguiente ▶';
+}
+function vfEnd(g){
+  const st=vs[g], n=VF[g].length;
+  document.getElementById(g+'stmt').innerHTML='¡Fin del desafío!'; document.getElementById(g+'bar').style.width='0%';
+  const m=st.pts>=n-1?'¡Excelente!':st.pts>=n/2?'¡Bien! Revisemos las que fallamos.':'Hay que reforzar: volvamos a las definiciones.';
+  document.getElementById(g+'final').innerHTML=`<div class="final">Puntaje del curso: <b>${st.pts} / ${n}</b><br>${m}</div>`;
+  const b=document.getElementById(g+'go'); b.style.display='inline-block'; b.textContent='↺ Jugar de nuevo';
+}
+
+/* ── Juego B: memorice logaritmo ↔ valor ── */
+const G2=[['x^2-9','(x-3)(x+3)'],['x^2+5x+6','(x+2)(x+3)'],['x^2-6x+9','(x-3)^2'],['4x^2-2x','2x(2x-1)'],['x^2-x-6','(x-3)(x+2)'],['x^3-x','x(x-1)(x+1)']];
+let g2={open:[],lock:false,pairs:0,tries:0};
+function g2Score(){document.getElementById('g2score').textContent=`Parejas ${g2.pairs}/${G2.length} · Intentos ${g2.tries}`}
+function g2Init(){
+  g2={open:[],lock:false,pairs:0,tries:0};
+  const cards=[]; G2.forEach((p,k)=>{cards.push({k,t:p[0]});cards.push({k,t:p[1]})});
+  const grid=document.getElementById('g2grid'); grid.innerHTML='';
+  shuffle(cards).forEach(c=>{
+    const d=document.createElement('div'); d.className='mcard'; d.dataset.k=c.k;
+    d.innerHTML='<div class="inner"><div class="bk">?</div><div class="fc">\\('+c.t+'\\)</div></div>';
+    d.addEventListener('click',()=>g2Flip(d)); grid.appendChild(d);
+  });
+  document.getElementById('g2msg').textContent=''; g2Score(); typeset(grid);
+}
+function g2Flip(d){
+  if(g2.lock||d.classList.contains('flip')||d.classList.contains('done')) return;
+  d.classList.add('flip'); g2.open.push(d);
+  if(g2.open.length<2) return;
+  g2.tries++; const [a,b]=g2.open; const msg=document.getElementById('g2msg');
+  if(a.dataset.k===b.dataset.k){
+    a.classList.add('done'); b.classList.add('done'); g2.open=[]; g2.pairs++;
+    msg.className='gmsg ok'; msg.textContent='✔ ¡Pareja!';
+    if(g2.pairs===G2.length){msg.innerHTML=`🏆 ¡Memorice completo en ${g2.tries} intentos!`+(g2.tries<=9?' Excelente.':'')}
+  } else {
+    g2.lock=true; a.classList.add('wrong'); b.classList.add('wrong'); msg.className='gmsg bad'; msg.textContent='✗ No coinciden.';
+    setTimeout(()=>{a.classList.remove('flip','wrong');b.classList.remove('flip','wrong');g2.open=[];g2.lock=false},1100);
+  }
+  g2Score();
+}
+
+/* ── Juego C: ¿dónde está el error? ── */
+const GC=[
+  {t:'Resolver \\(x^2=5x\\)',
+   p:['x^2=5x','\\dfrac{x^2}{x}=\\dfrac{5x}{x}','x=5'],bad:1,
+   e:'Dividir por \\(x\\) pierde la solución \\(x=0\\). Correcto: \\(x(x-5)=0\\Rightarrow x=0\\) o \\(x=5\\).'},
+  {t:'Simplificar \\(\\dfrac{x^2+4}{x+2}\\)',
+   p:['\\dfrac{x^2+4}{x+2}','=\\dfrac{(x+2)(x+2)}{x+2}','=x+2'],bad:1,
+   e:'\\((x+2)^2=x^2+4x+4\\neq x^2+4\\). La expresión \\(x^2+4\\) no se factoriza en los reales, así que no se simplifica.'},
+  {t:'Resolver \\(\\sqrt{x+2}=x\\)',
+   p:['x+2=x^2','(x-2)(x+1)=0','x=2\\;\\text{o}\\;x=-1'],bad:2,
+   e:'Falta verificar: \\(x=-1\\) da \\(\\sqrt1=1\\neq-1\\). La única solución es \\(x=2\\).'},
+  {t:'Resolver \\(\\dfrac{x+3}{3}=4\\)',
+   p:['\\dfrac{x+3}{3}=4','x+1=4','x=3'],bad:1,
+   e:'No se cancela el 3 de un sumando. Correcto: \\(x+3=12\\Rightarrow x=9\\).'}
+];
+let gC={ok:0,done:[]};
+function gCInit(){
+  gC={ok:0,done:[]}; const box=document.getElementById('gCbox'); box.innerHTML='';
+  GC.forEach((it,i)=>{
+    const d=document.createElement('div'); d.className='card'; d.style.margin='.5rem 0';
+    d.innerHTML=`<b>${i+1}.</b> ${it.t}<div class="errsteps" style="display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0"></div><div class="gmsg"></div>`;
+    const st=d.querySelector('.errsteps');
+    it.p.forEach((s,k)=>{const b=document.createElement('button');b.className='btn ghost';b.style.fontSize='1.05rem';
+      b.innerHTML='\\('+s+'\\)';b.onclick=()=>gCPick(i,k,d);st.appendChild(b)});
+    box.appendChild(d);
+  });
+  document.getElementById('gCscore').textContent='Encontrados 0 / '+GC.length; typeset(box);
+}
+function gCPick(i,k,d){
+  if(gC.done[i]) return; const it=GC[i], m=d.querySelector('.gmsg'), bs=d.querySelectorAll('.errsteps button');
+  if(k===it.bad){gC.done[i]=true;gC.ok++;bs[k].style.background='#fdecea';bs[k].style.borderColor='#8b1a1a';
+    m.className='gmsg ok';m.innerHTML='✔ ¡Ese es el error! '+it.e;}
+  else{bs[k].style.background='#d8f3dc';m.className='gmsg bad';m.innerHTML='✗ Ese paso está bien. Busquen otro.';}
+  document.getElementById('gCscore').textContent=`Encontrados ${gC.ok} / ${GC.length}`; typeset(m);
+}
+
+g2Init(); gCInit();
+
+</script>
+</body></html>
