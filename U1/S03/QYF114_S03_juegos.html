@@ -107,6 +107,11 @@ main{max-width:1180px;margin:0 auto;padding:1.2rem 1.4rem 3rem}
 .exgrid button{border:2px solid var(--ucm-gold);background:#fff;border-radius:8px;padding:.35rem 0;cursor:pointer;font:600 1rem 'JetBrains Mono',monospace;color:var(--ucm-dark)}
 .exgrid button .d{display:block;font-size:.7rem;min-height:1.1rem;color:#475569}
 .exgrid button.fin{background:#d8f3dc;border-color:#2d6a4f}.exgrid button.per{background:#fdecea;border-color:#8b1a1a}
+.rv{margin-top:.8rem;text-align:left;background:#fff;border:1px solid var(--border);border-radius:12px;padding:.8rem 1rem}
+.rv h4{margin:0 0 .4rem;font-family:'Playfair Display',serif;color:var(--ucm-blue)}
+.rv ol{margin:0;padding-left:1.3rem}.rv li{margin:.45rem 0;padding:.4rem .6rem;border-radius:8px}
+.rv li.rv-ok{background:#eef8f1}.rv li.rv-bad{background:#fdf0f0}
+.rv .rv-s{font-size:1.05rem}.rv .rv-a{font-size:.9rem;color:var(--text-muted)}.rv .rv-e{font-size:.92rem}
 .nota{display:none;border:2px dashed var(--violet);background:var(--violet-light);border-radius:10px;padding:.6rem 1rem;margin:1rem 0;font-size:.85rem}
 body.notas .nota{display:block}
 .nota b.h{color:var(--violet);letter-spacing:.06em;font-size:.75rem;display:block}
@@ -281,7 +286,7 @@ function vfDots(g){const d=document.getElementById(g+'dots');d.innerHTML='';cons
   for(let k=0;k<VF[g].length;k++){const s=document.createElement('span');
     if(st.res[k]===true)s.className='ok';else if(st.res[k]===false)s.className='bad';else if(k===st.i)s.className='cur';d.appendChild(s)}}
 function vfStart(g){
-  vs[g]={i:-1,pts:0,int:null,t:0,order:shuffle([...VF[g].keys()]),res:[]};
+  vs[g]={i:-1,pts:0,int:null,t:0,order:shuffle([...VF[g].keys()]),res:[],ans:[]};
   document.getElementById(g+'go').style.display='none'; document.getElementById(g+'final').innerHTML='';
   document.getElementById(g+'score').textContent=`Puntaje 0 / ${VF[g].length}`; vfNext(g);
 }
@@ -299,17 +304,25 @@ function vfNext(g){
 function vfAns(g,v){
   const st=vs[g]; clearInterval(st.int); [g+'v',g+'f'].forEach(id=>document.getElementById(id).disabled=true);
   const it=VF[g][st.order[st.i]], ok=(v===it.v), ex=document.getElementById(g+'exp');
-  st.res[st.i]=ok; if(ok) st.pts++;
+  st.res[st.i]=ok; st.ans[st.i]=v; if(ok) st.pts++;
   ex.innerHTML=(v===null?'<b style="color:var(--root-color)">⏰ ¡Se acabó el tiempo!</b> ':(ok?'<b style="color:var(--success)">✔ ¡Bien!</b> ':'<b style="color:var(--root-color)">✗ No.</b> '))+
     'Es <b>'+(it.v?'verdadero':'falso')+'</b>: '+it.e;
   typeset(ex); document.getElementById(g+'score').textContent=`Puntaje ${st.pts} / ${VF[g].length}`; vfDots(g);
   const nx=document.getElementById(g+'next'); nx.style.display='inline-block'; nx.textContent=st.i===VF[g].length-1?'Ver resultado ▶':'Siguiente ▶';
 }
+
+function vfReview(items, order, res, ans){
+  const rows=order.map((k,i)=>{const it=items[k], ok=res[i], a=ans[i];
+    const tu=a===null||a===undefined?'⏰ sin respuesta':(a?'Verdadero':'Falso');
+    return `<li class="${ok?'rv-ok':'rv-bad'}"><div class="rv-s">${ok?'✔':'✗'} \\(${it.s}\\)</div>`+
+      `<div class="rv-a">Respuesta correcta: <b>${it.v?'Verdadero':'Falso'}</b> · Tu respuesta: ${tu}</div><div class="rv-e">${it.e}</div></li>`}).join('');
+  return `<div class="rv"><h4>Revisión de las respuestas</h4><ol>${rows}</ol></div>`;
+}
 function vfEnd(g){
   const st=vs[g], n=VF[g].length;
   document.getElementById(g+'stmt').innerHTML='¡Fin del desafío!'; document.getElementById(g+'bar').style.width='0%';
-  const m=st.pts>=n-1?'¡Excelente!':st.pts>=n/2?'¡Bien! Revisemos las que fallamos.':'Hay que reforzar: volvamos a las definiciones.';
-  document.getElementById(g+'final').innerHTML=`<div class="final">Puntaje del curso: <b>${st.pts} / ${n}</b><br>${m}</div>`;
+  const m=st.pts>=n-1?'¡Excelente!':st.pts>=n/2?'¡Bien! Revisa abajo las que fallaste.':'Hay que reforzar: volvamos a las definiciones.';
+  const fin=document.getElementById(g+'final'); fin.innerHTML=`<div class="final">Tu puntaje: <b>${st.pts} / ${n}</b><br>${m}</div>`+vfReview(VF[g],st.order,st.res,st.ans); typeset(fin);
   const b=document.getElementById(g+'go'); b.style.display='inline-block'; b.textContent='↺ Jugar de nuevo';
 }
 
