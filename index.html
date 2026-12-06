@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
+<html lang="es"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Matemáticas I · QYF 114 · Material del curso</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Source+Sans+3:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
 
 <!--
 ╔══════════════════════════════════════════════════════════════════════╗
@@ -32,7 +31,7 @@
     "codigo": "QYF 114",
     "curso": "Matemáticas I",
     "carrera": "Química y Farmacia",
-    "vista": "docente"
+    "vista": "estudiante"
   },
   "general": [
     {
@@ -49,12 +48,6 @@
       "tipo": "esquema",
       "titulo": "¿Cómo se organiza cada sesión? (imagen)",
       "archivo": "General/esquema_sesion_QYF114.png"
-    },
-    {
-      "tipo": "esquema",
-      "titulo": "Esquema editable (HTML)",
-      "archivo": "General/esquema_sesion_QYF114.html",
-      "docente": true
     }
   ],
   "unidades": [
@@ -77,42 +70,6 @@
               "tipo": "apunte",
               "titulo": "Programa y sistema de evaluación (resumen)",
               "archivo": "General/QYF114_S00_programa_evaluacion.pdf"
-            },
-            {
-              "tipo": "presentacion",
-              "titulo": "Presentación de la sesión",
-              "archivo": "U1/S00/QYF114_S00_presentacion.html",
-              "docente": true
-            },
-            {
-              "tipo": "evaluacion",
-              "titulo": "Diagnóstico en papel",
-              "archivo": "U1/S00/QYF114_S00_diagnostico.pdf",
-              "docente": true
-            },
-            {
-              "tipo": "pauta",
-              "titulo": "Pauta del diagnóstico",
-              "archivo": "U1/S00/QYF114_S00_diagnostico_PAUTA.pdf",
-              "docente": true
-            },
-            {
-              "tipo": "docente",
-              "titulo": "Panel de resultados del diagnóstico",
-              "archivo": "U1/S00/QYF114_S00_panel_diagnostico.html",
-              "docente": true
-            },
-            {
-              "tipo": "latex",
-              "titulo": "Fuentes del diagnóstico (leer LEEME)",
-              "archivo": "U1/S00/fuentes/LEEME.txt",
-              "docente": true
-            },
-            {
-              "tipo": "docente",
-              "titulo": "Guía: recibir resultados en Google Sheets",
-              "archivo": "U1/S00/fuentes/GUIA_planilla_Google.txt",
-              "docente": true
             }
           ]
         },
@@ -126,24 +83,6 @@
               "tipo": "apunte",
               "titulo": "Apunte de la sesión",
               "archivo": "U1/S01/QYF114_S01_numeros_racionales_reales.pdf"
-            },
-            {
-              "tipo": "presentacion",
-              "titulo": "Presentación de la clase (con juegos)",
-              "archivo": "U1/S01/QYF114_S01_presentacion.html",
-              "docente": true
-            },
-            {
-              "tipo": "docente",
-              "titulo": "Versión docente del apunte",
-              "archivo": "U1/S01/QYF114_S01_DOCENTE.pdf",
-              "docente": true
-            },
-            {
-              "tipo": "latex",
-              "titulo": "Fuente LaTeX del apunte",
-              "archivo": "U1/S01/QYF114_S01_numeros_racionales_reales.tex",
-              "docente": true
             }
           ]
         },
@@ -162,18 +101,6 @@
               "tipo": "tgi",
               "titulo": "TGI: ingreso de respuestas del grupo",
               "archivo": "U1/T01/QYF114_TGI_Taller1_racionales.html"
-            },
-            {
-              "tipo": "pauta",
-              "titulo": "Pauta de desarrollo",
-              "archivo": "U1/T01/QYF114_Taller1_PAUTA.pdf",
-              "docente": true
-            },
-            {
-              "tipo": "latex",
-              "titulo": "Fuente LaTeX del taller",
-              "archivo": "U1/T01/QYF114_Taller1_racionales.tex",
-              "docente": true
             }
           ]
         },
@@ -181,13 +108,32 @@
           "n": "S2",
           "clase": "sesion",
           "fecha": "",
-          "titulo": "Radicales y potencias con exponentes racionales. Logaritmos: definición y propiedades"
+          "titulo": "Radicales y potencias con exponentes racionales. Logaritmos: definición y propiedades",
+          "docs": [
+            {
+              "tipo": "apunte",
+              "titulo": "Apunte de la sesión",
+              "archivo": "U1/S02/QYF114_S02_potencias_logaritmos.pdf"
+            }
+          ]
         },
         {
           "n": "T2",
           "clase": "taller",
           "fecha": "",
-          "titulo": "Taller 2"
+          "titulo": "Taller 2: potencias, radicales y logaritmos",
+          "docs": [
+            {
+              "tipo": "taller",
+              "titulo": "Enunciado del taller",
+              "archivo": "U1/T02/QYF114_Taller2_logaritmos.pdf"
+            },
+            {
+              "tipo": "tgi",
+              "titulo": "TGI: ingreso de respuestas del grupo",
+              "archivo": "U1/T02/QYF114_TGI_Taller2_logaritmos.html"
+            }
+          ]
         },
         {
           "n": "S3",
@@ -424,6 +370,4 @@ if(DOCENTE) document.getElementById('export').onclick=exportar; else document.ge
 document.getElementById('q').oninput=e=>{texto=e.target.value.trim().toLowerCase();render();};
 document.getElementById('toggleAll').onclick=e=>{const all=[...document.querySelectorAll('details.unit')];const abrir=all.some(x=>!x.open);all.forEach(x=>x.open=abrir);e.target.textContent=abrir?'Contraer todo':'Expandir todo';};
 chips(); render();
-</script>
-</body>
-</html>
+</script></body></html>
