@@ -1,2 +1,2 @@
-# KYF114
+# QYF114
 Repositorio curso matemática I
