@@ -138,6 +138,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
     <fieldset data-q="q2" data-type="num" class="q-block hide"
       data-expl="\(10^{-2{,}3}/10^{-5}=10^{2{,}7}\approx501\). No es \(5-2{,}3=2{,}7\) veces: la escala es logarítmica.">
       <legend>Pregunta 2 · Problema 1c</legend>
+      <div class="ctx"><b>pH y diluciones.</b> HCl con \([\mathrm{H^+}]=0{,}01\) mol/L; diluir \(k\) veces divide \([\mathrm{H^+}]\) por \(k\).</div>
       <p class="q-stem">Un jugo de limón tiene pH 2,3 y un café pH 5,0. ¿Cuántas veces mayor es la \([\mathrm{H^+}]\) del jugo? (Redondeen a entero.)</p>
       <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q2" data-correct="501" data-tol="2" placeholder="Respuesta…"><span class="num-unit">veces</span></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q2">Confirmar respuesta grupal</button></div>
@@ -157,6 +158,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
     <fieldset data-q="q4" data-type="num" class="q-block hide"
       data-expl="\(Q_0\left(\tfrac12\right)^{3/6}=15\Rightarrow Q_0=15\sqrt2\approx21{,}21\) mCi. Hay que preparar <b>más</b>, no menos.">
       <legend>Pregunta 4 · Problema 2c</legend>
+      <div class="ctx"><b>Tecnecio-99m.</b> Vida media 6 h: \(Q(t)=Q_0\left(\tfrac12\right)^{t/6}\).</div>
       <p class="q-stem">El examen requiere 15 mCi al inyectar y el traslado demora 3 horas. ¿Cuánto hay que preparar?</p>
       <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q4" data-correct="21.21" data-tol="0.06" placeholder="Respuesta…"><span class="num-unit">mCi</span></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q4">Confirmar respuesta grupal</button></div>
@@ -176,6 +178,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
     <fieldset data-q="q6" data-type="num" class="q-block hide"
       data-expl="\(\sqrt{1{,}21}=1{,}1\): aumenta un 10 %, sin importar el peso inicial, porque \((1{,}21P)^{1/2}=1{,}1\,P^{1/2}\).">
       <legend>Pregunta 6 · Problema 3b</legend>
+      <div class="ctx"><b>Superficie corporal (Mosteller).</b> \(\mathrm{ASC}=\left(\tfrac{P\cdot H}{3600}\right)^{1/2}\), \(P\) en kg y \(H\) en cm.</div>
       <p class="q-stem">Si el peso aumenta un 21 % (altura igual), ¿en qué porcentaje aumenta el ASC?</p>
       <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q6" data-correct="10" data-tol="0.1" placeholder="Respuesta…"><span class="num-unit">%</span></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q6">Confirmar respuesta grupal</button></div>
@@ -195,6 +198,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
     <fieldset data-q="q8" data-type="mc" class="q-block hide"
       data-expl="En \(N_0e^{0{,}35t}=2N_0\) la cantidad inicial se cancela: \(t=\tfrac{\ln2}{0{,}35}\approx1{,}98\) h, siempre.">
       <legend>Pregunta 8 · Problema 4d</legend>
+      <div class="ctx"><b>Cultivo bacteriano.</b> \(N(t)=500\,e^{0{,}35t}\), con \(t\) en horas.</div>
       <p class="q-stem">Si el cultivo empezara con 2000 bacterias (mismo ritmo), el tiempo de duplicación sería…</p>
       <div class="alt"><input type="radio" name="q8" value="a" data-correct="1"><label>Igual: unas 1,98 h</label></div>
       <div class="alt"><input type="radio" name="q8" value="b"><label>4 veces menor</label></div>
@@ -222,6 +226,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
     <fieldset data-q="q10" data-type="num" class="q-block hide"
       data-expl="\(\log2^{1000}=1000\log2\approx301{,}03\): parte entera 301, más 1, da 302 cifras.">
       <legend>Pregunta 10 · Problema 5d</legend>
+      <div class="ctx"><b>¿Cuántas cifras tiene \(2^{1000}\)?</b> Exploración con \(N=7,\ 45,\ 380,\ 5000,\ 99\,999,\ 123\,456\).</div>
       <p class="q-stem">¿Cuántas cifras tiene \(2^{1000}\)?</p>
       <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q10" data-correct="302" data-tol="0" placeholder="Respuesta…"><span class="num-unit">cifras</span></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q10">Confirmar respuesta grupal</button></div>
@@ -241,6 +246,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
     <fieldset data-q="q12" data-type="num" class="q-block hide"
       data-expl="\(T=\dfrac{\log2}{\log1{,}35}\approx2{,}31\) h; la regla da 2 h. Con \(r\) grande la regla empeora.">
       <legend>Pregunta 12 · Problema 6b</legend>
+      <div class="ctx"><b>Regla del 70.</b> Crecimiento de \(r\%\) por hora: tiempo de duplicación exacto \(T\) con \((1+\tfrac r{100})^T=2\); regla práctica \(T\approx70/r\).</div>
       <p class="q-stem">Con 35 % por hora, ¿cuál es el tiempo de duplicación exacto?</p>
       <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q12" data-correct="2.31" data-tol="0.01" placeholder="Respuesta…"><span class="num-unit">h</span></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q12">Confirmar respuesta grupal</button></div>
