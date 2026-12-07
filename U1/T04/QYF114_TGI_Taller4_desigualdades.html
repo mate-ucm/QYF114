@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TGI · Taller 4 · Orden, intervalos y desigualdades · QYF 114</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{
+  --primary:#2563eb; --primary-600:#1d4ed8; --primary-700:#1e40af;
+  --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0;
+  --ok:#16a34a; --bad:#dc2626; --gold:#c8a84b;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header{background:linear-gradient(120deg,var(--primary-700),var(--primary));color:#fff;padding:16px 22px;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;max-width:980px;margin:0 auto}
+header h1{margin:0;font-size:1.2rem}
+header .sub{opacity:.85;font-size:.88rem}
+#timer-wrap{display:none;background:rgba(255,255,255,.18);padding:6px 12px;border-radius:10px;font:600 1.05rem ui-monospace,monospace}
+main{max-width:980px;margin:18px auto;padding:0 16px 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 20px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.steps{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.step{flex:1;min-width:150px;text-align:center;padding:8px;border-radius:10px;background:#e2e8f0;color:var(--muted);font-weight:600;font-size:.9rem}
+.step.active{background:var(--primary);color:#fff}
+.step.done{background:#dcfce7;color:#166534}
+label.lbl{display:block;font-weight:600;margin:8px 0 4px}
+input[type=text].txt{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:10px;font-size:1rem}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--primary);color:#fff;border:none;border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer;font-size:.95rem}
+.btn:hover{background:var(--primary-600)}
+.btn.small{padding:7px 14px;font-size:.88rem}
+.btn.ghost{background:#fff;color:var(--primary);border:1px solid var(--primary)}
+.btn.success{background:var(--ok)}
+.btn:disabled{opacity:.5;cursor:default}
+.hide{display:none!important}
+.muted{color:var(--muted);font-size:.9rem}
+.footer-note{color:var(--muted);font-size:.8rem;margin:4px 0 0}
+.info{background:#eff6ff;border-left:4px solid var(--primary);border-radius:10px;padding:10px 14px;font-size:.92rem}
+/* progreso */
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.dot{width:26px;height:26px;border-radius:50%;background:#e2e8f0;color:var(--muted);font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.dot.cur{background:var(--gold);color:#fff}
+.dot.done{background:var(--ok);color:#fff}
+.progress-txt{font-weight:600;color:var(--primary-700)}
+/* preguntas */
+fieldset.q-block{border:2px solid var(--border);border-radius:14px;padding:14px 18px;margin:0 0 12px;background:#fff}
+fieldset.q-block.locked{background:#f0fdf4;border-color:#bbf7d0}
+legend{font-weight:700;color:var(--primary-700);padding:0 6px}
+.ctx{background:#fffbeb;border-left:4px solid var(--gold);border-radius:10px;padding:8px 12px;font-size:.92rem;margin-bottom:8px}
+.ctx b{color:#92400e}
+.q-stem{font-size:1.05rem;margin:6px 0 10px}
+.alt{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--border);border-radius:10px;margin:6px 0;cursor:pointer}
+.alt:hover{background:#f8fafc}
+.alt input{transform:scale(1.15)}
+.alt label{cursor:pointer;flex:1}
+.opt-letter{display:inline-block;min-width:1.6rem;font-weight:700;color:var(--primary-700)}
+.vf-row{display:flex;gap:12px}
+.vf-row .alt{flex:1;justify-content:center;font-weight:700;font-size:1.05rem}
+.num-input-wrap{display:flex;align-items:center;gap:8px}
+.num-ans{width:240px;padding:9px 12px;border:1px solid var(--border);border-radius:10px;font:600 1.05rem ui-monospace,monospace}
+.num-unit{color:var(--muted);font-weight:600}
+.badge-ok{display:inline-block;background:#dcfce7;color:#166534;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700;margin-left:8px}
+/* resultados */
+table.res{width:100%;border-collapse:collapse;margin-top:8px}
+table.res th{background:var(--primary-700);color:#fff;padding:8px;font-size:.9rem}
+table.res td{border-bottom:1px solid var(--border);padding:8px;text-align:center}
+.pill{padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:700}
+.pill.ok{background:#dcfce7;color:#166534}.pill.warn{background:#fef3c7;color:#92400e}
+details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-top:12px}
+#informe-pdf{display:none;width:800px;padding:28px;background:#fff;color:#0f172a;font-family:system-ui,sans-serif}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hrow">
+    <div>
+      <h1>TGI · Taller 4 · Orden, intervalos y desigualdades</h1>
+      <div class="sub">Matemáticas I · QYF 114 · UCM · Trabajo grupal formativo</div>
+    </div>
+    <div id="timer-wrap">⏱ <span id="timer-display">00:00</span></div>
+  </div>
+</header>
+
+<main>
+  <div class="steps">
+    <div class="step active" id="st1">1) Registro</div>
+    <div class="step" id="st2">2) Respuestas del grupo</div>
+    <div class="step" id="st3">3) Resultados</div>
+  </div>
+
+  <!-- ═══ PASO 1: REGISTRO ═══ -->
+  <section id="sec-registro" class="card">
+    <h2 style="margin-top:0;color:var(--primary-700)">Registro del grupo</h2>
+    <div class="info">
+      Resuelvan primero los problemas en el <b>enunciado impreso (PDF)</b>. Aquí ingresan solo las
+      <b>respuestas finales</b>: 12 de los problemas y 6 de verdadero o falso. Las preguntas aparecen
+      de una en una y <b>no se puede volver atrás</b>. Después de cada respuesta verán si acertaron y
+      la explicación.
+    </div>
+    <div id="integrantes">
+      <label class="lbl">Integrante 1</label><input type="text" class="txt int" placeholder="Nombre y apellido">
+      <label class="lbl">Integrante 2</label><input type="text" class="txt int" placeholder="Nombre y apellido">
+      <label class="lbl">Integrante 3</label><input type="text" class="txt int" placeholder="Nombre y apellido">
+      <label class="lbl">Integrante 4 (opcional)</label><input type="text" class="txt int" placeholder="Nombre y apellido">
+    </div>
+    <div class="row" style="justify-content:flex-end;margin-top:14px">
+      <button class="btn" id="btn-start">Comenzar ▶</button>
+    </div>
+  </section>
+
+  <!-- ═══ PASO 2: EVALUACIÓN ═══ -->
+  <section id="sec-evaluacion" class="hide">
+    <div class="card" style="padding:10px 18px">
+      <div class="progress-txt" id="progress-txt">Pregunta 1 de 18</div>
+      <div class="dots" id="dots"></div>
+    </div>
+
+    <fieldset data-q="q1" data-type="num" class="q-block hide"
+      data-expl="\(t^2-10t+16\le0\iff(t-2)(t-8)\le0\iff[2,8]\): 6 horas. ¡Se invierte al multiplicar por \(-1\)!">
+      <legend>Pregunta 1 · Problema 1a</legend>
+      <div class="ctx"><b>Ventana terapéutica.</b> \(C(t)=-t^2+10t\) (mg/L). Eficaz si \(C\ge16\); tóxico si \(C&gt;24\).</div>
+      <p class="q-stem">¿Cuántas horas dura el intervalo en que el antibiótico es eficaz?</p>
+      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q1" data-correct="6" data-tol="0.01" placeholder="Respuesta…"><span class="num-unit">h</span></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q1">Confirmar respuesta grupal</button></div>
+      <div class="feedback-block hide" id="fb-q1"></div>
+    </fieldset>
+
+    <fieldset data-q="q2" data-type="num" class="q-block hide"
+      data-expl="Tóxico en \((4,6)\). Ventana: \([2,4]\cup[6,8]\), en total 4 horas.">
+      <legend>Pregunta 2 · Problema 1c</legend>
+      <p class="q-stem">¿Cuántas horas suma en total la ventana terapéutica (eficaz y no tóxico)?</p>
+      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q2" data-correct="4" data-tol="0.01" placeholder="Respuesta…"><span class="num-unit">h</span></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q2">Confirmar respuesta grupal</button></div>
+      <div class="feedback-block hide" id="fb-q2"></div>
+    </fieldset>
+
+    <fieldset data-q="q3" data-type="num" class="q-block hide"
+      data-expl="El máximo es \(C(5)=25\); con el factor: \(25k\le24\Rightarrow k\le0{,}96\).">
+      <legend>Pregunta 3 · Problema 1d</legend>
+      <p class="q-stem">¿Cuál es el mayor factor \(k\) que evita por completo la zona tóxica? (2 decimales)</p>
+      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q3" data-correct="0.96" data-tol="0.001" placeholder="Respuesta…"><span class="num-unit"></span></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q3">Confirmar respuesta grupal</button></div>
+      <div class="feedback-block hide" id="fb-q3"></div>
+    </fieldset>
+
+    <fieldset data-q="q4" data-type="num" class="q-block hide"
+      data-expl="\(500E\le150E+1800\Rightarrow E\le\tfrac{36}{7}\approx5{,}14\). Se puede multiplicar por \(E+12\) porque es positivo.">
+      <legend>Pregunta 4 · Problema 2a</legend>
+      <div class="ctx"><b>Regla de Young.</b> \(D=\dfrac{E}{E+12}\cdot500\) mg, con \(E\) la edad en años.</div>
+      <p class="q-stem">¿Hasta qué edad la dosis no supera los 150 mg? (2 decimales)</p>
+      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q4" data-correct="5.14" data-tol="0.01" placeholder="Respuesta…"><span class="num-unit">años</span></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q4">Confirmar respuesta grupal</button></div>
+      <div class="feedback-block hide" id="fb-q4"></div>
+    </fieldset>
+
+    <fieldset data-q="q5" data-type="mc" class="q-block hide"
+      data-expl="El centro es el punto medio \(a=\tfrac{70+100}{2}=85\) y el radio es la mitad del ancho, \(r=15\).">
+      <legend>Pregunta 5 · Problema 3b</legend>
+      <div class="ctx"><b>Tolerancias.</b> Glucemia normal en ayunas: \(70\le G\le100\) mg/dL.</div>
+      <p class="q-stem">¿Cuál es la forma \(|G-a|\le r\) de esta condición?</p>
+      <div class="alt"><input type="radio" name="q5" value="a" data-correct="1"><label>\(|G-85|\le15\)</label></div>
+      <div class="alt"><input type="radio" name="q5" value="b"><label>\(|G-70|\le30\)</label></div>
+      <div class="alt"><input type="radio" name="q5" value="c"><label>\(|G-85|\le30\)</label></div>
+      <div class="alt"><input type="radio" name="q5" value="d"><label>\(|G-100|\le70\)</label></div>
+      <div class="alt"><input type="radio" name="q5" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q5">Confirmar respuesta grupal</button></div>
+      <div class="feedback-block hide" id="fb-q5"></div>
+    </fieldset>
+
+    <fieldset data-q="q6" data-type="num" class="q-block hide"
+      data-expl="\(\tfrac{100}{18}\approx5{,}56\) mmol/L (el inferior es \(3{,}89\)).">
+      <legend>Pregunta 6 · Problema 3c</legend>
+      <p class="q-stem">En mmol/L (se divide por 18), ¿cuál es el límite superior del rango normal? (2 decimales)</p>
+      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q6" data-correct="5.56" data-tol="0.01" placeholder="Respuesta…"><span class="num-unit">mmol/L</span></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q6">Confirmar respuesta grupal</button></div>
+      <div class="feedback-block hide" id="fb-q6"></div>
+    </fieldset>
+
+    <fieldset data-q="q7" data-type="mc" class="q-block hide"
+      data-expl="\(x(x-2)(x+2)\ge0\); signos \(-,+,-,+\) en las cuatro zonas. Dividir por \(x\) pierde la zona \([-2,0]\).">
+      <legend>Pregunta 7 · Problema 4a</legend>
+      <div class="ctx"><b>Tabla de signos.</b></div>
+      <p class="q-stem">¿Cuál es la solución de \(x^3-4x\ge0\)?</p>
+      <div class="alt"><input type="radio" name="q7" value="a" data-correct="1"><label>\([-2,0]\cup[2,+\infty)\)</label></div>
+      <div class="alt"><input type="radio" name="q7" value="b"><label>\([2,+\infty)\)</label></div>
+      <div class="alt"><input type="radio" name="q7" value="c"><label>\((-\infty,-2]\cup[2,+\infty)\)</label></div>
+      <div class="alt"><input type="radio" name="q7" value="d"><label>\([-2,2]\)</label></div>
+      <div class="alt"><input type="radio" name="q7" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q7">Confirmar respuesta grupal</button></div>
+      <div class="feedback-block hide" id="fb-q7"></div>
+    </fieldset>
+
+    <fieldset data-q="q8" data-type="mc" class="q-block hide"
+      data-expl="\(\dfrac{3-x}{x-1}\ge0\Rightarrow(1,3]\). El 1 se excluye (denominador cero). Multiplicar por \(x-1\) daría \(x\le3\), que incluye valores falsos como \(x=0\).">
+      <legend>Pregunta 8 · Problema 4c</legend>
+      <p class="q-stem">¿Cuál es la solución de \(\dfrac{2}{x-1}\ge1\)?</p>
+      <div class="alt"><input type="radio" name="q8" value="a" data-correct="1"><label>\((1,3]\)</label></div>
+      <div class="alt"><input type="radio" name="q8" value="b"><label>\((-\infty,3]\)</label></div>
+      <div class="alt"><input type="radio" name="q8" value="c"><label>\([1,3]\)</label></div>
+      <div class="alt"><input type="radio" name="q8" value="d"><label>\((-\infty,1)\cup[3,+\infty)\)</label></div>
+      <div class="alt"><input type="radio" name="q8" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q8">Confirmar respuesta grupal</button></div>
+      <div class="feedback-block hide" id="fb-q8"></div>
+    </fieldset>
+
+    <fieldset data-q="q9" data-type="mc" class="q-block hide"
+      data-expl="Falla en \(n=2,3,4\) (en 2 y 4 hay igualdad). Desde 5 siempre se cumple. Su justificación se evalúa en papel con la rúbrica.">
+      <legend>Pregunta 9 · Problema 5b (conjetura)</legend>
+      <div class="ctx"><b>¿Cuándo gana \(2^n\)?</b> Comparación de \(2^n\) con \(n^2\) para enteros positivos.</div>
+      <p class="q-stem">¿Para qué enteros positivos se cumple \(2^n&gt;n^2\)?</p>
+      <div class="alt"><input type="radio" name="q9" value="a" data-correct="1"><label>Para \(n=1\) y para todo \(n\ge5\)</label></div>
+      <div class="alt"><input type="radio" name="q9" value="b"><label>Para todo \(n\ge4\)</label></div>
+      <div class="alt"><input type="radio" name="q9" value="c"><label>Para todo \(n\ge1\)</label></div>
+      <div class="alt"><input type="radio" name="q9" value="d"><label>Solo para \(n\) impar</label></div>
+      <div class="alt"><input type="radio" name="q9" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q9">Confirmar respuesta grupal</button></div>
+      <div class="feedback-block hide" id="fb-q9"></div>
+    </fieldset>
+
+    <fieldset data-q="q10" data-type="num" class="q-block hide"
+      data-expl="Raíces \(1\pm\sqrt2\); se cumple para \(n\ge1+\sqrt2\approx2{,}41\): el primer entero es 3.">
+      <legend>Pregunta 10 · Problema 5c</legend>
+      <p class="q-stem">¿Cuál es el menor entero \(n\) que cumple \(n^2-2n-1\ge0\)?</p>
+      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q10" data-correct="3" data-tol="0" placeholder="Respuesta…"><span class="num-unit"></span></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q10">Confirmar respuesta grupal</button></div>
+      <div class="feedback-block hide" id="fb-q10"></div>
+    </fieldset>
+
+    <fieldset data-q="q11" data-type="mc" class="q-block hide"
+      data-expl="Entre 1 y 3, la suma de las distancias a 1 y a 3 es exactamente 2; fuera de ese tramo es mayor.">
+      <legend>Pregunta 11 · Problema 6b</legend>
+      <div class="ctx"><b>Sumar distancias.</b> \(|x-1|+|x-3|\).</div>
+      <p class="q-stem">¿Qué números cumplen \(|x-1|+|x-3|=2\)?</p>
+      <div class="alt"><input type="radio" name="q11" value="a" data-correct="1"><label>Todos los de \([1,3]\)</label></div>
+      <div class="alt"><input type="radio" name="q11" value="b"><label>Solo \(x=1\) y \(x=3\)</label></div>
+      <div class="alt"><input type="radio" name="q11" value="c"><label>Solo \(x=2\)</label></div>
+      <div class="alt"><input type="radio" name="q11" value="d"><label>Ninguno</label></div>
+      <div class="alt"><input type="radio" name="q11" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q11">Confirmar respuesta grupal</button></div>
+      <div class="feedback-block hide" id="fb-q11"></div>
+    </fieldset>
+
+    <fieldset data-q="q12" data-type="mc" class="q-block hide"
+      data-expl="Fuera de \([1,3]\), cada unidad que \(x\) se aleja suma 2. Se llega a 4 en \(x=0\) y \(x=4\).">
+      <legend>Pregunta 12 · Problema 6c</legend>
+      <p class="q-stem">¿Cuál es la solución de \(|x-1|+|x-3|&lt;4\)?</p>
+      <div class="alt"><input type="radio" name="q12" value="a" data-correct="1"><label>\((0,4)\)</label></div>
+      <div class="alt"><input type="radio" name="q12" value="b"><label>\((1,3)\)</label></div>
+      <div class="alt"><input type="radio" name="q12" value="c"><label>\((-1,5)\)</label></div>
+      <div class="alt"><input type="radio" name="q12" value="d"><label>\((-\infty,0)\cup(4,+\infty)\)</label></div>
+      <div class="alt"><input type="radio" name="q12" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q12">Confirmar respuesta grupal</button></div>
+      <div class="feedback-block hide" id="fb-q12"></div>
+    </fieldset>
+
+    <fieldset data-q="q13" data-type="vf" class="q-block hide" data-ans="F"
+      data-expl="Con \(x=-4\): \(16&gt;9\).">
+      <legend>Pregunta 13 · Verdadero o falso (a)</legend>
+      <p class="q-stem">Si \(x&lt;3\), entonces \(x^2&lt;9\).</p>
+      <div class="vf-row"><div class="alt"><input type="radio" name="q13" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q13" value="F"><label>Falso</label></div></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q13">Confirmar respuesta grupal</button></div>
+      <div class="feedback-block hide" id="fb-q13"></div>
+    </fieldset>
+
+    <fieldset data-q="q14" data-type="vf" class="q-block hide" data-ans="V"
+      data-expl="\(x^2\) vale 0 en \(x=0\) y se acerca a 4 (sin alcanzarlo) cuando \(x\to-2\).">
+      <legend>Pregunta 14 · Verdadero o falso (b)</legend>
+      <p class="q-stem">Si \(-2&lt;x&lt;1\), entonces \(0\le x^2&lt;4\).</p>
+      <div class="vf-row"><div class="alt"><input type="radio" name="q14" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q14" value="F"><label>Falso</label></div></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q14">Confirmar respuesta grupal</button></div>
+      <div class="feedback-block hide" id="fb-q14"></div>
+    </fieldset>
+
+    <fieldset data-q="q15" data-type="vf" class="q-block hide" data-ans="V"
+      data-expl="Una distancia nunca es negativa.">
+      <legend>Pregunta 15 · Verdadero o falso (c)</legend>
+      <p class="q-stem">La inecuación \(|x-2|&lt;0\) no tiene solución.</p>
+      <div class="vf-row"><div class="alt"><input type="radio" name="q15" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q15" value="F"><label>Falso</label></div></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q15">Confirmar respuesta grupal</button></div>
+      <div class="feedback-block hide" id="fb-q15"></div>
+    </fieldset>
+
+    <fieldset data-q="q16" data-type="vf" class="q-block hide" data-ans="F"
+      data-expl="Con \(x=-1\) no se cumple. La solución es \((0,1)\).">
+      <legend>Pregunta 16 · Verdadero o falso (d)</legend>
+      <p class="q-stem">La solución de \(\dfrac1x&gt;1\) es \(x&lt;1\).</p>
+      <div class="vf-row"><div class="alt"><input type="radio" name="q16" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q16" value="F"><label>Falso</label></div></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q16">Confirmar respuesta grupal</button></div>
+      <div class="feedback-block hide" id="fb-q16"></div>
+    </fieldset>
+
+    <fieldset data-q="q17" data-type="vf" class="q-block hide" data-ans="F"
+      data-expl="El 5 no está en \((-\infty,5)\): la intersección es vacía.">
+      <legend>Pregunta 17 · Verdadero o falso (e)</legend>
+      <p class="q-stem">\((-\infty,5)\cap[5,+\infty)=\{5\}\).</p>
+      <div class="vf-row"><div class="alt"><input type="radio" name="q17" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q17" value="F"><label>Falso</label></div></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q17">Confirmar respuesta grupal</button></div>
+      <div class="feedback-block hide" id="fb-q17"></div>
+    </fieldset>
+
+    <fieldset data-q="q18" data-type="vf" class="q-block hide" data-ans="V"
+      data-expl="Dividir por un negativo invierte la desigualdad.">
+      <legend>Pregunta 18 · Verdadero o falso (f)</legend>
+      <p class="q-stem">Si \(a&lt;b\), entonces \(\dfrac{a}{-2}&gt;\dfrac{b}{-2}\).</p>
+      <div class="vf-row"><div class="alt"><input type="radio" name="q18" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q18" value="F"><label>Falso</label></div></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q18">Confirmar respuesta grupal</button></div>
+      <div class="feedback-block hide" id="fb-q18"></div>
+    </fieldset>
+  </section>
+
+  <!-- ═══ PASO 3: RESULTADOS ═══ -->
+  <section id="sec-resultados" class="card hide">
+    <h2 style="margin-top:0;color:var(--primary-700)">Resultados del grupo</h2>
+    <div id="lista-integrantes" class="muted"></div>
+    <table class="res" id="tabla-resumen">
+      <tr><th>Correctas</th><th>Puntos</th><th>Logro</th><th>Tiempo</th><th>Estado</th></tr>
+      <tr><td id="cell-corr"></td><td id="cell-puntos"></td><td id="cell-nota"></td><td id="cell-tiempo"></td><td id="cell-estado"></td></tr>
+    </table>
+    <div id="msg-motivacional"></div>
+    <details><summary>Ver detalle por pregunta</summary><div id="detalle-respuestas"></div></details>
+    <div class="row" style="justify-content:flex-end;margin-top:14px">
+      <button class="btn success" onclick="generarPDF()">📄 Generar PDF</button>
+    </div>
+    <p class="footer-note">Recuerden: en el papel, las afirmaciones de verdadero o falso deben quedar <b>justificadas</b>.</p>
+  </section>
+
+  <div id="informe-pdf">
+    <h2 style="margin:0;color:#1e40af">TGI · Taller 4 · Orden, intervalos y desigualdades</h2>
+    <div style="color:#64748b;margin-bottom:14px">Matemáticas I · QYF 114 · <span id="pdf-meta"></span></div>
+    <div id="pdf-contenido"></div>
+  </div>
+</main>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const CFG={minInt:2,maxInt:4,esquema:'puntaje',puntajeMax:null,decimalNota:1,feedback:true};
+function mjxTypeset(nodes){
+  if(window.MathJax && MathJax.typesetPromise) return nodes?MathJax.typesetPromise(nodes):MathJax.typesetPromise();
+  return Promise.resolve();
+}
+const qIds=Array.from({length:18},(_,i)=>'q'+(i+1));
+const qPts=Object.fromEntries(qIds.map(q=>[q,1]));
+const qLabels={"q1": "P1a · Horas de eficacia", "q2": "P1c · Ventana terapéutica", "q3": "P1d · Factor máximo k", "q4": "P2a · Edad máxima", "q5": "P3b · Forma |G−a|≤r", "q6": "P3c · Límite en mmol/L", "q7": "P4a · x³−4x≥0", "q8": "P4c · 2/(x−1)≥1", "q9": "P5b · Conjetura", "q10": "P5c · Menor n", "q11": "P6b · Distancias = 2", "q12": "P6c · Distancias < 4", "q13": "V/F a", "q14": "V/F b", "q15": "V/F c", "q16": "V/F d", "q17": "V/F e", "q18": "V/F f"};
+let integrantes=[];
+const grupo={answers:{},correct:{},locked:{},step:1,done:false};
+function nowStamp(){return new Date().toLocaleString('es-CL')}
+
+/* ── Temporizador ── */
+let timerInterval=null,timerSecs=0;
+function startTimer(){timerSecs=0;$('#timer-wrap').style.display='block';
+  timerInterval=setInterval(()=>{timerSecs++;$('#timer-display').textContent=
+    String(Math.floor(timerSecs/60)).padStart(2,'0')+':'+String(timerSecs%60).padStart(2,'0')},1000)}
+function stopTimer(){clearInterval(timerInterval);grupo.tiempoTotal=$('#timer-display').textContent}
+
+/* ── Pasos y progreso ── */
+function setStep(n){[1,2,3].forEach(i=>{const e=$('#st'+i);e.classList.toggle('active',i===n);e.classList.toggle('done',i<n)})}
+function buildDots(){$('#dots').innerHTML=qIds.map((q,i)=>`<div class="dot" id="dot${i+1}">${i+1}</div>`).join('')}
+function updateProgressUI(){
+  qIds.forEach((q,i)=>{const d=$('#dot'+(i+1));d.classList.toggle('done',!!grupo.locked[q]);d.classList.toggle('cur',!grupo.locked[q]&&i===grupo.step-1)});
+  const n=Math.min(grupo.step,qIds.length);
+  $('#progress-txt').textContent=`Pregunta ${n} de ${qIds.length} · Respondidas: ${Object.keys(grupo.locked).length}`;
+}
+function showOnly(qid){$$('fieldset.q-block').forEach(f=>f.classList.toggle('hide',f.dataset.q!==qid));
+  updateProgressUI(); mjxTypeset([document.querySelector(`fieldset[data-q="${qid}"]`)]); window.scrollTo({top:0,behavior:'smooth'})}
+
+/* ── Barajar alternativas MC (la de "Ninguna" queda al final) ── */
+function shuffleMC(){
+  $$('fieldset[data-type="mc"]').forEach(fs=>{
+    const alts=[...fs.querySelectorAll('.alt')], na=alts.find(a=>a.querySelector('[data-na]')), rest=alts.filter(a=>a!==na);
+    for(let i=rest.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]]}
+    const anchor=fs.querySelector('.row');
+    [...rest,na].forEach((a,i)=>{fs.insertBefore(a,anchor);
+      const lab=a.querySelector('label'); lab.innerHTML=`<span class="opt-letter">${'abcde'[i]})</span> `+lab.innerHTML;});
+  });
+  $$('.alt').forEach(a=>a.addEventListener('click',e=>{const r=a.querySelector('input');if(!r.disabled)r.checked=true}));
+}
+
+/* ── Registro ── */
+$('#btn-start').addEventListener('click',()=>{
+  integrantes=$$('.int').map(i=>i.value.trim()).filter(Boolean);
+  if(integrantes.length<CFG.minInt){alert(`Ingresen al menos ${CFG.minInt} integrantes.`);return}
+  $$('.int').forEach(i=>i.disabled=true); $('#btn-start').disabled=true;
+  $('#sec-registro').classList.add('hide'); $('#sec-evaluacion').classList.remove('hide');
+  setStep(2); buildDots(); startTimer(); showOnly(qIds[0]);
+});
+
+/* ── Lectura de números (acepta coma decimal y separadores de miles) ── */
+function parseNum(s){
+  s=s.replace(/\s|\$/g,'');
+  if((s.match(/\./g)||[]).length>1) s=s.replace(/\./g,'');
+  if(s.includes(',')&&s.includes('.')) s=s.replace(/\./g,'');
+  s=s.replace(',', '.');
+  return parseFloat(s);
+}
+
+function lockQuestion(qid){
+  const fs=document.querySelector(`fieldset[data-q="${qid}"]`);
+  fs.classList.add('locked'); fs.querySelectorAll('input,button[data-confirm]').forEach(e=>e.disabled=true);
+  fs.querySelector('legend').insertAdjacentHTML('beforeend','<span class="badge-ok">✓ Respondida</span>');
+}
+
+/* ── Confirmación ── */
+$$('.q-block button[data-confirm]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const qid=btn.dataset.confirm, fs=document.querySelector(`fieldset[data-q="${qid}"]`), tipo=fs.dataset.type;
+    let ok=false;
+    if(tipo==='mc'||tipo==='vf'){
+      const sel=document.querySelector(`input[name="${qid}"]:checked`);
+      if(!sel){alert('Seleccionen una alternativa.');return}
+      ok = tipo==='mc' ? sel.dataset.correct==='1' : sel.value===fs.dataset.ans;
+      grupo.answers[qid] = tipo==='mc' ? (sel.nextElementSibling.querySelector('.opt-letter')?.textContent||'') + ' ' + sel.nextElementSibling.textContent.replace(/^[a-e]\)\s*/,'') : (sel.value==='V'?'Verdadero':'Falso');
+    } else {
+      const inp=document.querySelector(`.num-ans[data-q="${qid}"]`);
+      if(!inp.value.trim()){alert('Ingresen una respuesta numérica.');return}
+      const v=parseNum(inp.value), c=parseFloat(inp.dataset.correct), tol=parseFloat(inp.dataset.tol??'0.01');
+      ok=!isNaN(v)&&Math.abs(v-c)<=tol+1e-9; grupo.answers[qid]=inp.value;
+    }
+    grupo.correct[qid]=ok; grupo.locked[qid]=true; lockQuestion(qid);
+    if(grupo.step<qIds.length) grupo.step++;
+    updateProgressUI();
+    const esUltima=qIds.every(q=>grupo.locked[q]);
+    if(CFG.feedback) showFeedback(qid,ok,esUltima); else avanzarDesdeRetro(qid);
+  });
+});
+
+function correctText(fs){
+  if(fs.dataset.type==='mc'){const c=fs.querySelector('input[data-correct="1"]');return c.nextElementSibling.innerHTML}
+  if(fs.dataset.type==='vf') return fs.dataset.ans==='V'?'Verdadero':'Falso';
+  const inp=fs.querySelector('.num-ans'); return inp.dataset.correct.replace('.',',')+' '+(fs.querySelector('.num-unit')?.textContent||'');
+}
+function showFeedback(qid,ok,esUltima){
+  const fs=document.querySelector(`fieldset[data-q="${qid}"]`), fb=$('#fb-'+qid);
+  const btnLabel=esUltima?'Ver resultados →':'Siguiente pregunta →';
+  fb.classList.remove('hide');
+  fb.style.cssText=ok?'margin-top:10px;padding:10px 14px;border-radius:10px;background:#f0fdf4;border-left:4px solid #16a34a;color:#14532d'
+                     :'margin-top:10px;padding:10px 14px;border-radius:10px;background:#fef2f2;border-left:4px solid #dc2626;color:#7f1d1d';
+  fb.innerHTML=(ok?'<strong>✓ ¡Correcto!</strong> ':`<strong>✗ Incorrecto.</strong> La respuesta correcta era: <strong>${correctText(fs)}</strong>. `)+fs.dataset.expl+
+    `<div style="margin-top:10px;text-align:right"><button type="button" class="btn small ${ok?'success':''} btn-continuar" ${ok?'':'style="background:#dc2626;color:#fff"'}>${btnLabel}</button></div>`;
+  mjxTypeset([fb]);
+  fb.querySelector('.btn-continuar').addEventListener('click',()=>avanzarDesdeRetro(qid));
+}
+function avanzarDesdeRetro(qid){
+  if(qIds.every(q=>grupo.locked[q])){
+    stopTimer(); Object.assign(grupo,grade(),{done:true,when:nowStamp()});
+    buildResults(); setStep(3);
+    $('#sec-resultados').classList.remove('hide'); $('#sec-evaluacion').classList.add('hide');
+    mjxTypeset(); window.scrollTo({top:0,behavior:'smooth'});
+  } else showOnly(qIds[grupo.step-1]);
+}
+
+/* ── Calificación (formativa: puntaje y % de logro) ── */
+function grade(){
+  const max=CFG.puntajeMax??Object.values(qPts).reduce((a,b)=>a+b,0);
+  let puntos=0,correctas=0; qIds.forEach(q=>{if(grupo.correct[q]){puntos+=qPts[q];correctas++}});
+  return {puntos,correctas,max,logro:Math.round(100*puntos/max)};
+}
+function mensajeMotivacional(p){
+  if(p>=85) return '🎉 ¡Excelente trabajo! Dominan muy bien el tema.';
+  if(p>=55) return '👍 ¡Buen esfuerzo! Hay aspectos por reforzar: revisen las explicaciones de las preguntas falladas.';
+  return '💪 Sigan practicando: repasen el apunte de la Sesión 1 y los errores frecuentes.';
+}
+function buildResults(){
+  $('#lista-integrantes').innerHTML='<b>Integrantes:</b> '+integrantes.join(' · ');
+  $('#cell-corr').textContent=`${grupo.correctas} de ${qIds.length}`;
+  $('#cell-puntos').textContent=`${grupo.puntos}/${grupo.max}`;
+  $('#cell-nota').textContent=`${grupo.logro} %`;
+  $('#cell-tiempo').textContent=grupo.tiempoTotal??'—';
+  $('#cell-estado').innerHTML='<span class="pill ok">listo</span>';
+  const mm=$('#msg-motivacional'), p=grupo.logro; mm.textContent=mensajeMotivacional(p);
+  mm.style.cssText=p>=85?'margin-top:10px;padding:10px 14px;border-radius:10px;background:#f0fdf4;color:#14532d;font-weight:600'
+    :p>=55?'margin-top:10px;padding:10px 14px;border-radius:10px;background:#fffbeb;color:#92400e;font-weight:600'
+    :'margin-top:10px;padding:10px 14px;border-radius:10px;background:#f1f5f9;color:#334155;font-weight:600';
+  $('#detalle-respuestas').innerHTML='<ul style="margin:8px 0 0 18px;line-height:1.8">'+
+    qIds.map(q=>`<li>${qLabels[q]}: ${grupo.answers[q]} ${grupo.correct[q]?'<span style="color:#16a34a">✓</span>':'<span style="color:#dc2626">✗</span>'}</li>`).join('')+
+    `</ul><div class="muted" style="margin-top:6px">Fecha/hora: ${grupo.when}</div>`;
+  mjxTypeset();
+}
+
+/* ── PDF ── */
+async function generarPDF(){
+  $('#pdf-meta').textContent=`Generado: ${nowStamp()} · UCM`;
+  const nombres=integrantes.map((n,i)=>`<div style="margin:3px 0"><strong>${i+1}.</strong> ${n}</div>`).join('');
+  const retro=qIds.map(q=>{
+    const ok=grupo.correct[q], fb=$('#fb-'+q); let fbTxt='';
+    if(fb){const cl=fb.cloneNode(true); cl.querySelector('.btn-continuar')?.closest('div')?.remove();
+      fbTxt=`<div style="margin-top:6px;padding:8px 10px;border-radius:8px;font-size:.88rem;${ok?'background:#f0fdf4;border-left:3px solid #16a34a;color:#14532d':'background:#fef2f2;border-left:3px solid #dc2626;color:#7f1d1d'}">${cl.innerHTML.trim()}</div>`}
+    const est=ok?`<span style="background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;padding:2px 8px;border-radius:999px;font-size:.82rem;font-weight:700">✓ Correcta (+${qPts[q]} pt)</span>`
+               :`<span style="background:#fef2f2;color:#991b1b;border:1px solid #fecaca;padding:2px 8px;border-radius:999px;font-size:.82rem;font-weight:700">✗ Incorrecta</span>`;
+    return `<div style="margin-bottom:10px;padding:8px 12px;border:1px solid #e2e8f0;border-radius:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><strong style="font-size:.92rem">${qLabels[q]}</strong>${est}</div>
+      <div style="font-size:.9rem;color:#64748b;margin-top:4px">Respuesta del grupo: ${grupo.answers[q]}</div>${fbTxt}</div>`;
+  }).join('');
+  const cont=document.createElement('div');
+  cont.innerHTML=`<div style="margin-bottom:14px"><h3 style="margin:0 0 4px 0;color:#1e40af">Integrantes del equipo</h3>${nombres}</div>
+    <div style="border:1px solid #e5e7eb;padding:10px;border-radius:12px">${$('#tabla-resumen').outerHTML}</div>
+    ${$('#msg-motivacional').outerHTML}
+    <div style="margin-top:14px"><h3 style="margin:0 0 8px 0;color:#1e40af">Retroalimentación por pregunta</h3>${retro}</div>`;
+  const pc=$('#pdf-contenido'); pc.innerHTML=''; pc.appendChild(cont);
+  const el=$('#informe-pdf'); el.style.display='block';
+  await mjxTypeset([el]); await new Promise(r=>setTimeout(r,400));
+  const canvas=await html2canvas(el,{scale:2,useCORS:true}); const img=canvas.toDataURL('image/png');
+  const {jsPDF}=window.jspdf; const pdf=new jsPDF({orientation:'p',unit:'pt',format:'a4'});
+  const pageW=pdf.internal.pageSize.getWidth(), pageH=pdf.internal.pageSize.getHeight();
+  const imgW=pageW-40, imgH=canvas.height*imgW/canvas.width;
+  if(imgH<pageH-40) pdf.addImage(img,'PNG',20,20,imgW,imgH);
+  else{let rem=imgH,y=20;while(rem>0){pdf.addImage(img,'PNG',20,y,imgW,imgH);rem-=(pageH-40);y-=(pageH-40);if(rem>0)pdf.addPage()}}
+  pdf.save('TGI_Taller4_desigualdades_QYF114.pdf'); el.style.display='none';
+}
+
+shuffleMC();
+</script>
+</body>
+</html>
