@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glosario de Química y Farmacia — QYF 114 Matemáticas I</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Source+Sans+3:wght@300;400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  --ucm-blue: #1a3a5c;
+  --ucm-gold: #c8a84b;
+  --ucm-light: #e8eef4;
+  --ucm-dark: #0d1f30;
+  --success: #2d6a4f;
+  --success-light: #d8f3dc;
+  --root-color: #8b1a1a;
+  --root-light: #fdecea;
+  --warn: #7b3f00;
+  --warn-light: #fff3e0;
+  --text: #1a1a2e;
+  --text-muted: #4a5568;
+  --bg: #f7f9fc;
+  --card: #ffffff;
+  --border: #d1dbe8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Source Sans 3', sans-serif; background: var(--bg); color: var(--text); font-size: 18px; line-height: 1.65; }
+
+/* HEADER */
+.header {
+  background: linear-gradient(135deg, var(--ucm-dark) 0%, var(--ucm-blue) 70%, #1e5080 100%);
+  color: white; padding: 2.5rem 2rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  position: relative; overflow: hidden;
+}
+.header::before {
+  content: ''; position: absolute; top: -60px; right: -60px;
+  width: 300px; height: 300px; border-radius: 50%;
+  background: rgba(200,168,75,0.08);
+}
+.header-text { max-width: 600px; position: relative; z-index: 1; }
+.course-tag {
+  display: inline-block; background: var(--ucm-gold); color: var(--ucm-dark);
+  font-size: 0.88rem; font-weight: 600; letter-spacing: 0.08em;
+  padding: 0.25rem 0.8rem; border-radius: 20px; margin-bottom: 0.8rem; text-transform: uppercase;
+}
+.header h1 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 600; line-height: 1.2; margin-bottom: 0.5rem; }
+.header p { font-size: 1rem; opacity: 0.82; font-weight: 300; }
+.header-svg { flex-shrink: 0; margin-left: 2rem; }
+@media(max-width:640px){ .header-svg { display: none; } .header h1 { font-size: 1.5rem; } }
+
+/* NAV */
+nav { background: var(--ucm-dark); position: sticky; top: 0; z-index: 100; border-bottom: 2px solid var(--ucm-gold); }
+#mainNav { display: flex; flex-wrap: wrap; padding: 0 1rem; }
+#mainNav button {
+  background: none; border: none; color: rgba(255,255,255,0.7);
+  font-family: 'Source Sans 3', sans-serif; font-size: 0.88rem; font-weight: 400;
+  padding: 0.75rem 1rem; cursor: pointer; transition: all 0.2s;
+  border-bottom: 3px solid transparent; white-space: nowrap;
+}
+#mainNav button:hover { color: var(--ucm-gold); }
+#mainNav button.active { color: var(--ucm-gold); border-bottom-color: var(--ucm-gold); font-weight: 600; }
+
+/* SECTIONS */
+.section { display: none; max-width: 1000px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+.section.visible { display: block; }
+
+h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--ucm-blue); margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--ucm-gold); }
+
+/* CARDS */
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+.card-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 600; color: var(--ucm-blue); margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+/* FORMULA DESTACADA */
+.formula-principal {
+  background: linear-gradient(135deg, #e8f0fb 0%, #ddeaf8 100%);
+  border: 1.5px solid #a8c0e0;
+  border-radius: 10px;
+  padding: 1rem 1.5rem;
+  margin: 0.7rem 0;
+  text-align: center;
+  overflow-x: auto;
+  font-size: 1.05em;
+}
+
+/* BOXES */
+.def-box { background: #eaf1fb; border-left: 4px solid var(--ucm-blue); border-radius: 6px; padding: 0.9rem 1.2rem; margin: 0.7rem 0; }
+.def-box strong { color: var(--ucm-blue); display: block; margin-bottom: 0.25rem; font-size: 0.88rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.example-box { background: #fffbea; border-left: 4px solid var(--ucm-gold); border-radius: 6px; padding: 0.9rem 1.2rem; margin: 0.7rem 0; }
+.example-box strong { color: #8a6500; display: block; margin-bottom: 0.25rem; font-size: 0.88rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.result-box { background: var(--success-light); border-left: 4px solid var(--success); border-radius: 6px; padding: 0.9rem 1.2rem; margin: 0.7rem 0; }
+.result-box strong { color: var(--success); display: block; margin-bottom: 0.25rem; font-size: 0.88rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.warn-box { background: var(--warn-light); border-left: 4px solid #e07b00; border-radius: 6px; padding: 0.9rem 1.2rem; margin: 0.7rem 0; }
+.warn-box strong { color: var(--warn); display: block; margin-bottom: 0.25rem; font-size: 0.88rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.qyf-box { background: linear-gradient(135deg, #eaf4ff 0%, #e8f5f0 100%); border: 1px solid #b3d4f0; border-radius: 8px; padding: 0.9rem 1.2rem; margin: 0.8rem 0; }
+.qyf-box .qyf-title { font-weight: 600; color: var(--ucm-blue); margin-bottom: 0.3rem; }
+.math-block { background: #f0f4f8; border-radius: 8px; padding: 0.7rem 1.2rem; margin: 0.6rem 0; text-align: center; overflow-x: auto; }
+
+/* GUIDE */
+.guide-card { background: var(--ucm-dark); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+.guide-card p { color: rgba(255,255,255,0.82); margin-bottom: 0.5rem; font-size: 0.95rem; }
+.guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 0.8rem; margin-top: 1rem; }
+.guide-item { background: rgba(255,255,255,0.07); border: 1px solid rgba(200,168,75,0.3); border-radius: 8px; padding: 0.8rem 1rem; cursor: pointer; transition: background 0.2s; }
+.guide-item:hover { background: rgba(200,168,75,0.15); }
+.guide-item .gi-title { color: var(--ucm-gold); font-weight: 600; font-size: 0.88rem; margin-bottom: 0.2rem; }
+.guide-item .gi-desc { color: rgba(255,255,255,0.6); font-size: 0.88rem; }
+
+/* TAGS */
+.tag { display: inline-block; font-size: 0.78rem; padding: 2px 9px; border-radius: 12px; font-weight: 600; margin-left: 0.3rem; vertical-align: middle; }
+.tag-q { background: #d8f3dc; color: #1b4332; }
+.tag-f { background: #dbeafe; color: #1e3a8a; }
+.tag-a { background: #fef3c7; color: #78350f; }
+.tag-u { background: #1a3a5c; color: #fff; }
+.uso { font-size: 0.88rem; color: var(--text-muted); margin-top: .5rem; }
+.uso b { color: var(--ucm-blue); }
+
+/* GLOSARIO */
+.entry-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 0.8rem; overflow: hidden; }
+.entry-header { display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 1.2rem; cursor: pointer; transition: background 0.15s; }
+.entry-header:hover { background: #f5f8fb; }
+.entry-name { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 600; color: var(--ucm-blue); }
+.entry-formula-inline { font-family: 'JetBrains Mono', monospace; font-size: 0.88rem; color: #4a7aaa; background: #edf2fb; padding: 2px 8px; border-radius: 4px; margin-top: 3px; display: block; }
+.entry-toggle { font-size: 1rem; color: var(--ucm-gold); flex-shrink: 0; transition: transform 0.2s; }
+.entry-toggle.open { transform: rotate(180deg); }
+.entry-body { display: none; padding: 0 1.2rem 1rem; border-top: 1px solid var(--border); }
+.entry-body.open { display: block; }
+
+/* SEARCH */
+.search-wrap { position: relative; margin-bottom: 1.2rem; }
+.search-wrap input { width: 100%; padding: 0.7rem 1rem 0.7rem 2.5rem; border: 1.5px solid var(--border); border-radius: 8px; font-family: 'Source Sans 3', sans-serif; font-size: 0.95rem; background: var(--card); color: var(--text); }
+.search-wrap input:focus { outline: none; border-color: var(--ucm-blue); }
+.search-wrap .search-icon { position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; }
+.filter-btn { padding: 0.35rem 1rem; border-radius: 20px; border: 1.5px solid var(--border); font-size: 0.88rem; cursor: pointer; background: var(--card); color: var(--text-muted); font-family: 'Source Sans 3', sans-serif; transition: all 0.15s; }
+.filter-btn.active { background: var(--ucm-blue); color: white; border-color: var(--ucm-blue); }
+.result-count { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+.cat-heading { font-size: 0.88rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin: 1.5rem 0 0.6rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--border); }
+
+/* EVAL */
+.eval-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; margin-bottom: 1.2rem; }
+.eval-num { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--ucm-blue); color: white; font-weight: 600; font-size: 0.95rem; margin-bottom: 0.5rem; }
+.eval-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--ucm-blue); font-weight: 600; margin-bottom: 0.5rem; }
+.ver-btn { margin-top: 1rem; padding: 0.5rem 1.2rem; background: var(--ucm-blue); color: white; border: none; border-radius: 6px; cursor: pointer; font-family: 'Source Sans 3', sans-serif; font-size: 0.9rem; transition: background 0.2s; }
+.ver-btn:hover { background: #24527a; }
+.solucion { display: none; margin-top: 1rem; }
+.solucion.visible { display: block; }
+.sol-step { background: #f5f8fb; border-left: 3px solid var(--ucm-blue); border-radius: 4px; padding: 0.7rem 1rem; margin: 0.5rem 0; font-size: 0.95rem; }
+
+.back-top { display: block; text-align: center; margin-top: 2.5rem; }
+.back-top button { 
+  display: inline-block;
+  color: var(--ucm-blue); 
+  font-size: 0.88rem; 
+  font-weight: 600;
+  font-family: 'Source Sans 3', sans-serif;
+  background: none;
+  border: 1.5px solid var(--ucm-blue);
+  padding: 0.45rem 1.4rem;
+  border-radius: 20px;
+  transition: all 0.2s;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+.back-top button:hover { background: var(--ucm-blue); color: white; }
+
+footer { background: var(--ucm-dark); color: rgba(255,255,255,0.6); text-align: center; padding: 1.2rem; font-size: 0.88rem; margin-top: 2rem; }
+footer span { color: var(--ucm-gold); }
+@media(max-width:600px){ .section { padding: 1.2rem 1rem 2rem; } h2 { font-size: 1.3rem; } }
+</style></head>
+<body>
+
+<!-- HEADER -->
+<div class="header" id="top">
+  <div class="header-text">
+    <div class="course-tag">QYF 114 — Matemáticas I</div>
+    <h1>Glosario de Química y Farmacia</h1>
+    <p>Los contextos de química y farmacia que aparecen en los problemas de Matemáticas I</p>
+  </div>
+  <div class="header-svg">
+    <svg width="180" height="110" viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="70" y="10" width="40" height="6" rx="3" fill="rgba(200,168,75,0.5)"/>
+      <path d="M75 16 L60 85 Q58 95 68 95 L112 95 Q122 95 120 85 L105 16 Z" fill="rgba(26,58,92,0.25)" stroke="rgba(200,168,75,0.7)" stroke-width="2"/>
+      <path d="M63 70 Q68 65 80 68 Q92 72 100 68 Q110 64 117 68 L120 85 Q122 95 112 95 L68 95 Q58 95 60 85 Z" fill="rgba(30,100,180,0.35)"/>
+      <circle cx="78" cy="78" r="3" fill="rgba(200,168,75,0.5)"><animate attributeName="cy" values="78;62;78" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.8;0;0.8" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="95" cy="82" r="2" fill="rgba(200,168,75,0.4)"><animate attributeName="cy" values="82;66;82" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0;0.7" dur="1.8s" repeatCount="indefinite"/></circle>
+      <circle cx="108" cy="76" r="2.5" fill="rgba(200,168,75,0.45)"><animate attributeName="cy" values="76;58;76" dur="2.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0;0.7" dur="2.1s" repeatCount="indefinite"/></circle>
+      <path d="M10 95 Q30 95 40 60 Q50 25 60 25" stroke="rgba(200,168,75,0.6)" stroke-width="2" fill="none" stroke-dasharray="120" stroke-dashoffset="120"><animate attributeName="stroke-dashoffset" from="120" to="0" dur="2s" fill="freeze"/></path>
+      <text x="8" y="105" fill="rgba(200,168,75,0.7)" font-size="9" font-family="monospace">pH</text>
+    </svg>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div id="mainNav">
+    <button class="active" onclick="showSection('s-inicio')">🏠 Inicio</button>
+    <button onclick="showSection('s-mol')">⚗️ Mol y masa</button>
+    <button onclick="showSection('s-conc')">🧪 Concentración</button>
+    <button onclick="showSection('s-ph')">⚖️ pH y acidez</button>
+    <button onclick="showSection('s-dosis')">💊 Dosis</button>
+    <button onclick="showSection('s-clinica')">🩺 Fórmulas clínicas</button>
+    <button onclick="showSection('s-tiempo')">⏳ Cambio en el tiempo</button>
+    <button onclick="showSection('s-beer')">🔬 Beer-Lambert</button>
+    <button onclick="showSection('s-gases')">💨 Gases y temperatura</button>
+    <button onclick="showSection('s-glosario')">📖 Buscar</button>
+    <button onclick="showSection('s-eval')">✏️ Actividades</button>
+  </div>
+</nav>
+
+<!-- INICIO -->
+<div class="section visible" id="s-inicio">
+  <h2>Bienvenida al glosario</h2>
+  <div class="guide-card">
+    <p>Este material reúne los principios y fórmulas de <strong style="color:var(--ucm-gold)">Química y Farmacia</strong> que aparecen en los problemas de <strong style="color:var(--ucm-gold)">Matemáticas I</strong>. No necesitas saber química avanzada: aquí está lo justo para entender cada contexto.</p>
+    <p style="margin-top:0.5rem">Cada fórmula indica <strong style="color:var(--ucm-gold)">en qué unidad del curso se usa</strong>. Es material de consulta: <strong style="color:var(--ucm-gold)">no reemplaza al formulario oficial</strong> de las evaluaciones (en las pruebas, las fórmulas de contexto vienen en el enunciado).</p>
+    <div class="guide-grid">
+      <div class="guide-item" onclick="showSection('s-mol')"><div class="gi-title">⚗️ Mol y masa</div><div class="gi-desc">Avogadro, masa molar</div></div>
+      <div class="guide-item" onclick="showSection('s-conc')"><div class="gi-title">🧪 Concentración</div><div class="gi-desc">Molaridad, %, ppm, dilución, mezclas</div></div>
+      <div class="guide-item" onclick="showSection('s-ph')"><div class="gi-title">⚖️ pH y acidez</div><div class="gi-desc">pH, pOH, Ka, Henderson-Hasselbalch</div></div>
+      <div class="guide-item" onclick="showSection('s-dosis')"><div class="gi-title">💊 Dosis</div><div class="gi-desc">Por peso, Young, Clark</div></div>
+      <div class="guide-item" onclick="showSection('s-clinica')"><div class="gi-title">🩺 Fórmulas clínicas</div><div class="gi-desc">ASC, goteo, PAM, IMC, TMB</div></div>
+      <div class="guide-item" onclick="showSection('s-tiempo')"><div class="gi-title">⏳ Cambio en el tiempo</div><div class="gi-desc">Vida media, crecimiento, diluciones seriadas</div></div>
+      <div class="guide-item" onclick="showSection('s-beer')"><div class="gi-title">🔬 Beer-Lambert</div><div class="gi-desc">Absorbancia, calibración</div></div>
+      <div class="guide-item" onclick="showSection('s-gases')"><div class="gi-title">💨 Gases y temperatura</div><div class="gi-desc">PV = nRT, Boyle, escalas</div></div>
+      <div class="guide-item" onclick="showSection('s-glosario')"><div class="gi-title">📖 Buscar</div><div class="gi-desc">Todos los términos</div></div>
+      <div class="guide-item" onclick="showSection('s-eval')"><div class="gi-title">✏️ Actividades</div><div class="gi-desc">Problemas con solución</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">📌 Cómo leer las etiquetas</div>
+    <p><span class="tag tag-q">Química</span> química general &nbsp; <span class="tag tag-f">Farmacia</span> farmacología y clínica &nbsp; <span class="tag tag-a">Ambas</span> ambas áreas</p>
+    <p style="margin-top:.4rem"><span class="tag tag-u">U1 · S2</span> unidad y sesión (S) o taller (T) del curso donde se usa; si solo aparece la unidad, es un contexto de esa unidad sin sesión fija. Unidades: <b>U1</b> Números reales · <b>U2</b> Funciones · <b>U3</b> Exponenciales y logaritmos · <b>U4</b> Sucesiones.</p>
+  </div>
+  <div class="card">
+    <div class="card-title">🔤 Símbolos que usamos</div>
+    <p>Para no confundir variables, en este glosario: \(m\) = masa (g) · \(M\) = masa molar (g/mol) · \(n\) = cantidad de sustancia (mol) · \(N\) = número de partículas · \(C\) = concentración · \(V\) = volumen · \(t\) = tiempo · \(T\) = temperatura (K).</p>
+  </div>
+  <div class="back-top"><button onclick="showSection('s-inicio');window.scrollTo(0,0)">↑ Volver al menú</button></div>
+</div>
+
+<!-- MOL Y MASA -->
+<div class="section" id="s-mol">
+  <h2>⚗️ Mol, masa molar y número de partículas</h2>
+  <div class="qyf-box"><div class="qyf-title">⚗️ Contexto disciplinar</div><p>El mol es la unidad fundamental de la química. Pasar de masa a moles, y de moles a partículas, es el primer cálculo en cualquier problema de laboratorio. Matemáticamente: proporciones y notación científica.</p></div>
+
+  <div class="card">
+    <div class="card-title">📘 Número de Avogadro <span class="tag tag-q">Química</span> <span class="tag tag-u">U1</span></div>
+    <div class="formula-principal">\[ N = n \cdot N_A \qquad N_A = 6{,}022 \times 10^{23}\ \text{mol}^{-1} \]</div>
+    <div class="def-box"><strong>Definición</strong>Un mol de cualquier sustancia contiene \(N_A \approx 6{,}022\times10^{23}\) partículas (átomos, moléculas o iones).</div>
+    <div class="example-box"><strong>▶ Ejemplo</strong>¿Cuántas moléculas hay en 3 mol de agua?
+    <div class="math-block">\[ N = 3 \times 6{,}022\times10^{23} \approx 1{,}807\times10^{24}\ \text{moléculas} \]</div></div>
+    <div class="uso"><b>Matemática involucrada:</b> potencias de 10 y notación científica.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📘 Masa molar y cantidad de sustancia <span class="tag tag-q">Química</span> <span class="tag tag-u">U1</span></div>
+    <div class="formula-principal">\[ n = \frac{m}{M} \]</div>
+    <div class="def-box"><strong>Definición</strong>La masa molar \(M\) (g/mol) es la masa de un mol de sustancia. La cantidad de sustancia \(n\) (mol) se obtiene dividiendo la masa \(m\) (g) por \(M\).</div>
+    <div class="example-box"><strong>▶ Ejemplo</strong>¿Cuántos moles hay en 90 g de glucosa (\(M = 180\) g/mol)?
+    <div class="math-block">\[ n = \frac{90}{180} = 0{,}5\ \text{mol} \]</div></div>
+    <div class="result-box"><strong>Despejes útiles</strong>\[ m = n\cdot M \qquad M = \frac{m}{n} \qquad N = \frac{m}{M}\cdot N_A \]</div>
+    <div class="uso"><b>Matemática involucrada:</b> fracciones, proporcionalidad y despejes.</div>
+  </div>
+  <div class="back-top"><button onclick="showSection('s-inicio');window.scrollTo(0,0)">↑ Volver al menú</button></div>
+</div>
+
+<!-- CONCENTRACIÓN -->
+<div class="section" id="s-conc">
+  <h2>🧪 Concentración de soluciones</h2>
+  <div class="qyf-box"><div class="qyf-title">⚗️💊 Contexto disciplinar</div><p>Preparar, diluir y mezclar soluciones es la tarea más común en laboratorios de química y farmacia. Matemáticamente: fracciones, porcentajes y ecuaciones racionales.</p></div>
+
+  <div class="card">
+    <div class="card-title">📘 Molaridad <span class="tag tag-a">Ambas</span> <span class="tag tag-u">U1</span></div>
+    <div class="formula-principal">\[ C = \frac{n}{V} \qquad \left[\frac{\text{mol}}{\text{L}} = \text{M}\right] \]</div>
+    <div class="def-box"><strong>Definición</strong>Moles de soluto por litro de solución. Una solución “0,1 M” tiene 0,1 mol de soluto en cada litro.</div>
+    <div class="example-box"><strong>▶ Ejemplo</strong>0,5 mol de NaOH en 250 mL (= 0,25 L):
+    <div class="math-block">\[ C = \frac{0{,}5}{0{,}25} = 2\ \text{M} \]</div></div>
+    <div class="warn-box"><strong>⚠ Atención</strong>El volumen va en <b>litros</b>: 250 mL = 0,25 L.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📘 Porcentajes de concentración <span class="tag tag-a">Ambas</span> <span class="tag tag-u">U1 · S1 · T3</span></div>
+    <div class="formula-principal">\[ \%\,m/v = \frac{m_{\text{soluto}}\ [\text{g}]}{V_{\text{solución}}\ [\text{mL}]} \times 100 \qquad \%\,m/m = \frac{m_{\text{soluto}}}{m_{\text{solución}}} \times 100 \qquad \%\,v/v = \frac{V_{\text{soluto}}}{V_{\text{solución}}} \times 100 \]</div>
+    <div class="def-box"><strong>Definición</strong><b>% m/v</b>: gramos de soluto por cada 100 mL de solución (el más usado en farmacia). <b>% m/m</b>: gramos de soluto por cada 100 g de solución. <b>% v/v</b>: mL de soluto por cada 100 mL de solución (por ejemplo, alcohol).</div>
+    <div class="example-box"><strong>▶ Ejemplos</strong>Suero fisiológico al 0,9 % m/v: 0,9 g de NaCl en cada 100 mL, es decir, 9 g por litro. &nbsp; Alcohol al 70 % v/v: 70 mL de etanol en cada 100 mL de solución.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📘 Partes por millón (ppm) <span class="tag tag-a">Ambas</span> <span class="tag tag-u">U1</span></div>
+    <div class="formula-principal">\[ \text{ppm} = \frac{m_{\text{soluto}}}{m_{\text{solución}}} \times 10^6 \qquad (\text{en agua: } 1\ \text{ppm} \approx 1\ \text{mg/L}) \]</div>
+    <div class="def-box"><strong>Definición</strong>Para concentraciones muy pequeñas: contaminantes, flúor en el agua, trazas de fármacos.</div>
+    <div class="example-box"><strong>▶ Ejemplo</strong>Agua potable con 5 ppm de flúor. ¿Cuánto flúor hay en 2 L?
+    <div class="math-block">\[ m \approx 5\ \tfrac{\text{mg}}{\text{L}}\times 2\ \text{L} = 10\ \text{mg} \]</div></div>
+    <div class="uso"><b>Matemática involucrada:</b> potencias de 10 y conversión de unidades.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📘 Dilución <span class="tag tag-a">Ambas</span> <span class="tag tag-u">U1 · S3 · T3</span> <span class="tag tag-u">U2</span></div>
+    <div class="formula-principal">\[ C_1 V_1 = C_2 V_2 \]</div>
+    <div class="def-box"><strong>Definición</strong>Al agregar solvente, la cantidad de soluto no cambia: solo cambia el volumen. Conociendo tres de las cuatro variables se despeja la cuarta.</div>
+    <div class="example-box"><strong>▶ Ejemplo</strong>¿Qué volumen de HCl 6 M se necesita para preparar 500 mL de HCl 0,5 M?
+    <div class="math-block">\[ V_1 = \frac{C_2 V_2}{C_1} = \frac{0{,}5 \times 500}{6} \approx 41{,}7\ \text{mL} \]</div></div>
+    <div class="uso"><b>Matemática involucrada:</b> despejes; con \(C_1V_1\) fijo, \(C_2\) y \(V_2\) son <b>inversamente proporcionales</b> (U2: función \(C_2 = k/V_2\)).</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📘 Mezcla de soluciones <span class="tag tag-a">Ambas</span> <span class="tag tag-u">U1 · T1 · S3</span></div>
+    <div class="formula-principal">\[ C_f = \frac{C_1 V_1 + C_2 V_2}{V_1 + V_2} \]</div>
+    <div class="def-box"><strong>Definición</strong>Concentración al mezclar dos soluciones del mismo soluto: es un <b>promedio ponderado</b> por los volúmenes. Por eso la mezcla siempre queda entre las dos concentraciones originales.</div>
+    <div class="example-box"><strong>▶ Ejemplo</strong>100 mL de HCl 2 M + 400 mL de HCl 0,5 M:
+    <div class="math-block">\[ C_f = \frac{2\cdot100 + 0{,}5\cdot400}{500} = \frac{400}{500} = 0{,}8\ \text{M} \]</div></div>
+    <div class="uso"><b>Matemática involucrada:</b> la “suma equivocada” del Taller 1 y las ecuaciones racionales de la Sesión 3 (¿cuánto agregar para llegar a cierta concentración?).</div>
+  </div>
+  <div class="back-top"><button onclick="showSection('s-inicio');window.scrollTo(0,0)">↑ Volver al menú</button></div>
+</div>
+
+<!-- pH -->
+<div class="section" id="s-ph">
+  <h2>⚖️ pH, acidez y soluciones tampón</h2>
+  <div class="qyf-box"><div class="qyf-title">⚗️💊 Contexto disciplinar</div><p>El pH determina la estabilidad y la absorción de los fármacos. La sangre se mantiene entre 7,35 y 7,45 gracias a sistemas tampón. Matemáticamente: logaritmos y potencias de 10.</p></div>
+
+  <div class="card">
+    <div class="card-title">📘 Definición de pH <span class="tag tag-a">Ambas</span> <span class="tag tag-u">U1 · S2 · T2 · T3 · S4</span> <span class="tag tag-u">U3</span></div>
+    <div class="formula-principal">\[ \text{pH} = -\log[\text{H}^+] \qquad [\text{H}^+] = 10^{-\text{pH}} \]</div>
+    <div class="def-box"><strong>Definición</strong>\([\text{H}^+]\) es la concentración de iones hidrógeno en mol/L. El logaritmo “comprime” concentraciones entre \(10^{-14}\) y 1 M en una escala de 0 a 14.</div>
+    <div class="example-box"><strong>▶ Ejemplo</strong>\([\text{H}^+] = 0{,}001\ \text{M}\):
+    <div class="math-block">\[ \text{pH} = -\log(10^{-3}) = 3 \]</div></div>
+    <div class="warn-box"><strong>⚠ Atención</strong>pH menor que 7: ácida; mayor que 7: básica. Bajar el pH en 1 unidad <b>multiplica</b> \([\text{H}^+]\) por 10. ¡No olvides el signo menos!</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📘 pH y pOH <span class="tag tag-a">Ambas</span> <span class="tag tag-u">U3</span></div>
+    <div class="formula-principal">\[ \text{pOH} = -\log[\text{OH}^-] \qquad \text{pH} + \text{pOH} = 14 \quad (25\,°\text{C}) \]</div>
+    <div class="def-box"><strong>Definición</strong>Viene de \([\text{H}^+][\text{OH}^-] = 10^{-14}\): al aplicar logaritmo, el producto se transforma en suma.</div>
+    <div class="example-box"><strong>▶ Ejemplo</strong>pH = 11 \(\Rightarrow\) pOH = 3 \(\Rightarrow\) \([\text{OH}^-] = 10^{-3}\ \text{M}\).</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📘 Constante de acidez Ka y pKa <span class="tag tag-a">Ambas</span> <span class="tag tag-u">U1 · T3</span> <span class="tag tag-u">U3</span></div>
+    <div class="formula-principal">\[ K_a = \frac{[\text{H}^+][\text{A}^-]}{[\text{HA}]} \qquad \text{pKa} = -\log K_a \]</div>
+    <div class="def-box"><strong>Definición</strong>Mide la fuerza de un ácido débil HA: a mayor \(K_a\) (menor pKa), más fuerte el ácido. Para calcular \([\text{H}^+]\) en una solución de ácido débil hay que resolver una <b>ecuación cuadrática</b> (Taller 3).</div>
+    <div class="example-box"><strong>▶ Ejemplo</strong>Ácido acético: \(K_a = 1{,}8\times10^{-5}\) \(\Rightarrow\) \(\text{pKa} \approx 4{,}74\).</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📘 Ecuación de Henderson-Hasselbalch <span class="tag tag-a">Ambas</span> <span class="tag tag-u">U3</span></div>
+    <div class="formula-principal">\[ \text{pH} = \text{pKa} + \log\!\left(\frac{[\text{A}^-]}{[\text{HA}]}\right) \]</div>
+    <div class="def-box"><strong>Definición</strong>Calcula el pH de una solución tampón (ácido débil + su base conjugada). Funciona bien cuando la razón \([\text{A}^-]/[\text{HA}]\) está entre 0,1 y 10, es decir, cuando el pH está a lo más 1 unidad del pKa.</div>
+    <div class="example-box"><strong>▶ Ejemplo</strong>Tampón acetato con razón 2 y pKa = 4,74:
+    <div class="math-block">\[ \text{pH} = 4{,}74 + \log 2 \approx 4{,}74 + 0{,}301 = 5{,}04 \]</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📘 Titulación ácido-base <span class="tag tag-a">Ambas</span> <span class="tag tag-u">U2</span></div>
+    <div class="formula-principal">\[ C_a V_a = C_b V_b \]</div>
+    <div class="def-box"><strong>Definición</strong>En el punto de equivalencia de un ácido y una base que reaccionan 1:1, los moles de ácido igualan a los de base. Permite despejar una concentración desconocida.</div>
+    <div class="example-box"><strong>▶ Ejemplo</strong>22 mL de NaOH 0,1 M neutralizan 25 mL de HCl:
+    <div class="math-block">\[ C_{\text{HCl}} = \frac{0{,}1 \times 22}{25} = 0{,}088\ \text{M} \]</div></div>
+  </div>
+  <div class="back-top"><button onclick="showSection('s-inicio');window.scrollTo(0,0)">↑ Volver al menú</button></div>
+</div>
+
+<!-- DOSIS -->
+<div class="section" id="s-dosis">
+  <h2>💊 Cálculo de dosis</h2>
+  <div class="qyf-box"><div class="qyf-title">💊 Contexto disciplinar</div><p>Calcular dosis es una competencia esencial en farmacia clínica. Matemáticamente: proporcionalidad, fracciones, ecuaciones y desigualdades.</p></div>
+
+  <div class="card">
+    <div class="card-title">📘 Dosis por peso corporal <span class="tag tag-f">Farmacia</span> <span class="tag tag-u">U2</span></div>
+    <div class="formula-principal">\[ D = d \cdot P \qquad (d\ \text{en mg/kg},\ P\ \text{en kg}) \]</div>
+    <div class="def-box"><strong>Definición</strong>La dosis es directamente proporcional al peso del paciente (U2: función lineal \(D(P) = dP\)).</div>
+    <div class="example-box"><strong>▶ Ejemplo</strong>5 mg/kg para un paciente de 60 kg: \(D = 5\times60 = 300\ \text{mg}\).</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📘 Reglas pediátricas de Young y de Clark <span class="tag tag-f">Farmacia</span> <span class="tag tag-u">U1 · T1 · S4 · T4</span></div>
+    <div class="formula-principal">\[ \text{Young: } D_{\text{niño}} = \frac{E}{E+12}\cdot D_{\text{adulto}} \qquad \text{Clark: } D_{\text{niño}} = \frac{P}{70}\cdot D_{\text{adulto}} \]</div>
+    <div class="def-box"><strong>Definición</strong>Estiman la dosis infantil a partir de la de adulto: Young usa la edad \(E\) (años); Clark, el peso \(P\) (kg). En la práctica clínica se prefieren las reglas por peso o por superficie corporal, porque los niños de una misma edad pueden pesar muy distinto.</div>
+    <div class="example-box"><strong>▶ Ejemplos</strong>Niño de 4 años, \(D_{\text{adulto}}=600\) mg (Young): \(\;D = \tfrac{4}{16}\times600 = 150\ \text{mg}\).<br>Niño de 20 kg, \(D_{\text{adulto}}=700\) mg (Clark): \(\;D = \tfrac{20}{70}\times700 = 200\ \text{mg}\).</div>
+    <div class="uso"><b>Matemática involucrada:</b> fracciones (Taller 1), desigualdades racionales (Sesión 4: ¿para qué edades la dosis queda en un rango?).</div>
+  </div>
+  <div class="back-top"><button onclick="showSection('s-inicio');window.scrollTo(0,0)">↑ Volver al menú</button></div>
+</div>
+
+<!-- CLÍNICA -->
+<div class="section" id="s-clinica">
+  <h2>🩺 Fórmulas clínicas</h2>
+  <div class="qyf-box"><div class="qyf-title">💊 Contexto disciplinar</div><p>Fórmulas que se usan a diario en hospitales y farmacias. Saber <b>despejarlas</b> permite usarlas en cualquier dirección.</p></div>
+
+  <div class="card">
+    <div class="card-title">📘 Superficie corporal (Mosteller) <span class="tag tag-f">Farmacia</span> <span class="tag tag-u">U1 · T2 · S3</span></div>
+    <div class="formula-principal">\[ \text{ASC} = \sqrt{\frac{P \cdot H}{3600}}\ \ \text{m}^2 \qquad (P\ \text{en kg},\ H\ \text{en cm}) \]</div>
+    <div class="def-box"><strong>Definición</strong>Área de superficie corporal. Muchas dosis (por ejemplo, de quimioterapia) se indican en mg por m² de superficie.</div>
+    <div class="example-box"><strong>▶ Ejemplo</strong>Paciente de 70 kg y 170 cm:
+    <div class="math-block">\[ \text{ASC} = \sqrt{\frac{70\cdot170}{3600}} \approx 1{,}82\ \text{m}^2 \]</div></div>
+    <div class="uso"><b>Matemática involucrada:</b> raíces y exponentes racionales (Taller 2); ecuación con radical para despejar el peso (Sesión 3).</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📘 Velocidad de goteo <span class="tag tag-f">Farmacia</span> <span class="tag tag-u">U1 · S3 · T3</span></div>
+    <div class="formula-principal">\[ g = \frac{V\cdot f}{t} \qquad (g\ \text{gotas/min},\ V\ \text{mL},\ t\ \text{min}) \]</div>
+    <div class="def-box"><strong>Definición</strong>\(f\) es el factor del equipo: macrogotero \(f=20\) gotas/mL; microgotero \(f=60\) gotas/mL.</div>
+    <div class="example-box"><strong>▶ Ejemplo</strong>1000 mL en 8 horas (480 min) con macrogotero:
+    <div class="math-block">\[ g = \frac{1000\cdot20}{480} \approx 41{,}7\ \text{gotas/min} \]</div></div>
+    <div class="warn-box"><strong>⚠ Atención</strong>El tiempo va en <b>minutos</b>. Si la indicación está en horas, multiplica por 60.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📘 Presión arterial media (PAM) <span class="tag tag-f">Farmacia</span> <span class="tag tag-u">U1 · S3 · T3</span></div>
+    <div class="formula-principal">\[ \text{PAM} = \frac{PS + 2\,PD}{3} \qquad (\text{mmHg}) \]</div>
+    <div class="def-box"><strong>Definición</strong>\(PS\): presión sistólica; \(PD\): presión diastólica. Es un promedio ponderado: la diastólica pesa el doble porque el corazón pasa más tiempo en diástole.</div>
+    <div class="example-box"><strong>▶ Ejemplo</strong>Presión 120/80: \(\;\text{PAM} = \tfrac{120+160}{3} \approx 93{,}3\ \text{mmHg}\).</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📘 Índice de masa corporal (IMC) <span class="tag tag-f">Farmacia</span> <span class="tag tag-u">U1 · S4</span></div>
+    <div class="formula-principal">\[ \text{IMC} = \frac{P}{H^2} \qquad (P\ \text{en kg},\ H\ \text{en m}) \]</div>
+    <div class="def-box"><strong>Definición</strong>Se considera normal un IMC entre 18,5 y 25 (kg/m²).</div>
+    <div class="example-box"><strong>▶ Ejemplo</strong>70 kg y 1,75 m: \(\;\text{IMC} = \tfrac{70}{1{,}75^2} \approx 22{,}9\) (normal).</div>
+    <div class="warn-box"><strong>⚠ Atención</strong>La altura va en <b>metros</b> y elevada al cuadrado.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📘 Tasa metabólica basal (Harris-Benedict, mujeres) <span class="tag tag-f">Farmacia</span> <span class="tag tag-u">U1 · S3</span> <span class="tag tag-u">U2</span></div>
+    <div class="formula-principal">\[ \text{TMB} = 665{,}1 + 9{,}563\,P + 1{,}850\,H - 4{,}676\,E \quad (\text{kcal/día}) \]</div>
+    <div class="def-box"><strong>Definición</strong>Energía que el cuerpo gasta en reposo. \(P\) en kg, \(H\) en cm, \(E\) en años. Para hombres los coeficientes son otros.</div>
+    <div class="uso"><b>Matemática involucrada:</b> expresión lineal en varias variables; despejar una de ellas.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📘 Ventana terapéutica <span class="tag tag-f">Farmacia</span> <span class="tag tag-u">U1 · S4 · T4</span></div>
+    <div class="formula-principal">\[ C_{\text{mín. eficaz}} \;\le\; C(t) \;\le\; C_{\text{mín. tóxica}} \]</div>
+    <div class="def-box"><strong>Definición</strong>Rango de concentraciones en sangre en que un fármaco es eficaz sin ser tóxico. Encontrar <b>cuándo</b> la concentración está en ese rango es resolver una desigualdad.</div>
+    <div class="uso"><b>Matemática involucrada:</b> inecuaciones cuadráticas y resolución gráfica (S4).</div>
+  </div>
+  <div class="back-top"><button onclick="showSection('s-inicio');window.scrollTo(0,0)">↑ Volver al menú</button></div>
+</div>
+
+<!-- CAMBIO EN EL TIEMPO -->
+<div class="section" id="s-tiempo">
+  <h2>⏳ Cambio en el tiempo: eliminación, decaimiento y crecimiento</h2>
+  <div class="qyf-box"><div class="qyf-title">⚗️💊 Contexto disciplinar</div><p>Los fármacos se eliminan, los isótopos decaen y las bacterias se multiplican: todos son procesos que cambian <b>multiplicativamente</b>. Matemáticamente: potencias, exponenciales, logaritmos y sucesiones geométricas.</p></div>
+
+  <div class="card">
+    <div class="card-title">📘 Vida media (eliminación de un fármaco) <span class="tag tag-f">Farmacia</span> <span class="tag tag-u">U1 · S2 · T2</span> <span class="tag tag-u">U3</span></div>
+    <div class="formula-principal">\[ Q(t) = Q_0\left(\frac{1}{2}\right)^{t/t_{1/2}} \]</div>
+    <div class="def-box"><strong>Definición</strong>La vida media \(t_{1/2}\) es el tiempo en que la cantidad (o la concentración) se reduce a la mitad. \(Q_0\) es la cantidad inicial.</div>
+    <div class="example-box"><strong>▶ Ejemplo</strong>Vida media de 6 h. ¿Qué fracción queda a las 18 h?
+    <div class="math-block">\[ \left(\tfrac12\right)^{18/6} = \left(\tfrac12\right)^3 = \tfrac18 = 12{,}5\,\% \]</div></div>
+    <div class="result-box"><strong>¿Cuánto tiempo hasta que quede una fracción \(p\)?</strong>\[ \left(\tfrac12\right)^{t/t_{1/2}} = p \;\Longrightarrow\; t = t_{1/2}\cdot\frac{\log p}{\log 0{,}5} \]</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📘 Constante de eliminación \(k\) <span class="tag tag-f">Farmacia</span> <span class="tag tag-u">U3</span></div>
+    <div class="formula-principal">\[ C(t) = C_0\, e^{-kt} \qquad t_{1/2} = \frac{\ln 2}{k} \approx \frac{0{,}693}{k} \]</div>
+    <div class="def-box"><strong>Definición</strong>El mismo modelo escrito con base \(e\). \(k\) (h⁻¹) es la constante de eliminación. Las dos formas son equivalentes: \(e^{-kt} = \left(\tfrac12\right)^{t/t_{1/2}}\).</div>
+    <div class="result-box"><strong>¿De dónde sale \(\ln 2\)?</strong>A la vida media queda la mitad: \(C_0 e^{-k\,t_{1/2}} = \tfrac{C_0}{2}\). Dividiendo por \(C_0\) y aplicando \(\ln\): \(-k\,t_{1/2} = \ln\tfrac12 = -\ln 2\), así que \(t_{1/2} = \tfrac{\ln 2}{k}\).</div>
+    <div class="example-box"><strong>▶ Ejemplo</strong>\(k=0{,}0693\ \text{h}^{-1}\): \(\;t_{1/2} = \tfrac{0{,}693}{0{,}0693} = 10\ \text{h}\).</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📘 Decaimiento radiactivo <span class="tag tag-q">Química</span> <span class="tag tag-u">U1 · S2 · T2</span> <span class="tag tag-u">U3</span></div>
+    <div class="formula-principal">\[ \frac{N}{N_0} = \left(\frac{1}{2}\right)^{t/t_{1/2}} \]</div>
+    <div class="def-box"><strong>Definición</strong>El mismo modelo de la vida media, aplicado a isótopos usados en medicina nuclear: yodo-131 (\(t_{1/2}\approx 8\) días), tecnecio-99m (\(t_{1/2}\approx 6\) h).</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📘 Crecimiento bacteriano <span class="tag tag-a">Ambas</span> <span class="tag tag-u">U1 · S2 · T2</span> <span class="tag tag-u">U3</span></div>
+    <div class="formula-principal">\[ N(t) = N_0 \cdot 2^{t/t_d} \qquad \text{o bien} \qquad N(t) = N_0\, e^{rt} \]</div>
+    <div class="def-box"><strong>Definición</strong>\(t_d\): tiempo de duplicación. \(r\): tasa de crecimiento. Relación: \(t_d = \tfrac{\ln 2}{r}\). El tiempo de duplicación no depende de la cantidad inicial.</div>
+    <div class="example-box"><strong>▶ Ejemplo</strong>Un cultivo se duplica cada hora. ¿Cuándo pasa de 1 a 1000 bacterias?
+    <div class="math-block">\[ 2^t = 1000 \;\Rightarrow\; t = \frac{\log 1000}{\log 2} \approx 9{,}97\ \text{h} \]</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📘 Diluciones seriadas <span class="tag tag-a">Ambas</span> <span class="tag tag-u">U4</span></div>
+    <div class="formula-principal">\[ C_n = C_0 \cdot r^{\,n} \qquad (r = \text{factor de dilución, por ejemplo } \tfrac{1}{10}) \]</div>
+    <div class="def-box"><strong>Definición</strong>Se diluye repetidamente con el mismo factor. Las concentraciones forman una <b>sucesión geométrica</b>.</div>
+    <div class="example-box"><strong>▶ Ejemplo</strong>Solución de 0,5 M diluida 1:10 cuatro veces:
+    <div class="math-block">\[ C_4 = 0{,}5\cdot\left(\tfrac{1}{10}\right)^4 = 5\times10^{-5}\ \text{M} \]</div></div>
+  </div>
+  <div class="back-top"><button onclick="showSection('s-inicio');window.scrollTo(0,0)">↑ Volver al menú</button></div>
+</div>
+
+<!-- BEER-LAMBERT -->
+<div class="section" id="s-beer">
+  <h2>🔬 Ley de Beer-Lambert y espectrofotometría</h2>
+  <div class="qyf-box"><div class="qyf-title">⚗️💊 Contexto disciplinar</div><p>La técnica cuantitativa más usada en el laboratorio analítico y en farmacia. Matemáticamente: función lineal (absorbancia) y logaritmos (transmitancia).</p></div>
+
+  <div class="card">
+    <div class="card-title">📘 Ley de Beer-Lambert <span class="tag tag-a">Ambas</span> <span class="tag tag-u">U2</span></div>
+    <div class="formula-principal">\[ A = \varepsilon \cdot \ell \cdot C \]</div>
+    <div class="def-box"><strong>Definición</strong>La absorbancia \(A\) es proporcional a la concentración \(C\) (M), al camino óptico \(\ell\) (cm) y al coeficiente de absorción molar \(\varepsilon\) (L/(mol·cm)). El gráfico de \(A\) en función de \(C\) es una recta que pasa por el origen.</div>
+    <div class="example-box"><strong>▶ Ejemplo</strong>\(\varepsilon=5000\), \(\ell=1\) cm, \(C=0{,}0002\) M:
+    <div class="math-block">\[ A = 5000\times1\times0{,}0002 = 1{,}0 \]</div></div>
+    <div class="warn-box"><strong>⚠ Válida para</strong>soluciones diluidas (en la práctica, absorbancias menores que 1,5 aproximadamente).</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📘 Transmitancia y absorbancia <span class="tag tag-a">Ambas</span> <span class="tag tag-u">U3</span></div>
+    <div class="formula-principal">\[ T = \frac{I}{I_0} \qquad A = -\log T \]</div>
+    <div class="def-box"><strong>Definición</strong>La transmitancia \(T\) es la fracción de luz que atraviesa la muestra. Si \(T\) se divide por 10, \(A\) aumenta en 1 unidad.</div>
+    <div class="example-box"><strong>▶ Ejemplo</strong>Pasa el 1 % de la luz (\(T=0{,}01\)): \(\;A = -\log(0{,}01) = 2\).</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📘 Curva de calibración <span class="tag tag-a">Ambas</span> <span class="tag tag-u">U2</span></div>
+    <div class="formula-principal">\[ A = a + b\cdot C \quad\Longrightarrow\quad C_{\text{muestra}} = \frac{A - a}{b} \]</div>
+    <div class="def-box"><strong>Definición</strong>Recta obtenida con soluciones patrón de concentración conocida. Despejando \(C\) se obtiene la concentración de una muestra a partir de su absorbancia.</div>
+    <div class="example-box"><strong>▶ Ejemplo</strong>Recta \(A = 0{,}05 + 120\,C\); muestra con \(A=0{,}65\):
+    <div class="math-block">\[ C = \frac{0{,}65-0{,}05}{120} = 0{,}005\ \text{M} \]</div></div>
+  </div>
+  <div class="back-top"><button onclick="showSection('s-inicio');window.scrollTo(0,0)">↑ Volver al menú</button></div>
+</div>
+
+<!-- GASES Y TEMPERATURA -->
+<div class="section" id="s-gases">
+  <h2>💨 Gases y temperatura</h2>
+  <div class="qyf-box"><div class="qyf-title">⚗️ Contexto disciplinar</div><p>Gases medicinales (oxígeno, óxido nitroso), almacenamiento y cadena de frío. Matemáticamente: proporcionalidad directa e inversa, funciones lineales.</p></div>
+
+  <div class="card">
+    <div class="card-title">📘 Ley de los gases ideales <span class="tag tag-q">Química</span> <span class="tag tag-u">U2</span></div>
+    <div class="formula-principal">\[ PV = nRT \qquad R = 0{,}0821\ \frac{\text{L}\cdot\text{atm}}{\text{mol}\cdot\text{K}} \]</div>
+    <div class="def-box"><strong>Definición</strong>Relaciona presión \(P\) (atm), volumen \(V\) (L), cantidad \(n\) (mol) y temperatura \(T\) (K). \(R\) es la constante de los gases (su valor depende de las unidades; con atm y litros es 0,0821).</div>
+    <div class="example-box"><strong>▶ Ejemplo</strong>0,1 mol a 300 K y 1 atm:
+    <div class="math-block">\[ V = \frac{nRT}{P} = \frac{0{,}1\times0{,}0821\times300}{1} \approx 2{,}46\ \text{L} \]</div></div>
+    <div class="warn-box"><strong>⚠ Siempre \(T\) en kelvin:</strong> \(T[\text{K}] = T[°\text{C}] + 273\).</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📘 Ley de Boyle <span class="tag tag-q">Química</span> <span class="tag tag-u">U2</span></div>
+    <div class="formula-principal">\[ P_1 V_1 = P_2 V_2 \qquad (T\ \text{constante}) \]</div>
+    <div class="def-box"><strong>Definición</strong>A temperatura constante, presión y volumen son <b>inversamente proporcionales</b>: \(P = \tfrac{k}{V}\). Es un ejemplo clásico de función racional.</div>
+    <div class="example-box"><strong>▶ Ejemplo</strong>Gas a 2 atm en 4 L; la presión baja a 1 atm: \(\;V_2 = \tfrac{2\times4}{1} = 8\ \text{L}\).</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📘 Escalas de temperatura <span class="tag tag-a">Ambas</span> <span class="tag tag-u">U1 · S4</span> <span class="tag tag-u">U2</span></div>
+    <div class="formula-principal">\[ T_{\text{C}} = \frac{5}{9}\left(T_{\text{F}} - 32\right) \qquad T_{\text{K}} = T_{\text{C}} + 273 \]</div>
+    <div class="def-box"><strong>Definición</strong>Conversiones entre grados Celsius, Fahrenheit y kelvin. Son funciones lineales.</div>
+    <div class="example-box"><strong>▶ Ejemplo</strong>Cadena de frío de vacunas, entre 2 y 8 °C: en Fahrenheit, entre 35,6 y 46,4 °F (Sesión 4).</div>
+  </div>
+  <div class="back-top"><button onclick="showSection('s-inicio');window.scrollTo(0,0)">↑ Volver al menú</button></div>
+</div>
+
+<!-- GLOSARIO -->
+<div class="section" id="s-glosario">
+  <h2>📖 Buscar un término</h2>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="gSearch" placeholder="Buscar término, fórmula o concepto..." oninput="gRender()">
+  </div>
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="gFilter('todos',this)">Todos</button>
+    <button class="filter-btn" onclick="gFilter('U1',this)">Unidad I</button>
+    <button class="filter-btn" onclick="gFilter('U2',this)">Unidad II</button>
+    <button class="filter-btn" onclick="gFilter('U3',this)">Unidad III</button>
+    <button class="filter-btn" onclick="gFilter('U4',this)">Unidad IV</button>
+  </div>
+  <div class="result-count" id="gCount"></div>
+  <div id="gContent"></div>
+  <div class="back-top"><button onclick="showSection('s-inicio');window.scrollTo(0,0)">↑ Volver al menú</button></div>
+</div>
+
+<!-- ACTIVIDADES -->
+<div class="section" id="s-eval">
+  <h2>✏️ Actividades de aplicación</h2>
+  <p style="color:var(--text-muted);margin-bottom:1.5rem">Resuelve cada problema antes de ver la solución.</p>
+
+  <div class="eval-card">
+    <div class="eval-num">1</div>
+    <div class="eval-title">Vida media y dosis residual</div>
+    <p>Un paciente recibe 480 mg de un antibiótico con vida media de 6 h. ¿Después de cuánto tiempo queda menos del 5 % de la dosis?</p>
+    <button class="ver-btn" onclick="toggleSol('sol1',this)">▶ Ver solución</button>
+    <div class="solucion" id="sol1">
+      <div class="sol-step">Condición: \(\left(\tfrac12\right)^{t/6} < 0{,}05\).</div>
+      <div class="sol-step">Aplicando logaritmo (y recordando que \(\log 0{,}5 < 0\), por lo que la desigualdad se invierte al dividir): \(\dfrac{t}{6} > \dfrac{\log 0{,}05}{\log 0{,}5} \approx 4{,}32\).</div>
+      <div class="result-box"><strong>✓ Resultado</strong>\[t > 6 \times 4{,}32 \approx 25{,}9\ \text{horas}\]A partir de unas 26 horas queda menos del 5 %. (No hace falta esperar 5 vidas medias completas: el tiempo es continuo.)</div>
+    </div>
+  </div>
+
+  <div class="eval-card">
+    <div class="eval-num">2</div>
+    <div class="eval-title">Preparación de un tampón</div>
+    <p>Se necesita un tampón fosfato de pH 7,0. Se dispone de \(\text{H}_2\text{PO}_4^-\) (ácido) y \(\text{HPO}_4^{2-}\) (base conjugada), con pKa = 7,2. ¿Qué razón \([\text{base}]/[\text{ácido}]\) se debe usar?</p>
+    <button class="ver-btn" onclick="toggleSol('sol2',this)">▶ Ver solución</button>
+    <div class="solucion" id="sol2">
+      <div class="sol-step">Henderson-Hasselbalch: \(7{,}0 = 7{,}2 + \log r\;\Rightarrow\;\log r = -0{,}2\).</div>
+      <div class="result-box"><strong>✓ Resultado</strong>\[r = 10^{-0{,}2} \approx 0{,}63\]Por cada mol de \(\text{H}_2\text{PO}_4^-\) se usan unos 0,63 mol de \(\text{HPO}_4^{2-}\).</div>
+    </div>
+  </div>
+
+  <div class="eval-card">
+    <div class="eval-num">3</div>
+    <div class="eval-title">Dilución y curva de calibración</div>
+    <p>Se toman 2 mL de una muestra de glucosa y se diluyen hasta 100 mL. La solución diluida tiene absorbancia \(A=0{,}480\) y la curva de calibración es \(A = 120\,C\) (\(C\) en mol/L). ¿Cuál es la concentración de la muestra original?</p>
+    <button class="ver-btn" onclick="toggleSol('sol3',this)">▶ Ver solución</button>
+    <div class="solucion" id="sol3">
+      <div class="sol-step"><b>Paso 1:</b> \(C_{\text{diluida}} = \tfrac{0{,}480}{120} = 0{,}004\) mol/L.</div>
+      <div class="sol-step"><b>Paso 2:</b> \(C_1V_1 = C_2V_2\;\Rightarrow\; C_1 = \tfrac{0{,}004\times100}{2}\).</div>
+      <div class="result-box"><strong>✓ Resultado</strong>\[C_{\text{original}} = 0{,}2\ \text{mol/L}\]</div>
+    </div>
+  </div>
+
+  <div class="eval-card">
+    <div class="eval-num">4</div>
+    <div class="eval-title">Mezcla de soluciones salinas</div>
+    <p>Se mezclan 200 mL de NaCl al 9 % m/v con 300 mL de NaCl al 3 % m/v. ¿Cuál es la concentración final en % m/v?</p>
+    <button class="ver-btn" onclick="toggleSol('sol4',this)">▶ Ver solución</button>
+    <div class="solucion" id="sol4">
+      <div class="sol-step">NaCl: \(\;0{,}09\times200 = 18\) g \(\;+\;0{,}03\times300 = 9\) g \(\;=27\) g, en 500 mL.</div>
+      <div class="result-box"><strong>✓ Resultado</strong>\[\%\,m/v = \frac{27}{500}\times100 = 5{,}4\,\%\]Queda entre 3 % y 9 %, como toda mezcla.</div>
+    </div>
+  </div>
+
+  <div class="eval-card">
+    <div class="eval-num">5</div>
+    <div class="eval-title">Despejar el peso en la fórmula de Mosteller</div>
+    <p>Un niño de 120 cm tiene una superficie corporal de 0,9 m². ¿Cuánto pesa?</p>
+    <button class="ver-btn" onclick="toggleSol('sol5',this)">▶ Ver solución</button>
+    <div class="solucion" id="sol5">
+      <div class="sol-step">\(0{,}9 = \sqrt{\tfrac{120\,P}{3600}}\;\Rightarrow\;0{,}81 = \tfrac{120\,P}{3600}\) (elevando al cuadrado).</div>
+      <div class="result-box"><strong>✓ Resultado</strong>\[P = \frac{0{,}81\times3600}{120} = 24{,}3\ \text{kg}\]</div>
+    </div>
+  </div>
+  <div class="back-top"><button onclick="showSection('s-inicio');window.scrollTo(0,0)">↑ Volver al menú</button></div>
+</div>
+
+<footer>
+  <span>QYF 114 — Matemáticas I</span> &nbsp;|&nbsp; Departamento de Matemática, Física y Estadística &nbsp;|&nbsp; Universidad Católica del Maule
+  <br>Material elaborado con apoyo de <span>Claude (Anthropic)</span>
+</footer>
+
+<script>
+const sectionIds = ['s-inicio','s-mol','s-conc','s-ph','s-dosis','s-clinica','s-tiempo','s-beer','s-gases','s-glosario','s-eval'];
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('visible'));
+  document.getElementById(id).classList.add('visible');
+  document.querySelectorAll('#mainNav button').forEach((b,i)=>b.classList.toggle('active',sectionIds[i]===id));
+  window.scrollTo(0,0);
+  if(id==='s-glosario') gRender();
+}
+function toggleSol(id,btn){
+  const sol=document.getElementById(id);
+  const v=sol.classList.toggle('visible');
+  btn.textContent=v?'▼ Ocultar solución':'▶ Ver solución';
+  if(v&&window.MathJax&&MathJax.typesetPromise) MathJax.typesetPromise([sol]);
+}
+
+const gData=[
+  {area:'quimica',cat:'Mol y masa',name:'Número de Avogadro',formula:'N = n · Nₐ  (Nₐ ≈ 6,022×10²³ mol⁻¹)',def:'Un mol contiene unos 6,022×10²³ partículas.',uso:['U1'],u:'U1',section:'s-mol'},
+  {area:'quimica',cat:'Mol y masa',name:'Masa molar y moles',formula:'n = m / M',def:'Moles = masa (g) / masa molar (g/mol).',uso:['U1'],u:'U1',section:'s-mol'},
+  {area:'ambos',cat:'Concentración',name:'Molaridad',formula:'C = n / V  [mol/L]',def:'Moles de soluto por litro de solución.',uso:['U1'],u:'U1',section:'s-conc'},
+  {area:'ambos',cat:'Concentración',name:'Porcentajes m/v, m/m y v/v',formula:'%m/v = (g soluto / mL solución)×100',def:'% m/v: gramos por 100 mL (el más usado en farmacia). % m/m: gramos por 100 g. % v/v: mL por 100 mL.',uso:['U1'],u:'U1 · S1 · T3',section:'s-conc'},
+  {area:'ambos',cat:'Concentración',name:'Partes por millón (ppm)',formula:'ppm = (m soluto / m solución)×10⁶',def:'Para concentraciones muy bajas. En agua, 1 ppm ≈ 1 mg/L.',uso:['U1'],u:'U1',section:'s-conc'},
+  {area:'ambos',cat:'Concentración',name:'Dilución',formula:'C₁V₁ = C₂V₂',def:'La cantidad de soluto se conserva al diluir. C y V son inversamente proporcionales.',uso:['U1','U2'],u:'U1 · S3 · T3 · U2',section:'s-conc'},
+  {area:'ambos',cat:'Concentración',name:'Mezcla de soluciones',formula:'C_f = (C₁V₁ + C₂V₂)/(V₁ + V₂)',def:'Promedio ponderado: la mezcla queda entre las dos concentraciones.',uso:['U1'],u:'U1 · T1 · S3',section:'s-conc'},
+  {area:'ambos',cat:'pH y acidez',name:'pH',formula:'pH = −log[H⁺] ;  [H⁺] = 10^(−pH)',def:'Escala logarítmica de acidez. Bajar 1 unidad de pH multiplica [H⁺] por 10.',uso:['U1','U3'],u:'U1 · S2 · T2 · T3 · S4 · U3',section:'s-ph'},
+  {area:'ambos',cat:'pH y acidez',name:'pH y pOH',formula:'pH + pOH = 14  (25 °C)',def:'Consecuencia de [H⁺][OH⁻] = 10⁻¹⁴.',uso:['U3'],u:'U3',section:'s-ph'},
+  {area:'ambos',cat:'pH y acidez',name:'Ka y pKa',formula:'Ka = [H⁺][A⁻]/[HA] ;  pKa = −log Ka',def:'Fuerza de un ácido débil. Calcular [H⁺] lleva a una ecuación cuadrática.',uso:['U1','U3'],u:'U1 · T3 · U3',section:'s-ph'},
+  {area:'ambos',cat:'pH y acidez',name:'Henderson-Hasselbalch',formula:'pH = pKa + log([A⁻]/[HA])',def:'pH de una solución tampón.',uso:['U3'],u:'U3',section:'s-ph'},
+  {area:'ambos',cat:'pH y acidez',name:'Titulación ácido-base',formula:'C_a·V_a = C_b·V_b',def:'En el punto de equivalencia (reacción 1:1), moles de ácido = moles de base.',uso:['U2'],u:'U2',section:'s-ph'},
+  {area:'farmacia',cat:'Dosis',name:'Dosis por peso',formula:'D = d · P  (d en mg/kg)',def:'Proporcionalidad directa: función lineal del peso.',uso:['U2'],u:'U2',section:'s-dosis'},
+  {area:'farmacia',cat:'Dosis',name:'Regla de Young',formula:'D_niño = E/(E+12) · D_adulto',def:'Estimación pediátrica por edad (E en años).',uso:['U1'],u:'U1 · T1 · T4',section:'s-dosis'},
+  {area:'farmacia',cat:'Dosis',name:'Regla de Clark',formula:'D_niño = (P/70) · D_adulto',def:'Estimación pediátrica por peso (P en kg).',uso:['U1'],u:'U1 · S4',section:'s-dosis'},
+  {area:'farmacia',cat:'Fórmulas clínicas',name:'Superficie corporal (Mosteller)',formula:'ASC = √(P·H/3600)  m²',def:'P en kg, H en cm. Base de dosis por m².',uso:['U1'],u:'U1 · T2 · S3',section:'s-clinica'},
+  {area:'farmacia',cat:'Fórmulas clínicas',name:'Velocidad de goteo',formula:'g = V·f / t',def:'g en gotas/min, V en mL, t en minutos. Macrogotero f = 20; microgotero f = 60.',uso:['U1'],u:'U1 · S3 · T3',section:'s-clinica'},
+  {area:'farmacia',cat:'Fórmulas clínicas',name:'Presión arterial media (PAM)',formula:'PAM = (PS + 2·PD)/3',def:'Promedio ponderado de las presiones sistólica y diastólica.',uso:['U1'],u:'U1 · S3 · T3',section:'s-clinica'},
+  {area:'farmacia',cat:'Fórmulas clínicas',name:'Índice de masa corporal (IMC)',formula:'IMC = P / H²',def:'P en kg, H en metros. Normal: entre 18,5 y 25.',uso:['U1'],u:'U1 · S4',section:'s-clinica'},
+  {area:'farmacia',cat:'Fórmulas clínicas',name:'Tasa metabólica basal',formula:'TMB = 665,1 + 9,563P + 1,850H − 4,676E',def:'Harris-Benedict para mujeres (kcal/día).',uso:['U1','U2'],u:'U1 · S3 · U2',section:'s-clinica'},
+  {area:'farmacia',cat:'Fórmulas clínicas',name:'Ventana terapéutica',formula:'C mín. eficaz ≤ C(t) ≤ C mín. tóxica',def:'Rango de concentraciones eficaces y no tóxicas. Se resuelve con desigualdades.',uso:['U1'],u:'U1 · S4 · T4',section:'s-clinica'},
+  {area:'farmacia',cat:'Cambio en el tiempo',name:'Vida media',formula:'Q(t) = Q₀·(1/2)^(t/t½)',def:'Tiempo en que la cantidad se reduce a la mitad.',uso:['U1','U3'],u:'U1 · S2 · T2 · U3',section:'s-tiempo'},
+  {area:'farmacia',cat:'Cambio en el tiempo',name:'Constante de eliminación',formula:'C(t) = C₀·e^(−kt) ;  t½ = ln 2 / k',def:'El mismo modelo con base e.',uso:['U3'],u:'U3',section:'s-tiempo'},
+  {area:'quimica',cat:'Cambio en el tiempo',name:'Decaimiento radiactivo',formula:'N/N₀ = (1/2)^(t/t½)',def:'Isótopos de medicina nuclear: yodo-131, tecnecio-99m.',uso:['U1','U3'],u:'U1 · S2 · T2 · U3',section:'s-tiempo'},
+  {area:'ambos',cat:'Cambio en el tiempo',name:'Crecimiento bacteriano',formula:'N(t) = N₀·2^(t/t_d)  o  N₀·e^(rt)',def:'Tiempo de duplicación t_d = ln 2 / r; no depende de la cantidad inicial.',uso:['U1','U3'],u:'U1 · S2 · T2 · U3',section:'s-tiempo'},
+  {area:'ambos',cat:'Cambio en el tiempo',name:'Diluciones seriadas',formula:'Cₙ = C₀·rⁿ',def:'Sucesión geométrica de concentraciones.',uso:['U4'],u:'U4',section:'s-tiempo'},
+  {area:'ambos',cat:'Beer-Lambert',name:'Ley de Beer-Lambert',formula:'A = ε·ℓ·C',def:'Absorbancia proporcional a la concentración: función lineal.',uso:['U2'],u:'U2',section:'s-beer'},
+  {area:'ambos',cat:'Beer-Lambert',name:'Transmitancia',formula:'T = I/I₀ ;  A = −log T',def:'Si T se divide por 10, A aumenta en 1.',uso:['U3'],u:'U3',section:'s-beer'},
+  {area:'ambos',cat:'Beer-Lambert',name:'Curva de calibración',formula:'A = a + b·C  →  C = (A − a)/b',def:'Recta para obtener la concentración de una muestra.',uso:['U2'],u:'U2',section:'s-beer'},
+  {area:'quimica',cat:'Gases y temperatura',name:'Gases ideales',formula:'PV = nRT',def:'R = 0,0821 L·atm/(mol·K). Temperatura siempre en kelvin.',uso:['U2'],u:'U2',section:'s-gases'},
+  {area:'quimica',cat:'Gases y temperatura',name:'Ley de Boyle',formula:'P₁V₁ = P₂V₂',def:'A temperatura constante, P y V son inversamente proporcionales.',uso:['U2'],u:'U2',section:'s-gases'},
+  {area:'ambos',cat:'Gases y temperatura',name:'Escalas de temperatura',formula:'T_C = (5/9)(T_F − 32) ;  T_K = T_C + 273',def:'Conversiones lineales entre °C, °F y K.',uso:['U1','U2'],u:'U1 · S4 · U2',section:'s-gases'}
+];
+
+let gAF='todos';
+function gFilter(f,btn){gAF=f;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');gRender();}
+function aTag(a){return a==='quimica'?'<span class="tag tag-q">Química</span>':a==='farmacia'?'<span class="tag tag-f">Farmacia</span>':'<span class="tag tag-a">Ambas</span>';}
+function gRender(){
+  const q=document.getElementById('gSearch').value.toLowerCase().trim();
+  const fil=gData.filter(it=>{
+    const mA=gAF==='todos'||it.uso.includes(gAF);
+    const mQ=!q||it.name.toLowerCase().includes(q)||it.formula.toLowerCase().includes(q)||it.def.toLowerCase().includes(q)||it.cat.toLowerCase().includes(q);
+    return mA&&mQ;
+  });
+  document.getElementById('gCount').textContent=fil.length+(fil.length===1?' término encontrado':' términos encontrados');
+  if(!fil.length){document.getElementById('gContent').innerHTML='<p style="color:var(--text-muted);text-align:center;padding:2rem">No se encontraron términos.</p>';return;}
+  const cats={};
+  fil.forEach(it=>{if(!cats[it.cat])cats[it.cat]=[];cats[it.cat].push(it);});
+  let html='';
+  Object.keys(cats).forEach(cat=>{
+    html+=`<div class="cat-heading">${cat}</div>`;
+    cats[cat].forEach((it,idx)=>{
+      const eid=`g_${cat}_${idx}`.replace(/[^A-Za-z0-9_]/g,'_');
+      html+=`<div class="entry-card">
+        <div class="entry-header" onclick="toggleEntry('${eid}')">
+          <div><div class="entry-name">${it.name} ${aTag(it.area)} <span class="tag tag-u">${it.u}</span></div>
+          <span class="entry-formula-inline">${it.formula}</span></div>
+          <span class="entry-toggle" id="et_${eid}">▼</span>
+        </div>
+        <div class="entry-body" id="${eid}">
+          <div class="def-box"><strong>Definición</strong>${it.def}</div>
+          <div style="margin-top:0.5rem"><button class="ver-btn" style="font-size: 0.88rem;padding:0.35rem 0.9rem" onclick="showSection('${it.section}')">→ Ver sección completa</button></div>
+        </div>
+      </div>`;
+    });
+  });
+  document.getElementById('gContent').innerHTML=html;
+}
+function toggleEntry(id){document.getElementById(id).classList.toggle('open');document.getElementById('et_'+id).classList.toggle('open');}
+gRender();
+</script>
+</body>
+</html>
