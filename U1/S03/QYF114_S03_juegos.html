@@ -195,6 +195,7 @@ footer{text-align:center;color:var(--text-muted);font-size:.8rem;padding:1.2rem;
 .vf-dots{display:flex;gap:.35rem;justify-content:center;margin-top:.5rem}
 .vf-dots span{width:16px;height:16px;border-radius:50%;background:#d1dbe8}
 .vf-dots span.ok{background:var(--success)} .vf-dots span.bad{background:var(--root-color)} .vf-dots span.cur{outline:3px solid var(--ucm-gold)}
+@media (max-width:600px){.banner h1{font-size:1.55rem}.banner{padding:1.2rem 1rem}main{padding-left:10px;padding-right:10px}.game{padding:.8rem .75rem}.game h3{font-size:1.15rem}.vf-btns{gap:.6rem}.vf-btns button{flex:1 1 0;padding:.6rem .3rem;font-size:1.15rem;min-width:0}.vf-stmt{font-size:1.35rem;min-height:4rem;padding:.8rem .2rem}}
 </style>
 </head>
 <body>
@@ -239,6 +240,7 @@ footer{text-align:center;color:var(--text-muted);font-size:.8rem;padding:1.2rem;
 </main>
 <footer>Matemáticas I · QYF 114 · Universidad Católica del Maule · Depto. de Matemática, Física y Estadística</footer>
 <script>
+function escH(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function typeset(el){if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise(el?[el]:undefined)}
 function fmt(s){s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -294,7 +296,7 @@ function vfNext(g){
   const st=vs[g]; st.i++; document.getElementById(g+'next').style.display='none'; document.getElementById(g+'exp').innerHTML='';
   if(st.i>=VF[g].length) return vfEnd(g);
   const it=VF[g][st.order[st.i]], el=document.getElementById(g+'stmt');
-  el.innerHTML='\\('+it.s+'\\)'; typeset(el);
+  el.innerHTML='\\('+escH(it.s)+'\\)'; typeset(el);
   [g+'v',g+'f'].forEach(id=>document.getElementById(id).disabled=false);
   st.t=Date.now(); clearInterval(st.int); vfDots(g);
   st.int=setInterval(()=>{const r=1-(Date.now()-st.t)/(VFT*1000);
@@ -314,7 +316,7 @@ function vfAns(g,v){
 function vfReview(items, order, res, ans){
   const rows=order.map((k,i)=>{const it=items[k], ok=res[i], a=ans[i];
     const tu=a===null||a===undefined?'⏰ sin respuesta':(a?'Verdadero':'Falso');
-    return `<li class="${ok?'rv-ok':'rv-bad'}"><div class="rv-s">${ok?'✔':'✗'} \\(${it.s}\\)</div>`+
+    return `<li class="${ok?'rv-ok':'rv-bad'}"><div class="rv-s">${ok?'✔':'✗'} \\(${escH(it.s)}\\)</div>`+
       `<div class="rv-a">Respuesta correcta: <b>${it.v?'Verdadero':'Falso'}</b> · Tu respuesta: ${tu}</div><div class="rv-e">${it.e}</div></li>`}).join('');
   return `<div class="rv"><h4>Revisión de las respuestas</h4><ol>${rows}</ol></div>`;
 }
@@ -336,7 +338,7 @@ function g2Init(){
   const grid=document.getElementById('g2grid'); grid.innerHTML='';
   shuffle(cards).forEach(c=>{
     const d=document.createElement('div'); d.className='mcard'; d.dataset.k=c.k;
-    d.innerHTML='<div class="inner"><div class="bk">?</div><div class="fc">\\('+c.t+'\\)</div></div>';
+    d.innerHTML='<div class="inner"><div class="bk">?</div><div class="fc">\\('+escH(c.t)+'\\)</div></div>';
     d.addEventListener('click',()=>g2Flip(d)); grid.appendChild(d);
   });
   document.getElementById('g2msg').textContent=''; g2Score(); typeset(grid);
@@ -380,7 +382,7 @@ function gCInit(){
     d.innerHTML=`<b>${i+1}.</b> ${it.t}<div class="errsteps" style="display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0"></div><div class="gmsg"></div>`;
     const st=d.querySelector('.errsteps');
     it.p.forEach((s,k)=>{const b=document.createElement('button');b.className='btn ghost';b.style.fontSize='1.05rem';
-      b.innerHTML='\\('+s+'\\)';b.onclick=()=>gCPick(i,k,d);st.appendChild(b)});
+      b.innerHTML='\\('+escH(s)+'\\)';b.onclick=()=>gCPick(i,k,d);st.appendChild(b)});
     box.appendChild(d);
   });
   document.getElementById('gCscore').textContent='Encontrados 0 / '+GC.length; typeset(box);

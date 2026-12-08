@@ -210,7 +210,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
     </fieldset>
 
     <fieldset data-q="q9" data-type="mc" class="q-block hide"
-      data-expl="Si \(N\) tiene \(k\) cifras, \(10^{k-1}\le N&lt;10^k\), así que \(k-1\le\log N&lt;k\). Ojo: \(\log99\,999\approx4{,}99999\) redondea a 5, pero tiene 5 cifras, no 6. Su explicación se evalúa en papel.">
+      data-expl="Si \(N\) tiene \(k\) cifras, \(10^{k-1}\le N\lt 10^k\), así que \(k-1\le\log N\lt k\). Ojo: \(\log99\,999\approx4{,}99999\) redondea a 5, pero tiene 5 cifras, no 6. Su explicación se evalúa en papel.">
       <legend>Pregunta 9 · Problema 5b (conjetura)</legend>
       <div class="ctx"><b>¿Cuántas cifras tiene \(2^{1000}\)?</b> Exploración con \(N=7,\ 45,\ 380,\ 5000,\ 99\,999,\ 123\,456\).</div>
       <p class="q-stem">¿Qué conjetura resiste todos los casos de la tabla?</p>
@@ -290,7 +290,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
     </fieldset>
 
     <fieldset data-q="q17" data-type="vf" class="q-block hide" data-ans="V"
-      data-expl="\(2^3=8&lt;10&lt;16=2^4\) (\(\log_2 10\approx3{,}32\)).">
+      data-expl="\(2^3=8\lt 10\lt 16=2^4\) (\(\log_2 10\approx3{,}32\)).">
       <legend>Pregunta 17 · Verdadero o falso (e)</legend>
       <p class="q-stem">\(\log_2 10\) es un número entre 3 y 4.</p>
       <div class="vf-row"><div class="alt"><input type="radio" name="q17" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q17" value="F"><label>Falso</label></div></div>
@@ -340,7 +340,7 @@ function mjxTypeset(nodes){
 }
 const qIds=Array.from({length:18},(_,i)=>'q'+(i+1));
 const qPts=Object.fromEntries(qIds.map(q=>[q,1]));
-const qLabels={"q1": "P1b · pH tras diluir", "q2": "P1c · Limón vs café", "q3": "P2b · % que queda (2 h)", "q4": "P2c · Cantidad a preparar", "q5": "P3a · ASC del paciente", "q6": "P3b · Aumento del ASC", "q7": "P4b · Tiempo hasta 10 000", "q8": "P4d · Duplicación con 2000", "q9": "P5b · Conjetura de las cifras", "q10": "P5d · Cifras de 2^1000", "q11": "P6a · Duplicación al 5 %", "q12": "P6b · Duplicación al 35 %", "q13": "V/F a", "q14": "V/F b", "q15": "V/F c", "q16": "V/F d", "q17": "V/F e", "q18": "V/F f"};
+const qLabels={"q1": "P1b", "q2": "P1c", "q3": "P2b", "q4": "P2c", "q5": "P3a", "q6": "P3b", "q7": "P4b", "q8": "P4d", "q9": "P5b conjetura", "q10": "P5d", "q11": "P6a", "q12": "P6b", "q13": "V/F a", "q14": "V/F b", "q15": "V/F c", "q16": "V/F d", "q17": "V/F e", "q18": "V/F f"};
 let integrantes=[];
 const grupo={answers:{},correct:{},locked:{},step:1,done:false};
 function nowStamp(){return new Date().toLocaleString('es-CL')}

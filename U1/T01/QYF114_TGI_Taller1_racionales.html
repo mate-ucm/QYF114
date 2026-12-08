@@ -143,6 +143,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
     <fieldset data-q="q2" data-type="num" class="q-block hide"
       data-expl="\(\tfrac7{60}\cdot 12\,000\,000=7\cdot200\,000=1\,400\,000\) pesos.">
       <legend>Pregunta 2 · Problema 1b</legend>
+      <div class="ctx"><b>El presupuesto de la farmacia.</b> $12 000 000: \(\tfrac7{15}\) en Zotran, \(\tfrac5{12}\) en Serafem y el resto en Lexapro.</div>
       <p class="q-stem">¿Cuánto dinero se gastó en Lexapro? (Escribe solo el número, sin puntos ni signo $.)</p>
       <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q2" data-correct="1400000" data-tol="1" placeholder="Respuesta…"><span class="num-unit">pesos</span></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q2">Confirmar respuesta grupal</button></div>
@@ -167,6 +168,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
     <fieldset data-q="q4" data-type="num" class="q-block hide"
       data-expl="Horas desde las 8:00 (0 a 23): múltiplos de 2 son 12; de 3 son 8; de ambos (de 6) son 4. Total: \(12+8-4=16\). El jarabe (cada 4 h) ya está en los múltiplos de 2.">
       <legend>Pregunta 4 · Problema 2b</legend>
+      <div class="ctx"><b>El tratamiento de Diego.</b> Pastillas cada 3 h, jarabe cada 4 h y crema cada 2 h. Usó los tres a las 8:00.</div>
       <p class="q-stem">Desde las 8:00 (incluida) hasta antes de las 8:00 del día siguiente, ¿en cuántos momentos distintos usa al menos un medicamento?</p>
       <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q4" data-correct="16" data-tol="0" placeholder="Respuesta…"><span class="num-unit">momentos</span></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q4">Confirmar respuesta grupal</button></div>
@@ -188,6 +190,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
     <fieldset data-q="q6" data-type="mc" class="q-block hide"
       data-expl="Cada porción es \(\tfrac2n\). Simplificada, es decimal finito solo si el denominador tiene únicamente los primos 2 y 5: \(n=2,4,5,8,10\). Con \(n=6\): \(\tfrac26=\tfrac13\), periódico.">
       <legend>Pregunta 6 · Problema 3c</legend>
+      <div class="ctx"><b>La balanza que redondea.</b> 2 g divididos en 3 porciones; la balanza (3 decimales) marca 0,667 g en cada una.</div>
       <p class="q-stem">Si los 2 g se dividen en \(n\) porciones iguales (\(n=2,\dots,10\)), ¿para qué valores de \(n\) la balanza muestra la masa exacta?</p>
       <div class="alt"><input type="radio" name="q6" value="a" data-correct="1"><label>\(n\in\{2,4,5,8,10\}\)</label></div>
       <div class="alt"><input type="radio" name="q6" value="b"><label>\(n\in\{2,4,6,8,10\}\)</label></div>
@@ -217,6 +220,8 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
     <fieldset data-q="q8" data-type="num" class="q-block hide"
       data-expl="\(E=\tfrac{29}{42}-\tfrac{168}{221}=\tfrac{6409-7056}{9282}=-\tfrac{647}{9282}\approx-0{,}0697\). ¡Es negativo! Con el error del paso (3) daba positivo.">
       <legend>Pregunta 8 · Problema 4c</legend>
+      <div class="ctx"><b>Revisando el cálculo de un compañero.</b> \(E=\tfrac23\left(\tfrac27+\tfrac34\right)-\left(\tfrac{12}{17}:\tfrac{13}{14}\right)\).
+        Pasos: (1) \(\tfrac27+\tfrac34=\tfrac{29}{28}\); (2) \(\tfrac23\cdot\tfrac{29}{28}=\tfrac{29}{42}\); (3) \(\tfrac{12}{17}:\tfrac{13}{14}=\tfrac{156}{238}\); (4) \(E=\tfrac{29}{42}-\tfrac{156}{238}\).</div>
       <p class="q-stem">Valor aproximado de \(E\) con 4 decimales (con calculadora; cuidado con el signo).</p>
       <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q8" data-correct="-0.0697" data-tol="0.00015" placeholder="Respuesta…"></div>
       <p class="footer-note">Tolerancia: ±0,0001</p>
@@ -226,24 +231,25 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
 
     <!-- P5 -->
     <fieldset data-q="q9" data-type="mc" class="q-block hide"
-      data-expl="Etanol: \(\tfrac15\cdot\tfrac12+\tfrac13\cdot\tfrac34=\tfrac7{20}\) L en \(\tfrac54\) L: \(\tfrac7{20}\cdot\tfrac45=\tfrac7{25}=28\%\). El promedio \(\tfrac4{15}\) no sirve porque los volúmenes son distintos.">
-      <legend>Pregunta 9 · Problema 5b</legend>
-      <div class="ctx"><b>Mezcla hidroalcohólica.</b> \(\tfrac12\) L con \(\tfrac15\) de etanol + \(\tfrac34\) L con \(\tfrac13\) de etanol.</div>
-      <p class="q-stem">¿Qué fracción de la mezcla es etanol?</p>
-      <div class="alt"><input type="radio" name="q9" value="a" data-correct="1"><label>\(\tfrac{7}{25}\)</label></div>
-      <div class="alt"><input type="radio" name="q9" value="b"><label>\(\tfrac{4}{15}\)</label></div>
-      <div class="alt"><input type="radio" name="q9" value="c"><label>\(\tfrac{7}{20}\)</label></div>
-      <div class="alt"><input type="radio" name="q9" value="d"><label>\(\tfrac{8}{15}\)</label></div>
+      data-expl="\(\tfrac15\oplus\tfrac13=\tfrac28=0{,}25\), entre \(0{,}2\) y \(0{,}\overline3\); lo mismo ocurre en los otros casos. Es la concentración de una mezcla: no puede superar al frasco más concentrado ni quedar bajo el más diluido. Su explicación escrita se evalúa en papel con la rúbrica.">
+      <legend>Pregunta 9 · Problema 5b (conjetura)</legend>
+      <div class="ctx"><b>Suma equivocada.</b> \(\tfrac ab\oplus\tfrac cd=\tfrac{a+c}{b+d}\), con \(\tfrac ab\neq\tfrac cd\) y denominadores positivos.</div>
+      <p class="q-stem">¿Cuál es la conjetura que resiste todas las pruebas?</p>
+      <div class="alt"><input type="radio" name="q9" value="a" data-correct="1"><label>El resultado siempre queda entre \(\tfrac ab\) y \(\tfrac cd\).</label></div>
+      <div class="alt"><input type="radio" name="q9" value="b"><label>El resultado es siempre el promedio de \(\tfrac ab\) y \(\tfrac cd\).</label></div>
+      <div class="alt"><input type="radio" name="q9" value="c"><label>El resultado es siempre menor que las dos fracciones.</label></div>
+      <div class="alt"><input type="radio" name="q9" value="d"><label>El resultado es siempre igual a la suma \(\tfrac ab+\tfrac cd\).</label></div>
       <div class="alt"><input type="radio" name="q9" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q9">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q9"></div>
     </fieldset>
 
     <fieldset data-q="q10" data-type="num" class="q-block hide"
-      data-expl="Para que \(\tfrac7{20}\) L sea \(\tfrac15\) del total, el total debe ser \(\tfrac7{20}:\tfrac15=\tfrac74\) L. Se agregan \(\tfrac74-\tfrac54=\tfrac12\) L \(=500\) mL.">
+      data-expl="\(\tfrac24\oplus\tfrac13=\tfrac{3}{7}\approx0{,}43\), mientras que \(\tfrac12\oplus\tfrac13=\tfrac25=0{,}4\). Misma concentración, distinta cantidad: con 2 de 4 mL pesa más el frasco más concentrado. Por eso \(\oplus\) depende de cómo se escribe la fracción.">
       <legend>Pregunta 10 · Problema 5d</legend>
-      <p class="q-stem">¿Cuántos mL de agua hay que agregar para que el etanol sea \(\tfrac15\) de la mezcla?</p>
-      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q10" data-correct="500" data-tol="0.5" placeholder="Respuesta…"><span class="num-unit">mL</span></div>
+      <div class="ctx"><b>Suma equivocada.</b> \(\tfrac ab\oplus\tfrac cd=\tfrac{a+c}{b+d}\), con \(\tfrac ab\neq\tfrac cd\) y denominadores positivos.</div>
+      <p class="q-stem">Calculen \(\tfrac24\oplus\tfrac13\) y escriban el resultado como decimal con 2 decimales.</p>
+      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q10" data-correct="0.43" data-tol="0.006" placeholder="Respuesta…"><span class="num-unit"></span></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q10">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q10"></div>
     </fieldset>
@@ -262,6 +268,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
     <fieldset data-q="q12" data-type="mc" class="q-block hide"
       data-expl="Hay que simplificar primero: \(\tfrac3{15}=\tfrac15,\ \tfrac4{16}=\tfrac14,\ \tfrac8{20}=\tfrac25,\ \tfrac{12}{24}=\tfrac12\) son finitas. En cambio \(\tfrac6{18}=\tfrac13\) es periódica.">
       <legend>Pregunta 12 · Problema 6d (desafío)</legend>
+      <div class="ctx"><b>Regla de Young.</b> \(D_{\text{niño}}=\dfrac{e}{e+12}\cdot D_{\text{adulto}}\), con \(e\) la edad en años.</div>
       <p class="q-stem">Para edades enteras de 1 a 12, ¿en cuáles \(\tfrac{e}{e+12}\) tiene decimal finito?</p>
       <div class="alt"><input type="radio" name="q12" value="a" data-correct="1"><label>\(e\in\{3,4,8,12\}\)</label></div>
       <div class="alt"><input type="radio" name="q12" value="b"><label>\(e\in\{4,8,12\}\)</label></div>
@@ -319,7 +326,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
     </fieldset>
 
     <fieldset data-q="q18" data-type="vf" class="q-block hide" data-ans="V"
-      data-expl="Dividir por \(\tfrac pq\) (con \(0&lt;p&lt;q\)) es multiplicar por \(\tfrac qp&gt;1\). Ej.: \(6:\tfrac12=12\).">
+      data-expl="Dividir por \(\tfrac pq\) (con \(0\lt p\lt q\)) es multiplicar por \(\tfrac qp\gt 1\). Ej.: \(6:\tfrac12=12\).">
       <legend>Pregunta 18 · Verdadero o falso (f)</legend>
       <p class="q-stem">Al dividir un número positivo por una fracción comprendida entre 0 y 1, el resultado es mayor que el número original.</p>
       <div class="vf-row"><div class="alt"><input type="radio" name="q18" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q18" value="F"><label>Falso</label></div></div>
@@ -362,7 +369,7 @@ const qIds=Array.from({length:18},(_,i)=>'q'+(i+1));
 const qPts=Object.fromEntries(qIds.map(q=>[q,1]));
 const qLabels={q1:'P1a · Fracción para Lexapro',q2:'P1b · Dinero para Lexapro',q3:'P2a · Hora de coincidencia',
   q4:'P2b · Momentos con medicamento',q5:'P3b · Suma de lecturas',q6:'P3c · Porciones exactas',q7:'P4a · Paso con error',
-  q8:'P4c · Valor aproximado de E',q9:'P5b · Fracción de etanol',q10:'P5d · Agua a agregar',q11:'P6b · Edad (regla de Young)',
+  q8:'P4c · Valor aproximado de E',q9:'P5b · Conjetura (suma equivocada)',q10:'P5d · Escrituras distintas',q11:'P6b · Edad (regla de Young)',
   q12:'P6d · Edades con decimal finito',q13:'V/F a',q14:'V/F b',q15:'V/F c',q16:'V/F d',q17:'V/F e',q18:'V/F f'};
 let integrantes=[];
 const grupo={answers:{},correct:{},locked:{},step:1,done:false};

@@ -195,6 +195,7 @@ footer{text-align:center;color:var(--text-muted);font-size:.8rem;padding:1.2rem;
 .vf-dots{display:flex;gap:.35rem;justify-content:center;margin-top:.5rem}
 .vf-dots span{width:16px;height:16px;border-radius:50%;background:#d1dbe8}
 .vf-dots span.ok{background:var(--success)} .vf-dots span.bad{background:var(--root-color)} .vf-dots span.cur{outline:3px solid var(--ucm-gold)}
+@media (max-width:600px){.banner h1{font-size:1.55rem}.banner{padding:1.2rem 1rem}main{padding-left:10px;padding-right:10px}.game{padding:.8rem .75rem}.game h3{font-size:1.15rem}.vf-btns{gap:.6rem}.vf-btns button{flex:1 1 0;padding:.6rem .3rem;font-size:1.15rem;min-width:0}.vf-stmt{font-size:1.35rem;min-height:4rem;padding:.8rem .2rem}}
 </style>
 </head>
 <body>
@@ -246,6 +247,7 @@ footer{text-align:center;color:var(--text-muted);font-size:.8rem;padding:1.2rem;
 </main>
 <footer>Matemáticas I · QYF 114 · Universidad Católica del Maule · Depto. de Matemática, Física y Estadística</footer>
 <script>
+function escH(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function typeset(el){if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise(el?[el]:undefined)}
 function fmt(s){s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
