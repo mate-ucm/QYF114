@@ -68,6 +68,16 @@
       "tipo": "guia",
       "titulo": "Preguntas de verdadero o falso: cómo responderlas y justificarlas",
       "archivo": "General/QYF114_verdadero_falso.pdf"
+    },
+    {
+      "tipo": "guia",
+      "titulo": "Los 7 pecados capitales del álgebra (y cómo se evalúan)",
+      "archivo": "General/QYF114_7_pecados_capitales.html"
+    },
+    {
+      "tipo": "guia",
+      "titulo": "Resumen imprimible de los 7 pecados capitales (PDF)",
+      "archivo": "General/QYF114_LPC_7_pecados.pdf"
     }
   ],
   "unidades": [
@@ -423,9 +433,10 @@ const D = JSON.parse(document.getElementById('datos').textContent);
 const C = D.config, DOCENTE = C.vista !== 'estudiante';
 
 const TIPOS = {
-  apunte:{i:'📄',n:'Apuntes'}, presentacion:{i:'🖥️',n:'Presentaciones'}, taller:{i:'👥',n:'Talleres'},
-  tgi:{i:'⚡',n:'TGI'}, juego:{i:'🎮',n:'Juegos'}, formulario:{i:'📐',n:'Formulario'}, guia:{i:'📝',n:'Guías'}, evaluacion:{i:'🏁',n:'Evaluaciones'}, esquema:{i:'🗺️',n:'Esquemas'}, glosario:{i:'📖',n:'Glosario'}, fundamentos:{i:'📚',n:'Fundamentos'}, bibliografia:{i:'📘',n:'Bibliografía'},
-  pauta:{i:'🔑',n:'Pautas'}, docente:{i:'🎓',n:'Docente'}, latex:{i:'🧾',n:'LaTeX'}, otro:{i:'📎',n:'Otros'}
+  apunte:{i:'📖',n:'Apuntes'}, juego:{i:'🎮',n:'Juegos'}, presentacion:{i:'🖥️',n:'Presentaciones'}, taller:{i:'👥',n:'Talleres'},
+  tgi:{i:'⚡',n:'TGI'}, guia:{i:'📝',n:'Guías'}, formulario:{i:'📐',n:'Formulario'}, evaluacion:{i:'🏁',n:'Evaluaciones'},
+  esquema:{i:'🗺️',n:'Esquemas'}, glosario:{i:'🔤',n:'Glosario'}, fundamentos:{i:'🏛️',n:'Fundamentos'}, bibliografia:{i:'📚',n:'Bibliografía'},
+  pauta:{i:'🔑',n:'Pautas'}, docente:{i:'🎓',n:'Docente'}, latex:{i:'📜',n:'LaTeX'}, otro:{i:'📎',n:'Otros'}
 };
 const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = a => { const m=(a||'').split('?')[0].match(/\.([a-z0-9]+)$/i); return a&&a.startsWith('http')&&!m?'WEB':(m?m[1].toUpperCase():''); };
@@ -441,10 +452,18 @@ function proxima(){
   return best;
 }
 
+/* Ícono = CONTENIDO (TIPOS). Color del borde y de la etiqueta = FORMATO del archivo. Iguales en todo el sitio. */
+const FORMATOS = {
+  PDF:{i:'📕',c:'#b91c1c'}, HTML:{i:'🌐',c:'#1d4ed8'}, HTM:{i:'🌐',c:'#1d4ed8'},
+  PNG:{i:'🖼️',c:'#0f766e'}, JPG:{i:'🖼️',c:'#0f766e'}, JPEG:{i:'🖼️',c:'#0f766e'}, SVG:{i:'🖼️',c:'#0f766e'},
+  TEX:{i:'📜',c:'#6d28d9'}, TXT:{i:'🗒️',c:'#64748b'}, WEB:{i:'🔗',c:'#0891b2'},
+  ZIP:{i:'🗜️',c:'#78716c'}, XLSX:{i:'📊',c:'#15803d'}, DOCX:{i:'📘',c:'#1e40af'}, PPTX:{i:'📙',c:'#c2410c'}, MP4:{i:'🎬',c:'#9d174d'}
+};
+const FMT_OTRO = {i:'📎',c:'#64748b'};
 function docHTML(d){
-  const t=TIPOS[d.tipo]||TIPOS.otro, f=d.formato||fmt(d.archivo);
-  return `<a class="doc t-${esc(d.tipo)} ${d.docente?'docente':''}" href="${esc(d.archivo)}" target="_blank" rel="noopener"
-    data-tipo="${esc(d.tipo)}"><span class="i">${t.i}</span>${esc(d.titulo)}${f?` <span class="f">${f}</span>`:''}${d.docente?' <span class="lock">🔒 docente</span>':''}</a>`;
+  const t=TIPOS[d.tipo]||TIPOS.otro, f=d.formato||fmt(d.archivo), F=FORMATOS[f]||FMT_OTRO;
+  return `<a class="doc ${d.docente?'docente':''}" style="border-left:4px solid ${F.c}" href="${esc(d.archivo)}" target="_blank" rel="noopener"
+    data-tipo="${esc(d.tipo)}"><span class="i">${t.i}</span>${esc(d.titulo)}${f?` <span class="f" style="color:${F.c}">${f}</span>`:''}${d.docente?' <span class="lock">🔒 docente</span>':''}</a>`;
 }
 function pasa(d,ctx){
   if(filtro!=='todos' && d.tipo!==filtro) return false;
