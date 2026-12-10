@@ -41,13 +41,8 @@
     },
     {
       "tipo": "esquema",
-      "titulo": "¿Cómo se organiza cada sesión? (PDF)",
+      "titulo": "¿Cómo se organiza cada sesión?",
       "archivo": "General/esquema_sesion_QYF114.pdf"
-    },
-    {
-      "tipo": "esquema",
-      "titulo": "¿Cómo se organiza cada sesión? (imagen)",
-      "archivo": "General/esquema_sesion_QYF114.png"
     },
     {
       "tipo": "glosario",
@@ -76,7 +71,7 @@
     },
     {
       "tipo": "guia",
-      "titulo": "Resumen imprimible de los 7 pecados capitales (PDF)",
+      "titulo": "Resumen imprimible de los 7 pecados capitales",
       "archivo": "General/QYF114_LPC_7_pecados.pdf"
     }
   ],
@@ -93,7 +88,12 @@
           "docs": [
             {
               "tipo": "evaluacion",
-              "titulo": "Prueba de diagnóstico (en línea)",
+              "titulo": "Prueba de diagnóstico (Socrative, sala 159159)",
+              "archivo": "U1/S00/QYF114_S00_diagnostico_socrative.html"
+            },
+            {
+              "tipo": "evaluacion",
+              "titulo": "Prueba de diagnóstico en la web (si no la rendiste en clase)",
               "archivo": "U1/S00/QYF114_S00_diagnostico.html"
             },
             {
@@ -358,6 +358,10 @@ main{max-width:1100px;margin:0 auto;padding:20px 28px 40px}
 .flag{font-size:.72rem;font-weight:700;border-radius:20px;padding:1px 8px;margin-left:8px;background:var(--gold);color:var(--dark);vertical-align:middle}
 /* Documentos */
 .docs{display:flex;flex-wrap:wrap;gap:8px}
+.docs.gen{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.docs.gen .doc{display:flex}
+.docs.gen .doc .f{margin-left:auto}
+@media (max-width:640px){.docs.gen{grid-template-columns:1fr}}
 .doc{display:inline-flex;align-items:center;gap:7px;text-decoration:none;border:1px solid var(--border);border-radius:10px;padding:6px 11px;font-size:.88rem;background:#fff;transition:transform .12s,box-shadow .12s}
 .doc:hover{transform:translateY(-1px);box-shadow:0 3px 8px rgba(0,0,0,.08)}
 .doc .i{font-size:1.05rem}
@@ -481,7 +485,7 @@ function render(){
   /* Material general */
   const g=visibles(D.general).filter(d=>pasa(d,'general'));
   document.getElementById('general').innerHTML = g.length ? `<details class="unit" open><summary><span class="u">★</span><h2>Material general del curso</h2><span class="cnt">${g.length} documento${g.length>1?'s':''}</span><span class="car">▶</span></summary>
-    <div class="list"><div class="docs" style="padding:10px 0">${g.map(docHTML).join('')}</div></div></details>` : '';
+    <div class="list"><div class="docs gen" style="padding:10px 0">${g.map(docHTML).join('')}</div></div></details>` : '';
   /* Unidades */
   let total=0;
   const html=D.unidades.map(u=>{

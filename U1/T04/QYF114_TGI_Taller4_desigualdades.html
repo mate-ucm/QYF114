@@ -125,200 +125,193 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
       <div class="dots" id="dots"></div>
     </div>
 
-    <fieldset data-q="q1" data-type="num" class="q-block hide"
-      data-expl="\(t^2-10t+16\le0\iff(t-2)(t-8)\le0\iff[2,8]\): 6 horas. ¡Se invierte al multiplicar por \(-1\)!">
-      <legend>Pregunta 1 · Problema 1a</legend>
-      <div class="ctx"><b>Ventana terapéutica.</b> \(C(t)=-t^2+10t\) (mg/L). Eficaz si \(C\ge16\); tóxico si \(C&gt;24\).</div>
-      <p class="q-stem">¿Cuántas horas dura el intervalo en que el antibiótico es eficaz?</p>
-      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q1" data-correct="6" data-tol="0.01" placeholder="Respuesta…"><span class="num-unit">h</span></div>
+    <fieldset data-q="q1" data-type="vf" class="q-block hide" data-ans="F"
+      data-expl="Con \(x=-4\): \(16&gt;9\).">
+      <legend>Pregunta 1 · Verdadero o falso (a)</legend>
+      <p class="q-stem">Si \(x&lt;3\), entonces \(x^2&lt;9\).</p>
+      <div class="vf-row"><div class="alt"><input type="radio" name="q1" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q1" value="F"><label>Falso</label></div></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q1">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q1"></div>
     </fieldset>
-
-    <fieldset data-q="q2" data-type="num" class="q-block hide"
-      data-expl="Tóxico en \((4,6)\). Ventana: \([2,4]\cup[6,8]\), en total 4 horas.">
-      <legend>Pregunta 2 · Problema 1c</legend>
-      <div class="ctx"><b>Ventana terapéutica.</b> \(C(t)=-t^2+10t\) (mg/L). Eficaz si \(C\ge16\); tóxico si \(C&gt;24\).</div>
-      <p class="q-stem">¿Cuántas horas suma en total la ventana terapéutica (eficaz y no tóxico)?</p>
-      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q2" data-correct="4" data-tol="0.01" placeholder="Respuesta…"><span class="num-unit">h</span></div>
+    <fieldset data-q="q2" data-type="vf" class="q-block hide" data-ans="V"
+      data-expl="\(x^2\) vale 0 en \(x=0\) y se acerca a 4 (sin alcanzarlo) cuando \(x\to-2\).">
+      <legend>Pregunta 2 · Verdadero o falso (b)</legend>
+      <p class="q-stem">Si \(-2&lt;x&lt;1\), entonces \(0\le x^2&lt;4\).</p>
+      <div class="vf-row"><div class="alt"><input type="radio" name="q2" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q2" value="F"><label>Falso</label></div></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q2">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q2"></div>
     </fieldset>
-
-    <fieldset data-q="q3" data-type="num" class="q-block hide"
-      data-expl="El máximo es \(C(5)=25\); con el factor: \(25k\le24\Rightarrow k\le0{,}96\).">
-      <legend>Pregunta 3 · Problema 1d</legend>
-      <div class="ctx"><b>Ventana terapéutica.</b> \(C(t)=-t^2+10t\) (mg/L). Eficaz si \(C\ge16\); tóxico si \(C&gt;24\).</div>
-      <p class="q-stem">¿Cuál es el mayor factor \(k\) que evita por completo la zona tóxica? (2 decimales)</p>
-      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q3" data-correct="0.96" data-tol="0.001" placeholder="Respuesta…"><span class="num-unit"></span></div>
+    <fieldset data-q="q3" data-type="vf" class="q-block hide" data-ans="F"
+      data-expl="Con \(x=-1\) no se cumple. La solución es \((0,1)\).">
+      <legend>Pregunta 3 · Verdadero o falso (c)</legend>
+      <p class="q-stem">La solución de \(\dfrac1x&gt;1\) es \(x&lt;1\).</p>
+      <div class="vf-row"><div class="alt"><input type="radio" name="q3" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q3" value="F"><label>Falso</label></div></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q3">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q3"></div>
     </fieldset>
-
-    <fieldset data-q="q4" data-type="num" class="q-block hide"
-      data-expl="\(500E\le150E+1800\Rightarrow E\le\tfrac{36}{7}\approx5{,}14\). Se puede multiplicar por \(E+12\) porque es positivo.">
-      <legend>Pregunta 4 · Problema 2a</legend>
-      <div class="ctx"><b>Regla de Young.</b> \(D=\dfrac{E}{E+12}\cdot500\) mg, con \(E\) la edad en años.</div>
-      <p class="q-stem">¿Hasta qué edad la dosis no supera los 150 mg? (2 decimales)</p>
-      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q4" data-correct="5.14" data-tol="0.01" placeholder="Respuesta…"><span class="num-unit">años</span></div>
+    <fieldset data-q="q4" data-type="vf" class="q-block hide" data-ans="V"
+      data-expl="Dividir por un negativo invierte la desigualdad.">
+      <legend>Pregunta 4 · Verdadero o falso (d)</legend>
+      <p class="q-stem">Si \(a&lt;b\), entonces \(\dfrac{a}{-2}&gt;\dfrac{b}{-2}\).</p>
+      <div class="vf-row"><div class="alt"><input type="radio" name="q4" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q4" value="F"><label>Falso</label></div></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q4">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q4"></div>
     </fieldset>
-
     <fieldset data-q="q5" data-type="mc" class="q-block hide"
-      data-expl="El centro es el punto medio \(a=\tfrac{70+100}{2}=85\) y el radio es la mitad del ancho, \(r=15\).">
-      <legend>Pregunta 5 · Problema 3b</legend>
-      <div class="ctx"><b>Tolerancias.</b> Glucemia normal en ayunas: \(70\le G\le100\) mg/dL.</div>
-      <p class="q-stem">¿Cuál es la forma \(|G-a|\le r\) de esta condición?</p>
-      <div class="alt"><input type="radio" name="q5" value="a" data-correct="1"><label>\(|G-85|\le15\)</label></div>
-      <div class="alt"><input type="radio" name="q5" value="b"><label>\(|G-70|\le30\)</label></div>
-      <div class="alt"><input type="radio" name="q5" value="c"><label>\(|G-85|\le30\)</label></div>
-      <div class="alt"><input type="radio" name="q5" value="d"><label>\(|G-100|\le70\)</label></div>
+      data-expl="Sumando 6 a las tres partes: \(2<2x\le8\); dividiendo por 2 (positivo, no se invierte): \(1<x\le4\), es decir, \((1,4]\).">
+      <legend>Pregunta 5 · Problema 1b</legend>
+      <div class="ctx"><b>Calentando motores.</b> Sin calculadora.</div>
+      <p class="q-stem">La solución de \(-4<2x-6\le2\) es:</p>
+      <div class="alt"><input type="radio" name="q5" value="a" data-correct="1"><label>\((1,4]\)</label></div>
+      <div class="alt"><input type="radio" name="q5" value="b"><label>\([1,4)\)</label></div>
+      <div class="alt"><input type="radio" name="q5" value="c"><label>\((-5,-2]\)</label></div>
+      <div class="alt"><input type="radio" name="q5" value="d"><label>\((1,8]\)</label></div>
       <div class="alt"><input type="radio" name="q5" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q5">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q5"></div>
     </fieldset>
-
-    <fieldset data-q="q6" data-type="num" class="q-block hide"
-      data-expl="\(\tfrac{100}{18}\approx5{,}56\) mmol/L (el inferior es \(3{,}89\)).">
-      <legend>Pregunta 6 · Problema 3c</legend>
-      <div class="ctx"><b>Tolerancias.</b> Glucemia normal en ayunas: \(70\le G\le100\) mg/dL.</div>
-      <p class="q-stem">En mmol/L (se divide por 18), ¿cuál es el límite superior del rango normal? (2 decimales)</p>
-      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q6" data-correct="5.56" data-tol="0.01" placeholder="Respuesta…"><span class="num-unit">mmol/L</span></div>
+    <fieldset data-q="q6" data-type="mc" class="q-block hide"
+      data-expl="\(x^2-9>0\iff(x-3)(x+3)>0\): el producto es positivo fuera de las raíces. Sacar raíz a ambos lados y escribir \(x>3\) pierde los negativos (por ejemplo, \(x=-4\) cumple: \(16>9\)).">
+      <legend>Pregunta 6 · Problema 1d</legend>
+      <div class="ctx"><b>Calentando motores.</b> Sin calculadora.</div>
+      <p class="q-stem">La solución de \(x^2>9\) es:</p>
+      <div class="alt"><input type="radio" name="q6" value="a" data-correct="1"><label>\((-\infty,-3)\cup(3,+\infty)\)</label></div>
+      <div class="alt"><input type="radio" name="q6" value="b"><label>\((3,+\infty)\)</label></div>
+      <div class="alt"><input type="radio" name="q6" value="c"><label>\((-3,3)\)</label></div>
+      <div class="alt"><input type="radio" name="q6" value="d"><label>\((-\infty,3)\)</label></div>
+      <div class="alt"><input type="radio" name="q6" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q6">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q6"></div>
     </fieldset>
-
-    <fieldset data-q="q7" data-type="mc" class="q-block hide"
-      data-expl="\(x(x-2)(x+2)\ge0\); signos \(-,+,-,+\) en las cuatro zonas. Dividir por \(x\) pierde la zona \([-2,0]\).">
-      <legend>Pregunta 7 · Problema 4a</legend>
-      <div class="ctx"><b>Tabla de signos.</b></div>
-      <p class="q-stem">¿Cuál es la solución de \(x^3-4x\ge0\)?</p>
-      <div class="alt"><input type="radio" name="q7" value="a" data-correct="1"><label>\([-2,0]\cup[2,+\infty)\)</label></div>
-      <div class="alt"><input type="radio" name="q7" value="b"><label>\([2,+\infty)\)</label></div>
-      <div class="alt"><input type="radio" name="q7" value="c"><label>\((-\infty,-2]\cup[2,+\infty)\)</label></div>
-      <div class="alt"><input type="radio" name="q7" value="d"><label>\([-2,2]\)</label></div>
-      <div class="alt"><input type="radio" name="q7" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
+    <fieldset data-q="q7" data-type="num" class="q-block hide"
+      data-expl="\(t^2-10t+16\le0\iff(t-2)(t-8)\le0\iff[2,8]\): 6 horas. ¡Se invierte al multiplicar por \(-1\)!">
+      <legend>Pregunta 7 · Problema 2a</legend>
+      <div class="ctx"><b>Ventana terapéutica.</b> \(C(t)=-t^2+10t\) (mg/L). Eficaz si \(C\ge16\); tóxico si \(C&gt;24\).</div>
+      <p class="q-stem">¿Cuántas horas dura el intervalo en que el antibiótico es eficaz?</p>
+      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q7" data-correct="6" data-tol="0.01" placeholder="Respuesta…"><span class="num-unit">h</span></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q7">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q7"></div>
     </fieldset>
-
-    <fieldset data-q="q8" data-type="mc" class="q-block hide"
-      data-expl="\(\dfrac{3-x}{x-1}\ge0\Rightarrow(1,3]\). El 1 se excluye (denominador cero). Multiplicar por \(x-1\) daría \(x\le3\), que incluye valores falsos como \(x=0\).">
-      <legend>Pregunta 8 · Problema 4c</legend>
-      <div class="ctx"><b>Tabla de signos.</b></div>
-      <p class="q-stem">¿Cuál es la solución de \(\dfrac{2}{x-1}\ge1\)?</p>
-      <div class="alt"><input type="radio" name="q8" value="a" data-correct="1"><label>\((1,3]\)</label></div>
-      <div class="alt"><input type="radio" name="q8" value="b"><label>\((-\infty,3]\)</label></div>
-      <div class="alt"><input type="radio" name="q8" value="c"><label>\([1,3]\)</label></div>
-      <div class="alt"><input type="radio" name="q8" value="d"><label>\((-\infty,1)\cup[3,+\infty)\)</label></div>
-      <div class="alt"><input type="radio" name="q8" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
+    <fieldset data-q="q8" data-type="num" class="q-block hide"
+      data-expl="Tóxico en \((4,6)\). Ventana: \([2,4]\cup[6,8]\), en total 4 horas.">
+      <legend>Pregunta 8 · Problema 2c</legend>
+      <div class="ctx"><b>Ventana terapéutica.</b> \(C(t)=-t^2+10t\) (mg/L). Eficaz si \(C\ge16\); tóxico si \(C&gt;24\).</div>
+      <p class="q-stem">¿Cuántas horas suma en total la ventana terapéutica (eficaz y no tóxico)?</p>
+      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q8" data-correct="4" data-tol="0.01" placeholder="Respuesta…"><span class="num-unit">h</span></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q8">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q8"></div>
     </fieldset>
-
-    <fieldset data-q="q9" data-type="mc" class="q-block hide"
-      data-expl="Falla en \(n=2,3,4\) (en 2 y 4 hay igualdad). Desde 5 siempre se cumple. Su justificación se evalúa en papel con la rúbrica.">
-      <legend>Pregunta 9 · Problema 5b (conjetura)</legend>
-      <div class="ctx"><b>¿Cuándo gana \(2^n\)?</b> Comparación de \(2^n\) con \(n^2\) para enteros positivos.</div>
-      <p class="q-stem">¿Para qué enteros positivos se cumple \(2^n&gt;n^2\)?</p>
-      <div class="alt"><input type="radio" name="q9" value="a" data-correct="1"><label>Para \(n=1\) y para todo \(n\ge5\)</label></div>
-      <div class="alt"><input type="radio" name="q9" value="b"><label>Para todo \(n\ge4\)</label></div>
-      <div class="alt"><input type="radio" name="q9" value="c"><label>Para todo \(n\ge1\)</label></div>
-      <div class="alt"><input type="radio" name="q9" value="d"><label>Solo para \(n\) impar</label></div>
-      <div class="alt"><input type="radio" name="q9" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
+    <fieldset data-q="q9" data-type="num" class="q-block hide"
+      data-expl="El máximo es \(C(5)=25\); con el factor: \(25k\le24\Rightarrow k\le0{,}96\).">
+      <legend>Pregunta 9 · Problema 2d</legend>
+      <div class="ctx"><b>Ventana terapéutica.</b> \(C(t)=-t^2+10t\) (mg/L). Eficaz si \(C\ge16\); tóxico si \(C&gt;24\).</div>
+      <p class="q-stem">¿Cuál es el mayor factor \(k\) que evita por completo la zona tóxica? (2 decimales)</p>
+      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q9" data-correct="0.96" data-tol="0.001" placeholder="Respuesta…"><span class="num-unit"></span></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q9">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q9"></div>
     </fieldset>
-
     <fieldset data-q="q10" data-type="num" class="q-block hide"
-      data-expl="Raíces \(1\pm\sqrt2\); se cumple para \(n\ge1+\sqrt2\approx2{,}41\): el primer entero es 3.">
-      <legend>Pregunta 10 · Problema 5c</legend>
-      <div class="ctx"><b>¿Cuándo gana \(2^n\)?</b> Comparación de \(2^n\) con \(n^2\) para enteros positivos.</div>
-      <p class="q-stem">¿Cuál es el menor entero \(n\) que cumple \(n^2-2n-1\ge0\)?</p>
-      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q10" data-correct="3" data-tol="0" placeholder="Respuesta…"><span class="num-unit"></span></div>
+      data-expl="\(500E\le150E+1800\Rightarrow E\le\tfrac{36}{7}\approx5{,}14\). Se puede multiplicar por \(E+12\) porque es positivo.">
+      <legend>Pregunta 10 · Problema 3a</legend>
+      <div class="ctx"><b>Regla de Young.</b> \(D=\dfrac{E}{E+12}\cdot500\) mg, con \(E\) la edad en años.</div>
+      <p class="q-stem">¿Hasta qué edad la dosis no supera los 150 mg? (2 decimales)</p>
+      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q10" data-correct="5.14" data-tol="0.01" placeholder="Respuesta…"><span class="num-unit">años</span></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q10">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q10"></div>
     </fieldset>
-
     <fieldset data-q="q11" data-type="mc" class="q-block hide"
-      data-expl="Entre 1 y 3, la suma de las distancias a 1 y a 3 es exactamente 2; fuera de ese tramo es mayor.">
-      <legend>Pregunta 11 · Problema 6b</legend>
-      <div class="ctx"><b>Sumar distancias.</b> \(|x-1|+|x-3|\).</div>
-      <p class="q-stem">¿Qué números cumplen \(|x-1|+|x-3|=2\)?</p>
-      <div class="alt"><input type="radio" name="q11" value="a" data-correct="1"><label>Todos los de \([1,3]\)</label></div>
-      <div class="alt"><input type="radio" name="q11" value="b"><label>Solo \(x=1\) y \(x=3\)</label></div>
-      <div class="alt"><input type="radio" name="q11" value="c"><label>Solo \(x=2\)</label></div>
-      <div class="alt"><input type="radio" name="q11" value="d"><label>Ninguno</label></div>
+      data-expl="El centro es el punto medio \(a=\tfrac{70+100}{2}=85\) y el radio es la mitad del ancho, \(r=15\).">
+      <legend>Pregunta 11 · Problema 4b</legend>
+      <div class="ctx"><b>Tolerancias.</b> Glucemia normal en ayunas: \(70\le G\le100\) mg/dL.</div>
+      <p class="q-stem">¿Cuál es la forma \(|G-a|\le r\) de esta condición?</p>
+      <div class="alt"><input type="radio" name="q11" value="a" data-correct="1"><label>\(|G-85|\le15\)</label></div>
+      <div class="alt"><input type="radio" name="q11" value="b"><label>\(|G-70|\le30\)</label></div>
+      <div class="alt"><input type="radio" name="q11" value="c"><label>\(|G-85|\le30\)</label></div>
+      <div class="alt"><input type="radio" name="q11" value="d"><label>\(|G-100|\le70\)</label></div>
       <div class="alt"><input type="radio" name="q11" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q11">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q11"></div>
     </fieldset>
-
-    <fieldset data-q="q12" data-type="mc" class="q-block hide"
-      data-expl="Fuera de \([1,3]\), cada unidad que \(x\) se aleja suma 2. Se llega a 4 en \(x=0\) y \(x=4\).">
-      <legend>Pregunta 12 · Problema 6c</legend>
-      <div class="ctx"><b>Sumar distancias.</b> \(|x-1|+|x-3|\).</div>
-      <p class="q-stem">¿Cuál es la solución de \(|x-1|+|x-3|&lt;4\)?</p>
-      <div class="alt"><input type="radio" name="q12" value="a" data-correct="1"><label>\((0,4)\)</label></div>
-      <div class="alt"><input type="radio" name="q12" value="b"><label>\((1,3)\)</label></div>
-      <div class="alt"><input type="radio" name="q12" value="c"><label>\((-1,5)\)</label></div>
-      <div class="alt"><input type="radio" name="q12" value="d"><label>\((-\infty,0)\cup(4,+\infty)\)</label></div>
-      <div class="alt"><input type="radio" name="q12" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
+    <fieldset data-q="q12" data-type="num" class="q-block hide"
+      data-expl="\(\tfrac{100}{18}\approx5{,}56\) mmol/L (el inferior es \(3{,}89\)).">
+      <legend>Pregunta 12 · Problema 4c</legend>
+      <div class="ctx"><b>Tolerancias.</b> Glucemia normal en ayunas: \(70\le G\le100\) mg/dL.</div>
+      <p class="q-stem">En mmol/L (se divide por 18), ¿cuál es el límite superior del rango normal? (2 decimales)</p>
+      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q12" data-correct="5.56" data-tol="0.01" placeholder="Respuesta…"><span class="num-unit">mmol/L</span></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q12">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q12"></div>
     </fieldset>
-
-    <fieldset data-q="q13" data-type="vf" class="q-block hide" data-ans="F"
-      data-expl="Con \(x=-4\): \(16&gt;9\).">
-      <legend>Pregunta 13 · Verdadero o falso (a)</legend>
-      <p class="q-stem">Si \(x&lt;3\), entonces \(x^2&lt;9\).</p>
-      <div class="vf-row"><div class="alt"><input type="radio" name="q13" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q13" value="F"><label>Falso</label></div></div>
+    <fieldset data-q="q13" data-type="mc" class="q-block hide"
+      data-expl="Cero a un lado: \(x^3-4x=x(x-2)(x+2)\ge0\); signos \(-,+,-,+\) en las cuatro zonas. Dividir por \(x\) pierde la zona \([-2,0]\).">
+      <legend>Pregunta 13 · Problema 5a</legend>
+      <div class="ctx"><b>Tabla de signos.</b></div>
+      <p class="q-stem">¿Cuál es la solución de \(x^3\ge4x\)?</p>
+      <div class="alt"><input type="radio" name="q13" value="a" data-correct="1"><label>\([-2,0]\cup[2,+\infty)\)</label></div>
+      <div class="alt"><input type="radio" name="q13" value="b"><label>\([2,+\infty)\)</label></div>
+      <div class="alt"><input type="radio" name="q13" value="c"><label>\((-\infty,-2]\cup[2,+\infty)\)</label></div>
+      <div class="alt"><input type="radio" name="q13" value="d"><label>\([-2,2]\)</label></div>
+      <div class="alt"><input type="radio" name="q13" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q13">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q13"></div>
     </fieldset>
-
-    <fieldset data-q="q14" data-type="vf" class="q-block hide" data-ans="V"
-      data-expl="\(x^2\) vale 0 en \(x=0\) y se acerca a 4 (sin alcanzarlo) cuando \(x\to-2\).">
-      <legend>Pregunta 14 · Verdadero o falso (b)</legend>
-      <p class="q-stem">Si \(-2&lt;x&lt;1\), entonces \(0\le x^2&lt;4\).</p>
-      <div class="vf-row"><div class="alt"><input type="radio" name="q14" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q14" value="F"><label>Falso</label></div></div>
+    <fieldset data-q="q14" data-type="mc" class="q-block hide"
+      data-expl="\(\dfrac{3-x}{x-1}\ge0\Rightarrow(1,3]\). El 1 se excluye (denominador cero). Multiplicar por \(x-1\) daría \(x\le3\), que incluye valores falsos como \(x=0\).">
+      <legend>Pregunta 14 · Problema 5c</legend>
+      <div class="ctx"><b>Tabla de signos.</b></div>
+      <p class="q-stem">¿Cuál es la solución de \(\dfrac{2}{x-1}\ge1\)?</p>
+      <div class="alt"><input type="radio" name="q14" value="a" data-correct="1"><label>\((1,3]\)</label></div>
+      <div class="alt"><input type="radio" name="q14" value="b"><label>\((-\infty,3]\)</label></div>
+      <div class="alt"><input type="radio" name="q14" value="c"><label>\([1,3]\)</label></div>
+      <div class="alt"><input type="radio" name="q14" value="d"><label>\((-\infty,1)\cup[3,+\infty)\)</label></div>
+      <div class="alt"><input type="radio" name="q14" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q14">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q14"></div>
     </fieldset>
-
-    <fieldset data-q="q15" data-type="vf" class="q-block hide" data-ans="V"
-      data-expl="Una distancia nunca es negativa.">
-      <legend>Pregunta 15 · Verdadero o falso (c)</legend>
-      <p class="q-stem">La inecuación \(|x-2|&lt;0\) no tiene solución.</p>
-      <div class="vf-row"><div class="alt"><input type="radio" name="q15" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q15" value="F"><label>Falso</label></div></div>
+    <fieldset data-q="q15" data-type="mc" class="q-block hide"
+      data-expl="Falla en \(n=2,3,4\) (en 2 y 4 hay igualdad). Desde 5 siempre se cumple. Su justificación se evalúa en papel con la rúbrica.">
+      <legend>Pregunta 15 · Problema 6b (conjetura)</legend>
+      <div class="ctx"><b>¿Cuándo gana \(2^n\)?</b> Comparación de \(2^n\) con \(n^2\) para enteros positivos.</div>
+      <p class="q-stem">¿Para qué enteros positivos se cumple \(2^n&gt;n^2\)?</p>
+      <div class="alt"><input type="radio" name="q15" value="a" data-correct="1"><label>Para \(n=1\) y para todo \(n\ge5\)</label></div>
+      <div class="alt"><input type="radio" name="q15" value="b"><label>Para todo \(n\ge4\)</label></div>
+      <div class="alt"><input type="radio" name="q15" value="c"><label>Para todo \(n\ge1\)</label></div>
+      <div class="alt"><input type="radio" name="q15" value="d"><label>Solo para \(n\) impar</label></div>
+      <div class="alt"><input type="radio" name="q15" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q15">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q15"></div>
     </fieldset>
-
-    <fieldset data-q="q16" data-type="vf" class="q-block hide" data-ans="F"
-      data-expl="Con \(x=-1\) no se cumple. La solución es \((0,1)\).">
-      <legend>Pregunta 16 · Verdadero o falso (d)</legend>
-      <p class="q-stem">La solución de \(\dfrac1x&gt;1\) es \(x&lt;1\).</p>
-      <div class="vf-row"><div class="alt"><input type="radio" name="q16" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q16" value="F"><label>Falso</label></div></div>
+    <fieldset data-q="q16" data-type="num" class="q-block hide"
+      data-expl="Raíces \(1\pm\sqrt2\); se cumple para \(n\ge1+\sqrt2\approx2{,}41\): el primer entero es 3.">
+      <legend>Pregunta 16 · Problema 6c</legend>
+      <div class="ctx"><b>¿Cuándo gana \(2^n\)?</b> Comparación de \(2^n\) con \(n^2\) para enteros positivos.</div>
+      <p class="q-stem">¿Cuál es el menor entero \(n\) que cumple \(n^2-2n-1\ge0\)?</p>
+      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q16" data-correct="3" data-tol="0" placeholder="Respuesta…"><span class="num-unit"></span></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q16">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q16"></div>
     </fieldset>
-
-    <fieldset data-q="q17" data-type="vf" class="q-block hide" data-ans="F"
-      data-expl="El 5 no está en \((-\infty,5)\): la intersección es vacía.">
-      <legend>Pregunta 17 · Verdadero o falso (e)</legend>
-      <p class="q-stem">\((-\infty,5)\cap[5,+\infty)=\{5\}\).</p>
-      <div class="vf-row"><div class="alt"><input type="radio" name="q17" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q17" value="F"><label>Falso</label></div></div>
+    <fieldset data-q="q17" data-type="mc" class="q-block hide"
+      data-expl="Entre 1 y 3, la suma de las distancias a 1 y a 3 es exactamente 2; fuera de ese tramo es mayor.">
+      <legend>Pregunta 17 · Problema 7b (desafío)</legend>
+      <div class="ctx"><b>Sumar distancias.</b> \(|x-1|+|x-3|\).</div>
+      <p class="q-stem">¿Qué números cumplen \(|x-1|+|x-3|=2\)?</p>
+      <div class="alt"><input type="radio" name="q17" value="a" data-correct="1"><label>Todos los de \([1,3]\)</label></div>
+      <div class="alt"><input type="radio" name="q17" value="b"><label>Solo \(x=1\) y \(x=3\)</label></div>
+      <div class="alt"><input type="radio" name="q17" value="c"><label>Solo \(x=2\)</label></div>
+      <div class="alt"><input type="radio" name="q17" value="d"><label>Ninguno</label></div>
+      <div class="alt"><input type="radio" name="q17" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q17">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q17"></div>
     </fieldset>
-
-    <fieldset data-q="q18" data-type="vf" class="q-block hide" data-ans="V"
-      data-expl="Dividir por un negativo invierte la desigualdad.">
-      <legend>Pregunta 18 · Verdadero o falso (f)</legend>
-      <p class="q-stem">Si \(a&lt;b\), entonces \(\dfrac{a}{-2}&gt;\dfrac{b}{-2}\).</p>
-      <div class="vf-row"><div class="alt"><input type="radio" name="q18" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q18" value="F"><label>Falso</label></div></div>
+    <fieldset data-q="q18" data-type="mc" class="q-block hide"
+      data-expl="Fuera de \([1,3]\), cada unidad que \(x\) se aleja suma 2. Se llega a 4 en \(x=0\) y \(x=4\).">
+      <legend>Pregunta 18 · Problema 7c (desafío)</legend>
+      <div class="ctx"><b>Sumar distancias.</b> \(|x-1|+|x-3|\).</div>
+      <p class="q-stem">¿Cuál es la solución de \(|x-1|+|x-3|&lt;4\)?</p>
+      <div class="alt"><input type="radio" name="q18" value="a" data-correct="1"><label>\((0,4)\)</label></div>
+      <div class="alt"><input type="radio" name="q18" value="b"><label>\((1,3)\)</label></div>
+      <div class="alt"><input type="radio" name="q18" value="c"><label>\((-1,5)\)</label></div>
+      <div class="alt"><input type="radio" name="q18" value="d"><label>\((-\infty,0)\cup(4,+\infty)\)</label></div>
+      <div class="alt"><input type="radio" name="q18" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q18">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q18"></div>
     </fieldset>
@@ -356,7 +349,7 @@ function mjxTypeset(nodes){
 }
 const qIds=Array.from({length:18},(_,i)=>'q'+(i+1));
 const qPts=Object.fromEntries(qIds.map(q=>[q,1]));
-const qLabels={"q1": "P1a · Horas de eficacia", "q2": "P1c · Ventana terapéutica", "q3": "P1d · Factor máximo k", "q4": "P2a · Edad máxima", "q5": "P3b · Forma |G−a|≤r", "q6": "P3c · Límite en mmol/L", "q7": "P4a · x³−4x≥0", "q8": "P4c · 2/(x−1)≥1", "q9": "P5b · Conjetura", "q10": "P5c · Menor n", "q11": "P6b · Distancias = 2", "q12": "P6c · Distancias < 4", "q13": "V/F a", "q14": "V/F b", "q15": "V/F c", "q16": "V/F d", "q17": "V/F e", "q18": "V/F f"};
+const qLabels={"q1": "V/F a", "q2": "V/F b", "q3": "V/F c", "q4": "V/F d", "q5": "P1b", "q6": "P1d", "q7": "P2a", "q8": "P2c", "q9": "P2d", "q10": "P3a", "q11": "P4b", "q12": "P4c", "q13": "P5a", "q14": "P5c", "q15": "P6b conjetura", "q16": "P6c", "q17": "P7b", "q18": "P7c"};
 let integrantes=[];
 const grupo={answers:{},correct:{},locked:{},step:1,done:false};
 function nowStamp(){return new Date().toLocaleString('es-CL')}
@@ -473,7 +466,7 @@ function grade(){
 function mensajeMotivacional(p){
   if(p>=85) return '🎉 ¡Excelente trabajo! Dominan muy bien el tema.';
   if(p>=55) return '👍 ¡Buen esfuerzo! Hay aspectos por reforzar: revisen las explicaciones de las preguntas falladas.';
-  return '💪 Sigan practicando: repasen el apunte de la Sesión 1 y los errores frecuentes.';
+  return '💪 Sigan practicando: repasen el apunte de la Sesión 4 y los errores frecuentes.';
 }
 function buildResults(){
   $('#lista-integrantes').innerHTML='<b>Integrantes:</b> '+integrantes.join(' · ');

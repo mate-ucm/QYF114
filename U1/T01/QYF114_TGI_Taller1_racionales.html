@@ -126,210 +126,197 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
     </div>
 
     <!-- P1 -->
-    <fieldset data-q="q1" data-type="mc" class="q-block hide"
-      data-expl="\(\tfrac7{15}+\tfrac5{12}=\tfrac{28}{60}+\tfrac{25}{60}=\tfrac{53}{60}\); a Lexapro le queda \(1-\tfrac{53}{60}=\tfrac7{60}\).">
-      <legend>Pregunta 1 · Problema 1a</legend>
-      <div class="ctx"><b>El presupuesto de la farmacia.</b> $12 000 000: \(\tfrac7{15}\) en Zotran, \(\tfrac5{12}\) en Serafem y el resto en Lexapro.</div>
-      <p class="q-stem">¿Qué fracción del presupuesto se destina a Lexapro?</p>
-      <div class="alt"><input type="radio" name="q1" value="a" data-correct="1"><label>\(\tfrac{7}{60}\)</label></div>
-      <div class="alt"><input type="radio" name="q1" value="b"><label>\(\tfrac{15}{27}\)</label></div>
-      <div class="alt"><input type="radio" name="q1" value="c"><label>\(\tfrac{53}{60}\)</label></div>
-      <div class="alt"><input type="radio" name="q1" value="d"><label>\(\tfrac{1}{12}\)</label></div>
-      <div class="alt"><input type="radio" name="q1" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
+    <fieldset data-q="q1" data-type="vf" class="q-block hide" data-ans="F"
+      data-expl="Contraejemplo: \(\tfrac12+\tfrac12=1\), pero \(\tfrac{1+1}{2+2}=\tfrac12\).">
+      <legend>Pregunta 1 · Verdadero o falso (a)</legend>
+      <p class="q-stem">Para cualquier par de fracciones, \(\tfrac ab+\tfrac cd=\tfrac{a+c}{b+d}\).</p>
+      <div class="vf-row"><div class="alt"><input type="radio" name="q1" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q1" value="F"><label>Falso</label></div></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q1">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q1"></div>
     </fieldset>
-
-    <fieldset data-q="q2" data-type="num" class="q-block hide"
-      data-expl="\(\tfrac7{60}\cdot 12\,000\,000=7\cdot200\,000=1\,400\,000\) pesos.">
-      <legend>Pregunta 2 · Problema 1b</legend>
-      <div class="ctx"><b>El presupuesto de la farmacia.</b> $12 000 000: \(\tfrac7{15}\) en Zotran, \(\tfrac5{12}\) en Serafem y el resto en Lexapro.</div>
-      <p class="q-stem">¿Cuánto dinero se gastó en Lexapro? (Escribe solo el número, sin puntos ni signo $.)</p>
-      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q2" data-correct="1400000" data-tol="1" placeholder="Respuesta…"><span class="num-unit">pesos</span></div>
+    <fieldset data-q="q2" data-type="vf" class="q-block hide" data-ans="F"
+      data-expl="\(\tfrac5{12}\) (el promedio de ambos) está entre \(\tfrac13=\tfrac4{12}\) y \(\tfrac12=\tfrac6{12}\). Entre dos racionales siempre hay infinitos racionales.">
+      <legend>Pregunta 2 · Verdadero o falso (b)</legend>
+      <p class="q-stem">Entre \(\tfrac13\) y \(\tfrac12\) no hay ningún número racional.</p>
+      <div class="vf-row"><div class="alt"><input type="radio" name="q2" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q2" value="F"><label>Falso</label></div></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q2">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q2"></div>
     </fieldset>
-
-    <!-- P2 -->
-    <fieldset data-q="q3" data-type="mc" class="q-block hide"
-      data-expl="Coinciden cada \(\operatorname{mcm}(3,4,2)=12\) horas: \(8{:}00+12\) h \(=20{:}00\). Sumar (9 h) o multiplicar (24 h) los intervalos es un error.">
-      <legend>Pregunta 3 · Problema 2a</legend>
-      <div class="ctx"><b>El tratamiento de Diego.</b> Pastillas cada 3 h, jarabe cada 4 h y crema cada 2 h. Usó los tres a las 8:00.</div>
-      <p class="q-stem">¿A qué hora vuelve a usar los tres medicamentos juntos?</p>
-      <div class="alt"><input type="radio" name="q3" value="a" data-correct="1"><label>20:00</label></div>
-      <div class="alt"><input type="radio" name="q3" value="b"><label>17:00</label></div>
-      <div class="alt"><input type="radio" name="q3" value="c"><label>8:00 del día siguiente</label></div>
-      <div class="alt"><input type="radio" name="q3" value="d"><label>14:00</label></div>
-      <div class="alt"><input type="radio" name="q3" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
+    <fieldset data-q="q3" data-type="vf" class="q-block hide" data-ans="F"
+      data-expl="Contraejemplo: \(\sqrt2\cdot\sqrt2=2\), que es racional.">
+      <legend>Pregunta 3 · Verdadero o falso (c)</legend>
+      <p class="q-stem">El producto de dos números irracionales siempre es irracional.</p>
+      <div class="vf-row"><div class="alt"><input type="radio" name="q3" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q3" value="F"><label>Falso</label></div></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q3">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q3"></div>
     </fieldset>
-
-    <fieldset data-q="q4" data-type="num" class="q-block hide"
-      data-expl="Horas desde las 8:00 (0 a 23): múltiplos de 2 son 12; de 3 son 8; de ambos (de 6) son 4. Total: \(12+8-4=16\). El jarabe (cada 4 h) ya está en los múltiplos de 2.">
-      <legend>Pregunta 4 · Problema 2b</legend>
-      <div class="ctx"><b>El tratamiento de Diego.</b> Pastillas cada 3 h, jarabe cada 4 h y crema cada 2 h. Usó los tres a las 8:00.</div>
-      <p class="q-stem">Desde las 8:00 (incluida) hasta antes de las 8:00 del día siguiente, ¿en cuántos momentos distintos usa al menos un medicamento?</p>
-      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q4" data-correct="16" data-tol="0" placeholder="Respuesta…"><span class="num-unit">momentos</span></div>
+    <fieldset data-q="q4" data-type="vf" class="q-block hide" data-ans="V"
+      data-expl="Dividir por \(\tfrac pq\) (con \(0\lt p\lt q\)) es multiplicar por \(\tfrac qp\gt 1\). Ej.: \(6:\tfrac12=12\).">
+      <legend>Pregunta 4 · Verdadero o falso (d)</legend>
+      <p class="q-stem">Al dividir un número positivo por una fracción comprendida entre 0 y 1, el resultado es mayor que el número original.</p>
+      <div class="vf-row"><div class="alt"><input type="radio" name="q4" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q4" value="F"><label>Falso</label></div></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q4">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q4"></div>
     </fieldset>
-
-    <!-- P3 -->
-    <fieldset data-q="q5" data-type="num" class="q-block hide"
-      data-expl="\(3\cdot0{,}667=2{,}001\) g. La balanza redondea \(\tfrac23=0{,}\overline6\) a \(0{,}667\); los tres excesos suman 1 mg.">
-      <legend>Pregunta 5 · Problema 3b</legend>
-      <div class="ctx"><b>La balanza que redondea.</b> 2 g divididos en 3 porciones; la balanza (3 decimales) marca 0,667 g en cada una.</div>
-      <p class="q-stem">¿Cuánto da la suma de las tres lecturas de la balanza?</p>
-      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q5" data-correct="2.001" data-tol="0.0001" placeholder="Respuesta…"><span class="num-unit">g</span></div>
-      <p class="footer-note">Puedes usar coma o punto decimal.</p>
+    <fieldset data-q="q5" data-type="mc" class="q-block hide"
+      data-expl="Primero el producto: \(\tfrac56\cdot\tfrac3{10}=\tfrac14\). Luego \(\tfrac23-\tfrac14=\tfrac{8-3}{12}=\tfrac5{12}\). Si se resta antes de multiplicar se obtiene \(-\tfrac1{20}\).">
+      <legend>Pregunta 5 · Problema 1a</legend>
+      <div class="ctx"><b>Calentando motores.</b> Sin calculadora.</div>
+      <p class="q-stem">\(\dfrac23-\dfrac56\cdot\dfrac{3}{10}=\)</p>
+      <div class="alt"><input type="radio" name="q5" value="a" data-correct="1"><label>\(\tfrac{5}{12}\)</label></div>
+      <div class="alt"><input type="radio" name="q5" value="b"><label>\(-\tfrac{1}{20}\)</label></div>
+      <div class="alt"><input type="radio" name="q5" value="c"><label>\(\tfrac{1}{4}\)</label></div>
+      <div class="alt"><input type="radio" name="q5" value="d"><label>\(-\tfrac{3}{20}\)</label></div>
+      <div class="alt"><input type="radio" name="q5" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q5">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q5"></div>
     </fieldset>
-
     <fieldset data-q="q6" data-type="mc" class="q-block hide"
-      data-expl="Cada porción es \(\tfrac2n\). Simplificada, es decimal finito solo si el denominador tiene únicamente los primos 2 y 5: \(n=2,4,5,8,10\). Con \(n=6\): \(\tfrac26=\tfrac13\), periódico.">
-      <legend>Pregunta 6 · Problema 3c</legend>
-      <div class="ctx"><b>La balanza que redondea.</b> 2 g divididos en 3 porciones; la balanza (3 decimales) marca 0,667 g en cada una.</div>
-      <p class="q-stem">Si los 2 g se dividen en \(n\) porciones iguales (\(n=2,\dots,10\)), ¿para qué valores de \(n\) la balanza muestra la masa exacta?</p>
-      <div class="alt"><input type="radio" name="q6" value="a" data-correct="1"><label>\(n\in\{2,4,5,8,10\}\)</label></div>
-      <div class="alt"><input type="radio" name="q6" value="b"><label>\(n\in\{2,4,6,8,10\}\)</label></div>
-      <div class="alt"><input type="radio" name="q6" value="c"><label>\(n\in\{2,4,8\}\)</label></div>
-      <div class="alt"><input type="radio" name="q6" value="d"><label>\(n\in\{2,5,10\}\)</label></div>
+      data-expl="Con \(x=0{,}1\overline6\): \(100x=16{,}\overline6\) y \(10x=1{,}\overline6\), así que \(90x=15\) y \(x=\tfrac{15}{90}=\tfrac16\).">
+      <legend>Pregunta 6 · Problema 1c</legend>
+      <div class="ctx"><b>Calentando motores.</b> Sin calculadora.</div>
+      <p class="q-stem">\(0{,}1\overline{6}\) escrito como fracción irreducible es:</p>
+      <div class="alt"><input type="radio" name="q6" value="a" data-correct="1"><label>\(\tfrac{1}{6}\)</label></div>
+      <div class="alt"><input type="radio" name="q6" value="b"><label>\(\tfrac{16}{99}\)</label></div>
+      <div class="alt"><input type="radio" name="q6" value="c"><label>\(\tfrac{4}{25}\)</label></div>
+      <div class="alt"><input type="radio" name="q6" value="d"><label>\(\tfrac{3}{20}\)</label></div>
       <div class="alt"><input type="radio" name="q6" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q6">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q6"></div>
     </fieldset>
-
-    <!-- P4 -->
     <fieldset data-q="q7" data-type="mc" class="q-block hide"
-      data-expl="El paso (3): para dividir se multiplica por el inverso, \(\tfrac{12}{17}\cdot\tfrac{14}{13}=\tfrac{168}{221}\). El compañero multiplicó “en línea”.">
-      <legend>Pregunta 7 · Problema 4a</legend>
-      <div class="ctx"><b>Revisando el cálculo de un compañero.</b> \(E=\tfrac23\left(\tfrac27+\tfrac34\right)-\left(\tfrac{12}{17}:\tfrac{13}{14}\right)\).
-        Pasos: (1) \(\tfrac27+\tfrac34=\tfrac{29}{28}\); (2) \(\tfrac23\cdot\tfrac{29}{28}=\tfrac{29}{42}\); (3) \(\tfrac{12}{17}:\tfrac{13}{14}=\tfrac{156}{238}\); (4) \(E=\tfrac{29}{42}-\tfrac{156}{238}\).</div>
-      <p class="q-stem">¿Qué paso está mal?</p>
-      <div class="alt"><input type="radio" name="q7" value="a" data-correct="1"><label>El paso (3)</label></div>
-      <div class="alt"><input type="radio" name="q7" value="b"><label>El paso (1)</label></div>
-      <div class="alt"><input type="radio" name="q7" value="c"><label>El paso (2)</label></div>
-      <div class="alt"><input type="radio" name="q7" value="d"><label>El paso (4)</label></div>
+      data-expl="\(\tfrac7{15}+\tfrac5{12}=\tfrac{28}{60}+\tfrac{25}{60}=\tfrac{53}{60}\); a Lexapro le queda \(1-\tfrac{53}{60}=\tfrac7{60}\).">
+      <legend>Pregunta 7 · Problema 2a</legend>
+      <div class="ctx"><b>El presupuesto de la farmacia.</b> $12 000 000: \(\tfrac7{15}\) en Zotran, \(\tfrac5{12}\) en Serafem y el resto en Lexapro.</div>
+      <p class="q-stem">¿Qué fracción del presupuesto se destina a Lexapro?</p>
+      <div class="alt"><input type="radio" name="q7" value="a" data-correct="1"><label>\(\tfrac{7}{60}\)</label></div>
+      <div class="alt"><input type="radio" name="q7" value="b"><label>\(\tfrac{15}{27}\)</label></div>
+      <div class="alt"><input type="radio" name="q7" value="c"><label>\(\tfrac{53}{60}\)</label></div>
+      <div class="alt"><input type="radio" name="q7" value="d"><label>\(\tfrac{1}{12}\)</label></div>
       <div class="alt"><input type="radio" name="q7" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q7">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q7"></div>
     </fieldset>
-
     <fieldset data-q="q8" data-type="num" class="q-block hide"
-      data-expl="\(E=\tfrac{29}{42}-\tfrac{168}{221}=\tfrac{6409-7056}{9282}=-\tfrac{647}{9282}\approx-0{,}0697\). ¡Es negativo! Con el error del paso (3) daba positivo.">
-      <legend>Pregunta 8 · Problema 4c</legend>
-      <div class="ctx"><b>Revisando el cálculo de un compañero.</b> \(E=\tfrac23\left(\tfrac27+\tfrac34\right)-\left(\tfrac{12}{17}:\tfrac{13}{14}\right)\).
-        Pasos: (1) \(\tfrac27+\tfrac34=\tfrac{29}{28}\); (2) \(\tfrac23\cdot\tfrac{29}{28}=\tfrac{29}{42}\); (3) \(\tfrac{12}{17}:\tfrac{13}{14}=\tfrac{156}{238}\); (4) \(E=\tfrac{29}{42}-\tfrac{156}{238}\).</div>
-      <p class="q-stem">Valor aproximado de \(E\) con 4 decimales (con calculadora; cuidado con el signo).</p>
-      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q8" data-correct="-0.0697" data-tol="0.00015" placeholder="Respuesta…"></div>
-      <p class="footer-note">Tolerancia: ±0,0001</p>
+      data-expl="\(\tfrac7{60}\cdot 12\,000\,000=7\cdot200\,000=1\,400\,000\) pesos.">
+      <legend>Pregunta 8 · Problema 2b</legend>
+      <div class="ctx"><b>El presupuesto de la farmacia.</b> $12 000 000: \(\tfrac7{15}\) en Zotran, \(\tfrac5{12}\) en Serafem y el resto en Lexapro.</div>
+      <p class="q-stem">¿Cuánto dinero se gastó en Lexapro? (Escribe solo el número, sin puntos ni signo $.)</p>
+      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q8" data-correct="1400000" data-tol="1" placeholder="Respuesta…"><span class="num-unit">pesos</span></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q8">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q8"></div>
     </fieldset>
-
-    <!-- P5 -->
     <fieldset data-q="q9" data-type="mc" class="q-block hide"
-      data-expl="\(\tfrac15\oplus\tfrac13=\tfrac28=0{,}25\), entre \(0{,}2\) y \(0{,}\overline3\); lo mismo ocurre en los otros casos. Es la concentración de una mezcla: no puede superar al frasco más concentrado ni quedar bajo el más diluido. Su explicación escrita se evalúa en papel con la rúbrica.">
-      <legend>Pregunta 9 · Problema 5b (conjetura)</legend>
-      <div class="ctx"><b>Suma equivocada.</b> \(\tfrac ab\oplus\tfrac cd=\tfrac{a+c}{b+d}\), con \(\tfrac ab\neq\tfrac cd\) y denominadores positivos.</div>
-      <p class="q-stem">¿Cuál es la conjetura que resiste todas las pruebas?</p>
-      <div class="alt"><input type="radio" name="q9" value="a" data-correct="1"><label>El resultado siempre queda entre \(\tfrac ab\) y \(\tfrac cd\).</label></div>
-      <div class="alt"><input type="radio" name="q9" value="b"><label>El resultado es siempre el promedio de \(\tfrac ab\) y \(\tfrac cd\).</label></div>
-      <div class="alt"><input type="radio" name="q9" value="c"><label>El resultado es siempre menor que las dos fracciones.</label></div>
-      <div class="alt"><input type="radio" name="q9" value="d"><label>El resultado es siempre igual a la suma \(\tfrac ab+\tfrac cd\).</label></div>
+      data-expl="Coinciden cada \(\operatorname{mcm}(3,4,2)=12\) horas: \(8{:}00+12\) h \(=20{:}00\). Sumar (9 h) o multiplicar (24 h) los intervalos es un error.">
+      <legend>Pregunta 9 · Problema 3a</legend>
+      <div class="ctx"><b>El tratamiento de Diego.</b> Pastillas cada 3 h, jarabe cada 4 h y crema cada 2 h. Usó los tres a las 8:00.</div>
+      <p class="q-stem">¿A qué hora vuelve a usar los tres medicamentos juntos?</p>
+      <div class="alt"><input type="radio" name="q9" value="a" data-correct="1"><label>20:00</label></div>
+      <div class="alt"><input type="radio" name="q9" value="b"><label>17:00</label></div>
+      <div class="alt"><input type="radio" name="q9" value="c"><label>8:00 del día siguiente</label></div>
+      <div class="alt"><input type="radio" name="q9" value="d"><label>14:00</label></div>
       <div class="alt"><input type="radio" name="q9" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q9">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q9"></div>
     </fieldset>
-
     <fieldset data-q="q10" data-type="num" class="q-block hide"
-      data-expl="\(\tfrac24\oplus\tfrac13=\tfrac{3}{7}\approx0{,}43\), mientras que \(\tfrac12\oplus\tfrac13=\tfrac25=0{,}4\). Misma concentración, distinta cantidad: con 2 de 4 mL pesa más el frasco más concentrado. Por eso \(\oplus\) depende de cómo se escribe la fracción.">
-      <legend>Pregunta 10 · Problema 5d</legend>
-      <div class="ctx"><b>Suma equivocada.</b> \(\tfrac ab\oplus\tfrac cd=\tfrac{a+c}{b+d}\), con \(\tfrac ab\neq\tfrac cd\) y denominadores positivos.</div>
-      <p class="q-stem">Calculen \(\tfrac24\oplus\tfrac13\) y escriban el resultado como decimal con 2 decimales.</p>
-      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q10" data-correct="0.43" data-tol="0.006" placeholder="Respuesta…"><span class="num-unit"></span></div>
+      data-expl="Horas desde las 8:00 (0 a 23): múltiplos de 2 son 12; de 3 son 8; de ambos (de 6) son 4. Total: \(12+8-4=16\). El jarabe (cada 4 h) ya está en los múltiplos de 2.">
+      <legend>Pregunta 10 · Problema 3b</legend>
+      <div class="ctx"><b>El tratamiento de Diego.</b> Pastillas cada 3 h, jarabe cada 4 h y crema cada 2 h. Usó los tres a las 8:00.</div>
+      <p class="q-stem">Desde las 8:00 (incluida) hasta antes de las 8:00 del día siguiente, ¿en cuántos momentos distintos usa al menos un medicamento?</p>
+      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q10" data-correct="16" data-tol="0" placeholder="Respuesta…"><span class="num-unit">momentos</span></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q10">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q10"></div>
     </fieldset>
-
-    <!-- P6 -->
     <fieldset data-q="q11" data-type="num" class="q-block hide"
-      data-expl="\(\tfrac{e}{e+12}=\tfrac13\Rightarrow e+12=3e\Rightarrow e=6\). Comprobación: \(\tfrac6{18}=\tfrac13\).">
-      <legend>Pregunta 11 · Problema 6b (desafío)</legend>
-      <div class="ctx"><b>Regla de Young.</b> \(D_{\text{niño}}=\dfrac{e}{e+12}\cdot D_{\text{adulto}}\), con \(e\) la edad en años.</div>
-      <p class="q-stem">¿A qué edad la dosis del niño es \(\tfrac13\) de la dosis de adulto?</p>
-      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q11" data-correct="6" data-tol="0" placeholder="Respuesta…"><span class="num-unit">años</span></div>
+      data-expl="\(3\cdot0{,}667=2{,}001\) g. La balanza redondea \(\tfrac23=0{,}\overline6\) a \(0{,}667\); los tres excesos suman 1 mg.">
+      <legend>Pregunta 11 · Problema 4b</legend>
+      <div class="ctx"><b>La balanza que redondea.</b> 2 g divididos en 3 porciones; la balanza (3 decimales) marca 0,667 g en cada una.</div>
+      <p class="q-stem">¿Cuánto da la suma de las tres lecturas de la balanza?</p>
+      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q11" data-correct="2.001" data-tol="0.0001" placeholder="Respuesta…"><span class="num-unit">g</span></div>
+      <p class="footer-note">Puedes usar coma o punto decimal.</p>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q11">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q11"></div>
     </fieldset>
-
     <fieldset data-q="q12" data-type="mc" class="q-block hide"
-      data-expl="Hay que simplificar primero: \(\tfrac3{15}=\tfrac15,\ \tfrac4{16}=\tfrac14,\ \tfrac8{20}=\tfrac25,\ \tfrac{12}{24}=\tfrac12\) son finitas. En cambio \(\tfrac6{18}=\tfrac13\) es periódica.">
-      <legend>Pregunta 12 · Problema 6d (desafío)</legend>
-      <div class="ctx"><b>Regla de Young.</b> \(D_{\text{niño}}=\dfrac{e}{e+12}\cdot D_{\text{adulto}}\), con \(e\) la edad en años.</div>
-      <p class="q-stem">Para edades enteras de 1 a 12, ¿en cuáles \(\tfrac{e}{e+12}\) tiene decimal finito?</p>
-      <div class="alt"><input type="radio" name="q12" value="a" data-correct="1"><label>\(e\in\{3,4,8,12\}\)</label></div>
-      <div class="alt"><input type="radio" name="q12" value="b"><label>\(e\in\{4,8,12\}\)</label></div>
-      <div class="alt"><input type="radio" name="q12" value="c"><label>\(e\in\{2,4,6,8,10,12\}\)</label></div>
-      <div class="alt"><input type="radio" name="q12" value="d"><label>\(e\in\{3,6,12\}\)</label></div>
+      data-expl="Cada porción es \(\tfrac2n\). Simplificada, es decimal finito solo si el denominador tiene únicamente los primos 2 y 5: \(n=2,4,5,8,10\). Con \(n=6\): \(\tfrac26=\tfrac13\), periódico.">
+      <legend>Pregunta 12 · Problema 4c</legend>
+      <div class="ctx"><b>La balanza que redondea.</b> 2 g divididos en 3 porciones; la balanza (3 decimales) marca 0,667 g en cada una.</div>
+      <p class="q-stem">Si los 2 g se dividen en \(n\) porciones iguales (\(n=2,\dots,10\)), ¿para qué valores de \(n\) la balanza muestra la masa exacta?</p>
+      <div class="alt"><input type="radio" name="q12" value="a" data-correct="1"><label>\(n\in\{2,4,5,8,10\}\)</label></div>
+      <div class="alt"><input type="radio" name="q12" value="b"><label>\(n\in\{2,4,6,8,10\}\)</label></div>
+      <div class="alt"><input type="radio" name="q12" value="c"><label>\(n\in\{2,4,8\}\)</label></div>
+      <div class="alt"><input type="radio" name="q12" value="d"><label>\(n\in\{2,5,10\}\)</label></div>
       <div class="alt"><input type="radio" name="q12" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q12">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q12"></div>
     </fieldset>
-
-    <!-- VERDADERO O FALSO -->
-    <fieldset data-q="q13" data-type="vf" class="q-block hide" data-ans="F"
-      data-expl="Contraejemplo: \(\tfrac12+\tfrac12=1\), pero \(\tfrac{1+1}{2+2}=\tfrac12\).">
-      <legend>Pregunta 13 · Verdadero o falso (a)</legend>
-      <p class="q-stem">Para cualquier par de fracciones, \(\tfrac ab+\tfrac cd=\tfrac{a+c}{b+d}\).</p>
-      <div class="vf-row"><div class="alt"><input type="radio" name="q13" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q13" value="F"><label>Falso</label></div></div>
+    <fieldset data-q="q13" data-type="mc" class="q-block hide"
+      data-expl="El paso (3): para dividir se multiplica por el inverso, \(\tfrac{12}{17}\cdot\tfrac{14}{13}=\tfrac{168}{221}\). El compañero multiplicó “en línea”.">
+      <legend>Pregunta 13 · Problema 5a</legend>
+      <div class="ctx"><b>Revisando el cálculo de un compañero.</b> \(E=\tfrac23\left(\tfrac27+\tfrac34\right)-\left(\tfrac{12}{17}:\tfrac{13}{14}\right)\).
+        Pasos: (1) \(\tfrac27+\tfrac34=\tfrac{29}{28}\); (2) \(\tfrac23\cdot\tfrac{29}{28}=\tfrac{29}{42}\); (3) \(\tfrac{12}{17}:\tfrac{13}{14}=\tfrac{156}{238}\); (4) \(E=\tfrac{29}{42}-\tfrac{156}{238}\).</div>
+      <p class="q-stem">¿Qué paso está mal?</p>
+      <div class="alt"><input type="radio" name="q13" value="a" data-correct="1"><label>El paso (3)</label></div>
+      <div class="alt"><input type="radio" name="q13" value="b"><label>El paso (1)</label></div>
+      <div class="alt"><input type="radio" name="q13" value="c"><label>El paso (2)</label></div>
+      <div class="alt"><input type="radio" name="q13" value="d"><label>El paso (4)</label></div>
+      <div class="alt"><input type="radio" name="q13" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q13">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q13"></div>
     </fieldset>
-
-    <fieldset data-q="q14" data-type="vf" class="q-block hide" data-ans="F"
-      data-expl="\(0{,}\overline3=\tfrac13\) tiene infinitas cifras y es racional. Un irracional es infinito <b>no periódico</b>.">
-      <legend>Pregunta 14 · Verdadero o falso (b)</legend>
-      <p class="q-stem">Todo número con infinitas cifras decimales es irracional.</p>
-      <div class="vf-row"><div class="alt"><input type="radio" name="q14" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q14" value="F"><label>Falso</label></div></div>
+    <fieldset data-q="q14" data-type="num" class="q-block hide"
+      data-expl="\(E=\tfrac{29}{42}-\tfrac{168}{221}=\tfrac{6409-7056}{9282}=-\tfrac{647}{9282}\approx-0{,}0697\). ¡Es negativo! Con el error del paso (3) daba positivo.">
+      <legend>Pregunta 14 · Problema 5c</legend>
+      <div class="ctx"><b>Revisando el cálculo de un compañero.</b> \(E=\tfrac23\left(\tfrac27+\tfrac34\right)-\left(\tfrac{12}{17}:\tfrac{13}{14}\right)\).
+        Pasos: (1) \(\tfrac27+\tfrac34=\tfrac{29}{28}\); (2) \(\tfrac23\cdot\tfrac{29}{28}=\tfrac{29}{42}\); (3) \(\tfrac{12}{17}:\tfrac{13}{14}=\tfrac{156}{238}\); (4) \(E=\tfrac{29}{42}-\tfrac{156}{238}\).</div>
+      <p class="q-stem">Valor aproximado de \(E\) con 4 decimales (con calculadora; cuidado con el signo).</p>
+      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q14" data-correct="-0.0697" data-tol="0.00015" placeholder="Respuesta…"></div>
+      <p class="footer-note">Tolerancia: ±0,0001</p>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q14">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q14"></div>
     </fieldset>
-
-    <fieldset data-q="q15" data-type="vf" class="q-block hide" data-ans="F"
-      data-expl="\(\tfrac5{12}\) (el promedio de ambos) está entre \(\tfrac13=\tfrac4{12}\) y \(\tfrac12=\tfrac6{12}\). Entre dos racionales siempre hay infinitos racionales.">
-      <legend>Pregunta 15 · Verdadero o falso (c)</legend>
-      <p class="q-stem">Entre \(\tfrac13\) y \(\tfrac12\) no hay ningún número racional.</p>
-      <div class="vf-row"><div class="alt"><input type="radio" name="q15" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q15" value="F"><label>Falso</label></div></div>
+    <fieldset data-q="q15" data-type="mc" class="q-block hide"
+      data-expl="\(\tfrac15\oplus\tfrac13=\tfrac28=0{,}25\), entre \(0{,}2\) y \(0{,}\overline3\); lo mismo ocurre en los otros casos. Es la concentración de una mezcla: no puede superar al frasco más concentrado ni quedar bajo el más diluido. Su explicación escrita se evalúa en papel con la rúbrica.">
+      <legend>Pregunta 15 · Problema 6b (conjetura)</legend>
+      <div class="ctx"><b>Suma equivocada.</b> \(\tfrac ab\oplus\tfrac cd=\tfrac{a+c}{b+d}\), con \(\tfrac ab\neq\tfrac cd\) y denominadores positivos.</div>
+      <p class="q-stem">¿Cuál es la conjetura que resiste todas las pruebas?</p>
+      <div class="alt"><input type="radio" name="q15" value="a" data-correct="1"><label>El resultado siempre queda entre \(\tfrac ab\) y \(\tfrac cd\).</label></div>
+      <div class="alt"><input type="radio" name="q15" value="b"><label>El resultado es siempre el promedio de \(\tfrac ab\) y \(\tfrac cd\).</label></div>
+      <div class="alt"><input type="radio" name="q15" value="c"><label>El resultado es siempre menor que las dos fracciones.</label></div>
+      <div class="alt"><input type="radio" name="q15" value="d"><label>El resultado es siempre igual a la suma \(\tfrac ab+\tfrac cd\).</label></div>
+      <div class="alt"><input type="radio" name="q15" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q15">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q15"></div>
     </fieldset>
-
-    <fieldset data-q="q16" data-type="vf" class="q-block hide" data-ans="F"
-      data-expl="Contraejemplo: \(\sqrt2\cdot\sqrt2=2\), que es racional.">
-      <legend>Pregunta 16 · Verdadero o falso (d)</legend>
-      <p class="q-stem">El producto de dos números irracionales siempre es irracional.</p>
-      <div class="vf-row"><div class="alt"><input type="radio" name="q16" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q16" value="F"><label>Falso</label></div></div>
+    <fieldset data-q="q16" data-type="num" class="q-block hide"
+      data-expl="\(\tfrac{e}{e+12}=\tfrac13\Rightarrow e+12=3e\Rightarrow e=6\). Comprobación: \(\tfrac6{18}=\tfrac13\).">
+      <legend>Pregunta 16 · Problema 7b (desafío)</legend>
+      <div class="ctx"><b>Regla de Young.</b> \(D_{\text{niño}}=\dfrac{e}{e+12}\cdot D_{\text{adulto}}\), con \(e\) la edad en años.</div>
+      <p class="q-stem">¿A qué edad la dosis del niño es \(\tfrac13\) de la dosis de adulto?</p>
+      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q16" data-correct="6" data-tol="0" placeholder="Respuesta…"><span class="num-unit">años</span></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q16">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q16"></div>
     </fieldset>
-
-    <fieldset data-q="q17" data-type="vf" class="q-block hide" data-ans="V"
-      data-expl="\(40=2^3\cdot5\): solo aparecen los primos 2 y 5. Por ejemplo, \(\tfrac7{40}=0{,}175\).">
-      <legend>Pregunta 17 · Verdadero o falso (e)</legend>
-      <p class="q-stem">Si una fracción irreducible tiene denominador 40, su expresión decimal es finita.</p>
-      <div class="vf-row"><div class="alt"><input type="radio" name="q17" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q17" value="F"><label>Falso</label></div></div>
+    <fieldset data-q="q17" data-type="num" class="q-block hide"
+      data-expl="\(\tfrac{e}{e+12}=\tfrac12\Rightarrow e+12=2e\Rightarrow e=12\) años (250 mg). Como \(e+12\) siempre es mayor que \(e\), la fracción nunca llega a 1: con esta regla un niño nunca recibe la dosis completa de adulto.">
+      <legend>Pregunta 17 · Problema 7c (desafío)</legend>
+      <div class="ctx"><b>Regla de Young.</b> \(D_{\text{niño}}=\dfrac{e}{e+12}\cdot D_{\text{adulto}}\), con \(e\) la edad en años.</div>
+      <p class="q-stem">¿A qué edad la regla de Young indica la <em>mitad</em> de la dosis de adulto?</p>
+      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q17" data-correct="12" data-tol="0" placeholder="Respuesta…"><span class="num-unit">años</span></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q17">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q17"></div>
     </fieldset>
-
-    <fieldset data-q="q18" data-type="vf" class="q-block hide" data-ans="V"
-      data-expl="Dividir por \(\tfrac pq\) (con \(0\lt p\lt q\)) es multiplicar por \(\tfrac qp\gt 1\). Ej.: \(6:\tfrac12=12\).">
-      <legend>Pregunta 18 · Verdadero o falso (f)</legend>
-      <p class="q-stem">Al dividir un número positivo por una fracción comprendida entre 0 y 1, el resultado es mayor que el número original.</p>
-      <div class="vf-row"><div class="alt"><input type="radio" name="q18" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q18" value="F"><label>Falso</label></div></div>
+    <fieldset data-q="q18" data-type="mc" class="q-block hide"
+      data-expl="Hay que simplificar primero: \(\tfrac3{15}=\tfrac15,\ \tfrac4{16}=\tfrac14,\ \tfrac8{20}=\tfrac25,\ \tfrac{12}{24}=\tfrac12\) son finitas. En cambio \(\tfrac6{18}=\tfrac13\) es periódica.">
+      <legend>Pregunta 18 · Problema 7d (desafío)</legend>
+      <div class="ctx"><b>Regla de Young.</b> \(D_{\text{niño}}=\dfrac{e}{e+12}\cdot D_{\text{adulto}}\), con \(e\) la edad en años.</div>
+      <p class="q-stem">Para edades enteras de 1 a 12, ¿en cuáles \(\tfrac{e}{e+12}\) tiene decimal finito?</p>
+      <div class="alt"><input type="radio" name="q18" value="a" data-correct="1"><label>\(e\in\{3,4,8,12\}\)</label></div>
+      <div class="alt"><input type="radio" name="q18" value="b"><label>\(e\in\{4,8,12\}\)</label></div>
+      <div class="alt"><input type="radio" name="q18" value="c"><label>\(e\in\{2,4,6,8,10,12\}\)</label></div>
+      <div class="alt"><input type="radio" name="q18" value="d"><label>\(e\in\{3,6,12\}\)</label></div>
+      <div class="alt"><input type="radio" name="q18" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q18">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q18"></div>
     </fieldset>
@@ -367,10 +354,12 @@ function mjxTypeset(nodes){
 }
 const qIds=Array.from({length:18},(_,i)=>'q'+(i+1));
 const qPts=Object.fromEntries(qIds.map(q=>[q,1]));
-const qLabels={q1:'P1a · Fracción para Lexapro',q2:'P1b · Dinero para Lexapro',q3:'P2a · Hora de coincidencia',
-  q4:'P2b · Momentos con medicamento',q5:'P3b · Suma de lecturas',q6:'P3c · Porciones exactas',q7:'P4a · Paso con error',
-  q8:'P4c · Valor aproximado de E',q9:'P5b · Conjetura (suma equivocada)',q10:'P5d · Escrituras distintas',q11:'P6b · Edad (regla de Young)',
-  q12:'P6d · Edades con decimal finito',q13:'V/F a',q14:'V/F b',q15:'V/F c',q16:'V/F d',q17:'V/F e',q18:'V/F f'};
+const qLabels={q1:'V/F a',q2:'V/F b',q3:'V/F c',q4:'V/F d',
+  q5:'P1a · Prioridad de operaciones',q6:'P1c · Decimal periódico a fracción',q7:'P2a · Fracción para Lexapro',
+  q8:'P2b · Dinero para Lexapro',q9:'P3a · Hora de coincidencia',q10:'P3b · Momentos con medicamento',
+  q11:'P4b · Suma de lecturas',q12:'P4c · Porciones exactas',q13:'P5a · Paso con error',
+  q14:'P5c · Valor aproximado de E',q15:'P6b · Conjetura (suma equivocada)',q16:'P7b · Edad (regla de Young)',
+  q17:'P7c · Edad para la mitad de la dosis',q18:'P7d · Edades con decimal finito'};
 let integrantes=[];
 const grupo={answers:{},correct:{},locked:{},step:1,done:false};
 function nowStamp(){return new Date().toLocaleString('es-CL')}

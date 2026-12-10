@@ -125,192 +125,185 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
       <div class="dots" id="dots"></div>
     </div>
 
-    <fieldset data-q="q1" data-type="num" class="q-block hide"
-      data-expl="\(\dfrac{120+160}{3}=\dfrac{280}{3}\approx93{,}33\) mmHg.">
-      <legend>Pregunta 1 · Problema 1a</legend>
-      <div class="ctx"><b>Presión arterial media.</b> \(\mathrm{PAM}=\dfrac{PS+2\,PD}{3}\) (mmHg).</div>
-      <p class="q-stem">¿Cuál es la PAM de una persona con presión 120/80?</p>
-      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q1" data-correct="93.33" data-tol="0.01" placeholder="Respuesta…"><span class="num-unit">mmHg</span></div>
+    <fieldset data-q="q1" data-type="vf" class="q-block hide" data-ans="V"
+      data-expl="\(x^2-9=(x-3)(x+3)\) y se cancela el factor \(x-3\).">
+      <legend>Pregunta 1 · Verdadero o falso (a)</legend>
+      <p class="q-stem">\(\dfrac{x^2-9}{x-3}=x+3\) para todo \(x\neq3\).</p>
+      <div class="vf-row"><div class="alt"><input type="radio" name="q1" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q1" value="F"><label>Falso</label></div></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q1">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q1"></div>
     </fieldset>
-
-    <fieldset data-q="q2" data-type="num" class="q-block hide"
-      data-expl="\(PD=\dfrac{3\cdot65-100}{2}=47{,}5\) mmHg.">
-      <legend>Pregunta 2 · Problema 1c</legend>
-      <div class="ctx"><b>Presión arterial media.</b> \(\mathrm{PAM}=\dfrac{PS+2\,PD}{3}\) (mmHg).</div>
-      <p class="q-stem">Con \(PS=100\) y una PAM mínima de 65, ¿cuál es la menor presión diastólica?</p>
-      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q2" data-correct="47.5" data-tol="0.01" placeholder="Respuesta…"><span class="num-unit">mmHg</span></div>
+    <fieldset data-q="q2" data-type="vf" class="q-block hide" data-ans="F"
+      data-expl="\(x=0\) también cumple: \(x(x-4)=0\).">
+      <legend>Pregunta 2 · Verdadero o falso (b)</legend>
+      <p class="q-stem">Si \(x^2=4x\), entonces \(x=4\).</p>
+      <div class="vf-row"><div class="alt"><input type="radio" name="q2" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q2" value="F"><label>Falso</label></div></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q2">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q2"></div>
     </fieldset>
-
-    <fieldset data-q="q3" data-type="num" class="q-block hide"
-      data-expl="\(\dfrac{6}{200+V}=0{,}009\Rightarrow 200+V\approx666{,}67\Rightarrow V\approx466{,}67\) mL.">
-      <legend>Pregunta 3 · Problema 2a</legend>
-      <div class="ctx"><b>Dilución.</b> 200 mL de NaCl al 3 % (6 g de NaCl); se busca una solución al 0,9 %.</div>
-      <p class="q-stem">¿Cuántos mL de agua destilada hay que agregar?</p>
-      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q3" data-correct="466.67" data-tol="0.05" placeholder="Respuesta…"><span class="num-unit">mL</span></div>
+    <fieldset data-q="q3" data-type="vf" class="q-block hide" data-ans="F"
+      data-expl="Con \(x=6\): \(2\neq7\). Solo se cancelan factores.">
+      <legend>Pregunta 3 · Verdadero o falso (c)</legend>
+      <p class="q-stem">\(\dfrac{x+6}{6}=x+1\) para todo \(x\).</p>
+      <div class="vf-row"><div class="alt"><input type="radio" name="q3" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q3" value="F"><label>Falso</label></div></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q3">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q3"></div>
     </fieldset>
-
-    <fieldset data-q="q4" data-type="num" class="q-block hide"
-      data-expl="\(\dfrac{6+0{,}0045V}{200+V}=0{,}009\Rightarrow 4{,}2=0{,}0045V\Rightarrow V\approx933{,}33\) mL.">
-      <legend>Pregunta 4 · Problema 2b</legend>
-      <div class="ctx"><b>Dilución.</b> 200 mL de NaCl al 3 % (6 g de NaCl); se busca una solución al 0,9 %.</div>
-      <p class="q-stem">Si en lugar de agua se agrega suero al 0,45 %, ¿cuántos mL hay que agregar?</p>
-      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q4" data-correct="933.33" data-tol="0.05" placeholder="Respuesta…"><span class="num-unit">mL</span></div>
+    <fieldset data-q="q4" data-type="vf" class="q-block hide" data-ans="V"
+      data-expl="La raíz cuadrada principal nunca es negativa.">
+      <legend>Pregunta 4 · Verdadero o falso (d)</legend>
+      <p class="q-stem">La ecuación \(\sqrt x=-2\) no tiene solución real.</p>
+      <div class="vf-row"><div class="alt"><input type="radio" name="q4" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q4" value="F"><label>Falso</label></div></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q4">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q4"></div>
     </fieldset>
-
     <fieldset data-q="q5" data-type="mc" class="q-block hide"
-      data-expl="\(x^2=1{,}8\cdot10^{-5}(0{,}1-x)=1{,}8\cdot10^{-6}-1{,}8\cdot10^{-5}x\); se pasa todo a la izquierda.">
-      <legend>Pregunta 5 · Problema 3a</legend>
-      <div class="ctx"><b>Ácido débil.</b> \(\dfrac{x^2}{0{,}1-x}=1{,}8\cdot10^{-5}\), con \(x=[\mathrm{H^+}]\) en mol/L.</div>
-      <p class="q-stem">¿Cuál es la forma polinomial de la ecuación?</p>
-      <div class="alt"><input type="radio" name="q5" value="a" data-correct="1"><label>\(x^2+1{,}8\cdot10^{-5}x-1{,}8\cdot10^{-6}=0\)</label></div>
-      <div class="alt"><input type="radio" name="q5" value="b"><label>\(x^2-1{,}8\cdot10^{-6}=0\)</label></div>
-      <div class="alt"><input type="radio" name="q5" value="c"><label>\(x^2-1{,}8\cdot10^{-5}x+1{,}8\cdot10^{-6}=0\)</label></div>
-      <div class="alt"><input type="radio" name="q5" value="d"><label>\(x^2+1{,}8\cdot10^{-6}x-1{,}8\cdot10^{-5}=0\)</label></div>
+      data-expl="\(\dfrac{(x-3)(x+2)}{(x-3)(x+3)}=\dfrac{x+2}{x+3}\). Las restricciones vienen del denominador <b>original</b>: \(x\neq3\) y \(x\neq-3\). Tachar \(x^2\) arriba y abajo es simplificar términos, no factores.">
+      <legend>Pregunta 5 · Problema 1c</legend>
+      <div class="ctx"><b>Calentando motores.</b> Sin calculadora.</div>
+      <p class="q-stem">Al simplificar \(\dfrac{x^2-x-6}{x^2-9}\) se obtiene:</p>
+      <div class="alt"><input type="radio" name="q5" value="a" data-correct="1"><label>\(\dfrac{x+2}{x+3}\), con \(x\neq\pm3\)</label></div>
+      <div class="alt"><input type="radio" name="q5" value="b"><label>\(\dfrac{x+2}{x+3}\), con \(x\neq-3\) solamente</label></div>
+      <div class="alt"><input type="radio" name="q5" value="c"><label>\(\dfrac{-x-6}{-9}=\dfrac{x+6}{9}\)</label></div>
+      <div class="alt"><input type="radio" name="q5" value="d"><label>\(\dfrac{x-2}{x-3}\), con \(x\neq\pm3\)</label></div>
       <div class="alt"><input type="radio" name="q5" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q5">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q5"></div>
     </fieldset>
-
-    <fieldset data-q="q6" data-type="num" class="q-block hide"
-      data-expl="La solución positiva es \(x\approx1{,}333\cdot10^{-3}\) (la negativa se descarta). \(\mathrm{pH}=-\log(1{,}333\cdot10^{-3})\approx2{,}88\).">
-      <legend>Pregunta 6 · Problema 3c</legend>
-      <div class="ctx"><b>Ácido débil.</b> \(\dfrac{x^2}{0{,}1-x}=1{,}8\cdot10^{-5}\), con \(x=[\mathrm{H^+}]\) en mol/L.</div>
-      <p class="q-stem">¿Cuál es el pH de la solución? (2 decimales)</p>
-      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q6" data-correct="2.88" data-tol="0.01" placeholder="Respuesta…"><span class="num-unit"></span></div>
+    <fieldset data-q="q6" data-type="mc" class="q-block hide"
+      data-expl="Factorizando: \((2x+3)(x-1)=0\Rightarrow x=1\) o \(x=-\tfrac32\). Con la fórmula: \(\Delta=1+24=25\) y \(x=\tfrac{-1\pm5}{4}\).">
+      <legend>Pregunta 6 · Problema 1d</legend>
+      <div class="ctx"><b>Calentando motores.</b> Sin calculadora.</div>
+      <p class="q-stem">Las soluciones de \(2x^2+x-3=0\) son:</p>
+      <div class="alt"><input type="radio" name="q6" value="a" data-correct="1"><label>\(x=1\) y \(x=-\tfrac32\)</label></div>
+      <div class="alt"><input type="radio" name="q6" value="b"><label>\(x=-1\) y \(x=\tfrac32\)</label></div>
+      <div class="alt"><input type="radio" name="q6" value="c"><label>\(x=1\) y \(x=-3\)</label></div>
+      <div class="alt"><input type="radio" name="q6" value="d"><label>\(x=3\) y \(x=-\tfrac12\)</label></div>
+      <div class="alt"><input type="radio" name="q6" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q6">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q6"></div>
     </fieldset>
-
     <fieldset data-q="q7" data-type="num" class="q-block hide"
-      data-expl="\(g=\dfrac{500\cdot20}{240}\approx41{,}67\). ¡Las 4 horas son 240 minutos!">
-      <legend>Pregunta 7 · Problema 4a</legend>
-      <div class="ctx"><b>Goteo.</b> \(g=\dfrac{V\cdot f}{t}\) (gotas/min), con \(t\) en minutos. Macrogotero: \(f=20\) gotas/mL.</div>
-      <p class="q-stem">500 mL en 4 horas: ¿cuántas gotas por minuto?</p>
-      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q7" data-correct="41.67" data-tol="0.05" placeholder="Respuesta…"><span class="num-unit">gotas/min</span></div>
+      data-expl="\(\dfrac{120+160}{3}=\dfrac{280}{3}\approx93{,}33\) mmHg.">
+      <legend>Pregunta 7 · Problema 2a</legend>
+      <div class="ctx"><b>Presión arterial media.</b> \(\mathrm{PAM}=\dfrac{PS+2\,PD}{3}\) (mmHg).</div>
+      <p class="q-stem">¿Cuál es la PAM de una persona con presión 120/80?</p>
+      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q7" data-correct="93.33" data-tol="0.01" placeholder="Respuesta…"><span class="num-unit">mmHg</span></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q7">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q7"></div>
     </fieldset>
-
     <fieldset data-q="q8" data-type="num" class="q-block hide"
-      data-expl="\(t=\dfrac{V f}{g}=\dfrac{10\,000}{30}\approx333{,}33\) min, es decir, 5 h 33 min.">
-      <legend>Pregunta 8 · Problema 4b</legend>
-      <div class="ctx"><b>Goteo.</b> \(g=\dfrac{V\cdot f}{t}\) (gotas/min), con \(t\) en minutos. Macrogotero: \(f=20\) gotas/mL.</div>
-      <p class="q-stem">Si el goteo queda en 30 gotas/min, ¿cuántos minutos dura la infusión?</p>
-      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q8" data-correct="333.33" data-tol="0.5" placeholder="Respuesta…"><span class="num-unit">min</span></div>
+      data-expl="\(PD=\dfrac{3\cdot65-100}{2}=47{,}5\) mmHg.">
+      <legend>Pregunta 8 · Problema 2c</legend>
+      <div class="ctx"><b>Presión arterial media.</b> \(\mathrm{PAM}=\dfrac{PS+2\,PD}{3}\) (mmHg).</div>
+      <p class="q-stem">Con \(PS=100\) y una PAM mínima de 65, ¿cuál es la menor presión diastólica?</p>
+      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q8" data-correct="47.5" data-tol="0.01" placeholder="Respuesta…"><span class="num-unit">mmHg</span></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q8">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q8"></div>
     </fieldset>
-
-    <fieldset data-q="q9" data-type="mc" class="q-block hide"
-      data-expl="Las bases son 5, 11, 19, 29: \(n(n+3)+1=n^2+3n+1\). Su demostración algebraica se evalúa en papel con la rúbrica.">
-      <legend>Pregunta 9 · Problema 5b (conjetura)</legend>
-      <div class="ctx"><b>Cuatro consecutivos.</b> \(n(n+1)(n+2)(n+3)+1\): \(1\cdot2\cdot3\cdot4+1=25\), \(2\cdot3\cdot4\cdot5+1=121\), …</div>
-      <p class="q-stem">¿Qué conjetura resiste todos los casos?</p>
-      <div class="alt"><input type="radio" name="q9" value="a" data-correct="1"><label>Siempre es el cuadrado de \(n^2+3n+1\)</label></div>
-      <div class="alt"><input type="radio" name="q9" value="b"><label>Siempre es el cuadrado de \(n+3\)</label></div>
-      <div class="alt"><input type="radio" name="q9" value="c"><label>Siempre es un número primo</label></div>
-      <div class="alt"><input type="radio" name="q9" value="d"><label>Siempre es múltiplo de 5</label></div>
-      <div class="alt"><input type="radio" name="q9" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
+    <fieldset data-q="q9" data-type="num" class="q-block hide"
+      data-expl="\(\dfrac{6}{200+V}=0{,}009\Rightarrow 200+V\approx666{,}67\Rightarrow V\approx466{,}67\) mL.">
+      <legend>Pregunta 9 · Problema 3a</legend>
+      <div class="ctx"><b>Dilución.</b> 200 mL de NaCl al 3 % (6 g de NaCl); se busca una solución al 0,9 %.</div>
+      <p class="q-stem">¿Cuántos mL de agua destilada hay que agregar?</p>
+      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q9" data-correct="466.67" data-tol="0.05" placeholder="Respuesta…"><span class="num-unit">mL</span></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q9">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q9"></div>
     </fieldset>
-
     <fieldset data-q="q10" data-type="num" class="q-block hide"
-      data-expl="Con \(n=10\): \(n^2+3n+1=131\), y \(131^2=17\,161\).">
-      <legend>Pregunta 10 · Problema 5c</legend>
-      <div class="ctx"><b>Cuatro consecutivos.</b> \(n(n+1)(n+2)(n+3)+1\): \(1\cdot2\cdot3\cdot4+1=25\), \(2\cdot3\cdot4\cdot5+1=121\), …</div>
-      <p class="q-stem">¿Cuánto vale \(10\cdot11\cdot12\cdot13+1\)?</p>
-      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q10" data-correct="17161" data-tol="0" placeholder="Respuesta…"><span class="num-unit"></span></div>
+      data-expl="\(\dfrac{6+0{,}0045V}{200+V}=0{,}009\Rightarrow 4{,}2=0{,}0045V\Rightarrow V\approx933{,}33\) mL.">
+      <legend>Pregunta 10 · Problema 3b</legend>
+      <div class="ctx"><b>Dilución.</b> 200 mL de NaCl al 3 % (6 g de NaCl); se busca una solución al 0,9 %.</div>
+      <p class="q-stem">Si en lugar de agua se agrega suero al 0,45 %, ¿cuántos mL hay que agregar?</p>
+      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q10" data-correct="933.33" data-tol="0.05" placeholder="Respuesta…"><span class="num-unit">mL</span></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q10">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q10"></div>
     </fieldset>
-
     <fieldset data-q="q11" data-type="mc" class="q-block hide"
-      data-expl="Se llega a \(x^2=4x\): candidatos 0 y 4. Al verificar, ambos cumplen.">
-      <legend>Pregunta 11 · Problema 6a</legend>
-      <div class="ctx"><b>Desafío.</b> Ecuaciones con dos radicales.</div>
-      <p class="q-stem">¿Cuáles son las soluciones de \(\sqrt{2x+1}-\sqrt x=1\)?</p>
-      <div class="alt"><input type="radio" name="q11" value="a" data-correct="1"><label>\(x=0\) y \(x=4\)</label></div>
-      <div class="alt"><input type="radio" name="q11" value="b"><label>Solo \(x=4\)</label></div>
-      <div class="alt"><input type="radio" name="q11" value="c"><label>Solo \(x=0\)</label></div>
-      <div class="alt"><input type="radio" name="q11" value="d"><label>No tiene solución</label></div>
+      data-expl="\(x^2=1{,}8\cdot10^{-5}(0{,}1-x)=1{,}8\cdot10^{-6}-1{,}8\cdot10^{-5}x\); se pasa todo a la izquierda.">
+      <legend>Pregunta 11 · Problema 4a</legend>
+      <div class="ctx"><b>Ácido débil.</b> \(\dfrac{x^2}{0{,}1-x}=1{,}8\cdot10^{-5}\), con \(x=[\mathrm{H^+}]\) en mol/L.</div>
+      <p class="q-stem">¿Cuál es la forma polinomial de la ecuación?</p>
+      <div class="alt"><input type="radio" name="q11" value="a" data-correct="1"><label>\(x^2+1{,}8\cdot10^{-5}x-1{,}8\cdot10^{-6}=0\)</label></div>
+      <div class="alt"><input type="radio" name="q11" value="b"><label>\(x^2-1{,}8\cdot10^{-6}=0\)</label></div>
+      <div class="alt"><input type="radio" name="q11" value="c"><label>\(x^2-1{,}8\cdot10^{-5}x+1{,}8\cdot10^{-6}=0\)</label></div>
+      <div class="alt"><input type="radio" name="q11" value="d"><label>\(x^2+1{,}8\cdot10^{-6}x-1{,}8\cdot10^{-5}=0\)</label></div>
       <div class="alt"><input type="radio" name="q11" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q11">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q11"></div>
     </fieldset>
-
-    <fieldset data-q="q12" data-type="mc" class="q-block hide"
-      data-expl="Se obtiene el candidato \(x=9\), pero \(3+2=5\neq1\). Además, si \(x\geq5\), \(\sqrt x&gt;2\): imposible.">
-      <legend>Pregunta 12 · Problema 6b</legend>
-      <div class="ctx"><b>Desafío.</b> Ecuaciones con dos radicales.</div>
-      <p class="q-stem">¿Cuáles son las soluciones de \(\sqrt x+\sqrt{x-5}=1\)?</p>
-      <div class="alt"><input type="radio" name="q12" value="a" data-correct="1"><label>No tiene solución</label></div>
-      <div class="alt"><input type="radio" name="q12" value="b"><label>\(x=9\)</label></div>
-      <div class="alt"><input type="radio" name="q12" value="c"><label>\(x=5\)</label></div>
-      <div class="alt"><input type="radio" name="q12" value="d"><label>\(x=9\) y \(x=5\)</label></div>
-      <div class="alt"><input type="radio" name="q12" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
+    <fieldset data-q="q12" data-type="num" class="q-block hide"
+      data-expl="La solución positiva es \(x\approx1{,}333\cdot10^{-3}\) (la negativa se descarta). \(\mathrm{pH}=-\log(1{,}333\cdot10^{-3})\approx2{,}88\).">
+      <legend>Pregunta 12 · Problema 4c</legend>
+      <div class="ctx"><b>Ácido débil.</b> \(\dfrac{x^2}{0{,}1-x}=1{,}8\cdot10^{-5}\), con \(x=[\mathrm{H^+}]\) en mol/L.</div>
+      <p class="q-stem">¿Cuál es el pH de la solución? (2 decimales)</p>
+      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q12" data-correct="2.88" data-tol="0.01" placeholder="Respuesta…"><span class="num-unit"></span></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q12">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q12"></div>
     </fieldset>
-
-    <fieldset data-q="q13" data-type="vf" class="q-block hide" data-ans="F"
-      data-expl="Con \(a=b=1\): \(4\neq2\). Falta \(2ab\).">
-      <legend>Pregunta 13 · Verdadero o falso (a)</legend>
-      <p class="q-stem">\((a+b)^2=a^2+b^2\) para todo \(a,b\) reales.</p>
-      <div class="vf-row"><div class="alt"><input type="radio" name="q13" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q13" value="F"><label>Falso</label></div></div>
+    <fieldset data-q="q13" data-type="num" class="q-block hide"
+      data-expl="\(g=\dfrac{500\cdot20}{240}\approx41{,}67\). ¡Las 4 horas son 240 minutos!">
+      <legend>Pregunta 13 · Problema 5a</legend>
+      <div class="ctx"><b>Goteo.</b> \(g=\dfrac{V\cdot f}{t}\) (gotas/min), con \(t\) en minutos. Macrogotero: \(f=20\) gotas/mL.</div>
+      <p class="q-stem">500 mL en 4 horas: ¿cuántas gotas por minuto?</p>
+      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q13" data-correct="41.67" data-tol="0.05" placeholder="Respuesta…"><span class="num-unit">gotas/min</span></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q13">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q13"></div>
     </fieldset>
-
-    <fieldset data-q="q14" data-type="vf" class="q-block hide" data-ans="V"
-      data-expl="\(x^2-9=(x-3)(x+3)\) y se cancela el factor \(x-3\).">
-      <legend>Pregunta 14 · Verdadero o falso (b)</legend>
-      <p class="q-stem">\(\dfrac{x^2-9}{x-3}=x+3\) para todo \(x\neq3\).</p>
-      <div class="vf-row"><div class="alt"><input type="radio" name="q14" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q14" value="F"><label>Falso</label></div></div>
+    <fieldset data-q="q14" data-type="num" class="q-block hide"
+      data-expl="\(t=\dfrac{V f}{g}=\dfrac{10\,000}{30}\approx333{,}33\) min, es decir, 5 h 33 min.">
+      <legend>Pregunta 14 · Problema 5b</legend>
+      <div class="ctx"><b>Goteo.</b> \(g=\dfrac{V\cdot f}{t}\) (gotas/min), con \(t\) en minutos. Macrogotero: \(f=20\) gotas/mL.</div>
+      <p class="q-stem">Si el goteo queda en 30 gotas/min, ¿cuántos minutos dura la infusión?</p>
+      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q14" data-correct="333.33" data-tol="0.5" placeholder="Respuesta…"><span class="num-unit">min</span></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q14">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q14"></div>
     </fieldset>
-
-    <fieldset data-q="q15" data-type="vf" class="q-block hide" data-ans="F"
-      data-expl="\(x=0\) también cumple: \(x(x-4)=0\).">
-      <legend>Pregunta 15 · Verdadero o falso (c)</legend>
-      <p class="q-stem">Si \(x^2=4x\), entonces \(x=4\).</p>
-      <div class="vf-row"><div class="alt"><input type="radio" name="q15" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q15" value="F"><label>Falso</label></div></div>
+    <fieldset data-q="q15" data-type="mc" class="q-block hide"
+      data-expl="Las bases son 5, 11, 19, 29: \(n(n+3)+1=n^2+3n+1\). Su demostración algebraica se evalúa en papel con la rúbrica.">
+      <legend>Pregunta 15 · Problema 6b (conjetura)</legend>
+      <div class="ctx"><b>Cuatro consecutivos.</b> \(n(n+1)(n+2)(n+3)+1\): \(1\cdot2\cdot3\cdot4+1=25\), \(2\cdot3\cdot4\cdot5+1=121\), …</div>
+      <p class="q-stem">¿Qué conjetura resiste todos los casos?</p>
+      <div class="alt"><input type="radio" name="q15" value="a" data-correct="1"><label>Siempre es el cuadrado de \(n^2+3n+1\)</label></div>
+      <div class="alt"><input type="radio" name="q15" value="b"><label>Siempre es el cuadrado de \(n+3\)</label></div>
+      <div class="alt"><input type="radio" name="q15" value="c"><label>Siempre es un número primo</label></div>
+      <div class="alt"><input type="radio" name="q15" value="d"><label>Siempre es múltiplo de 5</label></div>
+      <div class="alt"><input type="radio" name="q15" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q15">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q15"></div>
     </fieldset>
-
-    <fieldset data-q="q16" data-type="vf" class="q-block hide" data-ans="F"
-      data-expl="Con \(x=6\): \(2\neq7\). Solo se cancelan factores.">
-      <legend>Pregunta 16 · Verdadero o falso (d)</legend>
-      <p class="q-stem">\(\dfrac{x+6}{6}=x+1\) para todo \(x\).</p>
-      <div class="vf-row"><div class="alt"><input type="radio" name="q16" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q16" value="F"><label>Falso</label></div></div>
+    <fieldset data-q="q16" data-type="num" class="q-block hide"
+      data-expl="Con \(n=10\): \(n^2+3n+1=131\), y \(131^2=17\,161\).">
+      <legend>Pregunta 16 · Problema 6c</legend>
+      <div class="ctx"><b>Cuatro consecutivos.</b> \(n(n+1)(n+2)(n+3)+1\): \(1\cdot2\cdot3\cdot4+1=25\), \(2\cdot3\cdot4\cdot5+1=121\), …</div>
+      <p class="q-stem">¿Cuánto vale \(10\cdot11\cdot12\cdot13+1\)?</p>
+      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q16" data-correct="17161" data-tol="0" placeholder="Respuesta…"><span class="num-unit"></span></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q16">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q16"></div>
     </fieldset>
-
-    <fieldset data-q="q17" data-type="vf" class="q-block hide" data-ans="V"
-      data-expl="La raíz cuadrada principal nunca es negativa.">
-      <legend>Pregunta 17 · Verdadero o falso (e)</legend>
-      <p class="q-stem">La ecuación \(\sqrt x=-2\) no tiene solución real.</p>
-      <div class="vf-row"><div class="alt"><input type="radio" name="q17" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q17" value="F"><label>Falso</label></div></div>
+    <fieldset data-q="q17" data-type="mc" class="q-block hide"
+      data-expl="Se llega a \(x^2=4x\): candidatos 0 y 4. Al verificar, ambos cumplen.">
+      <legend>Pregunta 17 · Problema 7a (desafío)</legend>
+      <div class="ctx"><b>Desafío.</b> Ecuaciones con dos radicales.</div>
+      <p class="q-stem">¿Cuáles son las soluciones de \(\sqrt{2x+1}-\sqrt x=1\)?</p>
+      <div class="alt"><input type="radio" name="q17" value="a" data-correct="1"><label>\(x=0\) y \(x=4\)</label></div>
+      <div class="alt"><input type="radio" name="q17" value="b"><label>Solo \(x=4\)</label></div>
+      <div class="alt"><input type="radio" name="q17" value="c"><label>Solo \(x=0\)</label></div>
+      <div class="alt"><input type="radio" name="q17" value="d"><label>No tiene solución</label></div>
+      <div class="alt"><input type="radio" name="q17" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q17">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q17"></div>
     </fieldset>
-
-    <fieldset data-q="q18" data-type="vf" class="q-block hide" data-ans="F"
-      data-expl="\((x+2)(x-2)=x^2-4\). Con \(x=0\): \(4\neq-4\).">
-      <legend>Pregunta 18 · Verdadero o falso (f)</legend>
-      <p class="q-stem">\(x^2+4=(x+2)(x-2)\) para todo \(x\).</p>
-      <div class="vf-row"><div class="alt"><input type="radio" name="q18" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q18" value="F"><label>Falso</label></div></div>
+    <fieldset data-q="q18" data-type="mc" class="q-block hide"
+      data-expl="Se obtiene el candidato \(x=9\), pero \(3+2=5\neq1\). Además, si \(x\geq5\), \(\sqrt x&gt;2\): imposible.">
+      <legend>Pregunta 18 · Problema 7b (desafío)</legend>
+      <div class="ctx"><b>Desafío.</b> Ecuaciones con dos radicales.</div>
+      <p class="q-stem">¿Cuáles son las soluciones de \(\sqrt x+\sqrt{x-5}=1\)?</p>
+      <div class="alt"><input type="radio" name="q18" value="a" data-correct="1"><label>No tiene solución</label></div>
+      <div class="alt"><input type="radio" name="q18" value="b"><label>\(x=9\)</label></div>
+      <div class="alt"><input type="radio" name="q18" value="c"><label>\(x=5\)</label></div>
+      <div class="alt"><input type="radio" name="q18" value="d"><label>\(x=9\) y \(x=5\)</label></div>
+      <div class="alt"><input type="radio" name="q18" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q18">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q18"></div>
     </fieldset>
@@ -348,7 +341,7 @@ function mjxTypeset(nodes){
 }
 const qIds=Array.from({length:18},(_,i)=>'q'+(i+1));
 const qPts=Object.fromEntries(qIds.map(q=>[q,1]));
-const qLabels={"q1": "P1a · PAM de 120/80", "q2": "P1c · PD mínima", "q3": "P2a · Agua a agregar", "q4": "P2b · Suero al 0,45 %", "q5": "P3a · Forma polinomial", "q6": "P3c · pH del ácido", "q7": "P4a · Gotas por minuto", "q8": "P4b · Duración", "q9": "P5b · Conjetura", "q10": "P5c · 10·11·12·13+1", "q11": "P6a · Dos radicales", "q12": "P6b · Sin solución", "q13": "V/F a", "q14": "V/F b", "q15": "V/F c", "q16": "V/F d", "q17": "V/F e", "q18": "V/F f"};
+const qLabels={"q1": "V/F a", "q2": "V/F b", "q3": "V/F c", "q4": "V/F d", "q5": "P1c", "q6": "P1d", "q7": "P2a", "q8": "P2c", "q9": "P3a", "q10": "P3b", "q11": "P4a", "q12": "P4c", "q13": "P5a", "q14": "P5b", "q15": "P6b conjetura", "q16": "P6c", "q17": "P7a", "q18": "P7b"};
 let integrantes=[];
 const grupo={answers:{},correct:{},locked:{},step:1,done:false};
 function nowStamp(){return new Date().toLocaleString('es-CL')}
@@ -465,7 +458,7 @@ function grade(){
 function mensajeMotivacional(p){
   if(p>=85) return '🎉 ¡Excelente trabajo! Dominan muy bien el tema.';
   if(p>=55) return '👍 ¡Buen esfuerzo! Hay aspectos por reforzar: revisen las explicaciones de las preguntas falladas.';
-  return '💪 Sigan practicando: repasen el apunte de la Sesión 1 y los errores frecuentes.';
+  return '💪 Sigan practicando: repasen el apunte de la Sesión 3 y los errores frecuentes.';
 }
 function buildResults(){
   $('#lista-integrantes').innerHTML='<b>Integrantes:</b> '+integrantes.join(' · ');

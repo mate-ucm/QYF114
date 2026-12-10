@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba de diagnóstico · Matemáticas I · QYF 114</title>
+<style>
+:root{--azul:#1e40af;--azul2:#2563eb;--borde:#d1dbe8;--gris:#475569;--fondo:#f7f9fc}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fondo);color:#0f172a}
+header{background:linear-gradient(120deg,#1e3a8a,var(--azul2));color:#fff;padding:22px 20px}
+header .in{max-width:720px;margin:0 auto}
+header small{opacity:.85}
+header h1{margin:4px 0 0;font-size:1.55rem}
+main{max-width:720px;margin:0 auto;padding:22px 20px 40px}
+.card{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:22px;margin-bottom:18px}
+.sala{text-align:center}
+.sala .et{color:var(--gris);font-size:.95rem}
+.sala .cod{font-size:3rem;font-weight:800;letter-spacing:.12em;color:var(--azul);margin:4px 0 6px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.btn{display:inline-block;border:0;border-radius:12px;padding:14px 26px;font-size:1.1rem;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.prim{background:var(--azul2);color:#fff}
+.btn.prim:hover{background:var(--azul)}
+.btn.sec{background:#eef2ff;color:var(--azul);font-size:.95rem;padding:9px 16px;margin-top:6px}
+.btn.sec2{background:#fff;color:var(--azul);border:2px solid var(--azul2);font-size:1rem;padding:11px 20px}
+.btn.sec2:hover{background:#eef2ff}
+.ok{color:#15803d;font-weight:600;font-size:.9rem;min-height:1.2em;margin-top:6px}
+ol{padding-left:22px;line-height:1.7;margin:8px 0 0}
+h2{font-size:1.1rem;color:var(--azul);margin:0 0 6px}
+.nota{background:#fffbea;border-left:4px solid #c8a84b;border-radius:10px;padding:12px 14px;font-size:.95rem}
+footer{text-align:center;color:var(--gris);font-size:.82rem;padding:10px}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <small>Matemáticas I · QYF 114 · Sesión 0</small>
+  <h1>Prueba de diagnóstico</h1>
+</div></header>
+<main>
+  <div class="card sala">
+    <div class="et">Sala de Socrative</div>
+    <div class="cod" id="cod">159159</div>
+    <a class="btn prim" id="ir" href="https://gosocrative.com" target="_blank" rel="noopener">Ir a la prueba ▶</a><br>
+    <button class="btn sec" id="copiar" type="button">Copiar el número de sala</button>
+    <div class="ok" id="ok"></div>
+  </div>
+
+  <div class="card">
+    <h2>Cómo entrar</h2>
+    <ol>
+      <li>Presiona <b>Ir a la prueba</b> (se abre Socrative en otra pestaña).</li>
+      <li>Escribe la sala <b>159159</b> y presiona <b>Join</b> (Unirse).</li>
+      <li>Escribe tu <b>nombre y apellido</b>, tal como aparecen en la lista del curso.</li>
+      <li>Responde las preguntas y, al terminar, envía tus respuestas.</li>
+    </ol>
+  </div>
+
+  <div class="card alt">
+    <h2>¿Llegaste tarde o faltaste a esa clase?</h2>
+    <p style="margin:4px 0 12px">Si no alcanzaste a rendir la prueba en Socrative durante la clase, rinde la
+    <b>misma prueba de diagnóstico</b> en la página del curso. Hazla una sola vez: en Socrative <b>o</b> en la web. Al terminar, <b>descarga tu archivo de
+    resultados</b> y entrégalo como indique el profesor.</p>
+    <a class="btn sec2" href="QYF114_S00_diagnostico.html" target="_blank" rel="noopener">Rendir la prueba en la web ▶</a>
+  </div>
+
+  <div class="nota">
+    <b>Importante.</b> La prueba no tiene nota: sirve para saber desde dónde partimos.
+    Respóndela <b>sin calculadora</b> y sin ayuda, de forma individual. Si aparece “esperando al profesor”, espera a que se inicie la prueba en la sala.
+  </div>
+</main>
+<footer>Universidad Católica del Maule · Depto. de Matemática, Física y Estadística</footer>
+<script>
+const SALA='159159';
+document.getElementById('copiar').addEventListener('click',async()=>{
+  const ok=document.getElementById('ok');
+  try{ await navigator.clipboard.writeText(SALA); ok.textContent='✓ Copiado: '+SALA; }
+  catch(e){ ok.textContent='Escribe a mano: '+SALA; }
+});
+</script>
+</body>
+</html>
