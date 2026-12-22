@@ -103,7 +103,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
     <h2 style="margin-top:0;color:var(--primary-700)">Registro del grupo</h2>
     <div class="info">
       Resuelvan primero los problemas en el <b>enunciado impreso (PDF)</b>. Aquí ingresan solo las
-      <b>respuestas finales</b>: 12 de los problemas y 6 de verdadero o falso. Las preguntas aparecen
+      <b>respuestas finales</b> de lo trabajado en clase: 4 de verdadero o falso y 8 de los problemas 1 a 4 (los problemas para la casa no se ingresan). Las preguntas aparecen
       de una en una y <b>no se puede volver atrás</b>. Después de cada respuesta verán si acertaron y
       la explicación.
     </div>
@@ -121,7 +121,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
   <!-- ═══ PASO 2: EVALUACIÓN ═══ -->
   <section id="sec-evaluacion" class="hide">
     <div class="card" style="padding:10px 18px">
-      <div class="progress-txt" id="progress-txt">Pregunta 1 de 18</div>
+      <div class="progress-txt" id="progress-txt">Pregunta 1 de 12</div>
       <div class="dots" id="dots"></div>
     </div>
 
@@ -215,85 +215,27 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q10">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q10"></div>
     </fieldset>
-    <fieldset data-q="q11" data-type="num" class="q-block hide"
-      data-expl="\(\sqrt{85\cdot175/3600}=\sqrt{4{,}1319}\approx2{,}03\) m². Dosis de diazepam: \(1{,}17\cdot2{,}03\approx2{,}38\) mg.">
-      <legend>Pregunta 11 · Problema 4a</legend>
-      <div class="ctx"><b>Superficie corporal (Mosteller).</b> \(\mathrm{ASC}=\left(\tfrac{P\cdot H}{3600}\right)^{1/2}\), \(P\) en kg y \(H\) en cm.</div>
-      <p class="q-stem">Paciente de 85 kg y 175 cm: ¿cuál es su ASC? (2 decimales)</p>
-      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q11" data-correct="2.03" data-tol="0.006" placeholder="Respuesta…"><span class="num-unit">m²</span></div>
+    <fieldset data-q="q11" data-type="mc" class="q-block hide"
+      data-expl="Si \(N\) tiene \(k\) cifras, \(10^{k-1}\le N\lt 10^k\), así que \(k-1\le\log N\lt k\). Ojo: \(\log99\,999\approx4{,}99999\) redondea a 5, pero tiene 5 cifras, no 6. Su explicación se evalúa en papel.">
+      <legend>Pregunta 11 · Problema 4b (conjetura)</legend>
+      <div class="ctx"><b>¿Cuántas cifras tiene \(2^{1000}\)?</b> Exploración con \(N=7,\ 45,\ 380,\ 5000,\ 99\,999,\ 123\,456\).</div>
+      <p class="q-stem">¿Qué conjetura resiste todos los casos de la tabla?</p>
+      <div class="alt"><input type="radio" name="q11" value="a" data-correct="1"><label>N.º de cifras = parte entera de \(\log N\) + 1</label></div>
+      <div class="alt"><input type="radio" name="q11" value="b"><label>N.º de cifras = \(\log N\) redondeado</label></div>
+      <div class="alt"><input type="radio" name="q11" value="c"><label>N.º de cifras = \(10\cdot\log N\)</label></div>
+      <div class="alt"><input type="radio" name="q11" value="d"><label>N.º de cifras = parte entera de \(\log N\)</label></div>
+      <div class="alt"><input type="radio" name="q11" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q11">Confirmar respuesta grupal</button></div>
       <div class="feedback-block hide" id="fb-q11"></div>
     </fieldset>
     <fieldset data-q="q12" data-type="num" class="q-block hide"
-      data-expl="\(\sqrt{1{,}21}=1{,}1\): aumenta un 10 %, sin importar el peso inicial, porque \((1{,}21P)^{1/2}=1{,}1\,P^{1/2}\).">
-      <legend>Pregunta 12 · Problema 4b</legend>
-      <div class="ctx"><b>Superficie corporal (Mosteller).</b> \(\mathrm{ASC}=\left(\tfrac{P\cdot H}{3600}\right)^{1/2}\), \(P\) en kg y \(H\) en cm.</div>
-      <p class="q-stem">Si el peso aumenta un 21 % (altura igual), ¿en qué porcentaje aumenta el ASC?</p>
-      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q12" data-correct="10" data-tol="0.1" placeholder="Respuesta…"><span class="num-unit">%</span></div>
-      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q12">Confirmar respuesta grupal</button></div>
-      <div class="feedback-block hide" id="fb-q12"></div>
-    </fieldset>
-    <fieldset data-q="q13" data-type="num" class="q-block hide"
-      data-expl="\(e^{0{,}35t}=20\Rightarrow t=\dfrac{\ln20}{0{,}35}\approx8{,}56\) h.">
-      <legend>Pregunta 13 · Problema 5b</legend>
-      <div class="ctx"><b>Cultivo bacteriano.</b> \(N(t)=500\,e^{0{,}35t}\), con \(t\) en horas.</div>
-      <p class="q-stem">¿Después de cuántas horas hay 10 000 bacterias?</p>
-      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q13" data-correct="8.56" data-tol="0.02" placeholder="Respuesta…"><span class="num-unit">h</span></div>
-      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q13">Confirmar respuesta grupal</button></div>
-      <div class="feedback-block hide" id="fb-q13"></div>
-    </fieldset>
-    <fieldset data-q="q14" data-type="mc" class="q-block hide"
-      data-expl="En \(N_0e^{0{,}35t}=2N_0\) la cantidad inicial se cancela: \(t=\tfrac{\ln2}{0{,}35}\approx1{,}98\) h, siempre.">
-      <legend>Pregunta 14 · Problema 5d</legend>
-      <div class="ctx"><b>Cultivo bacteriano.</b> \(N(t)=500\,e^{0{,}35t}\), con \(t\) en horas.</div>
-      <p class="q-stem">Si el cultivo empezara con 2000 bacterias (mismo ritmo), el tiempo de duplicación sería…</p>
-      <div class="alt"><input type="radio" name="q14" value="a" data-correct="1"><label>Igual: unas 1,98 h</label></div>
-      <div class="alt"><input type="radio" name="q14" value="b"><label>4 veces menor</label></div>
-      <div class="alt"><input type="radio" name="q14" value="c"><label>4 veces mayor</label></div>
-      <div class="alt"><input type="radio" name="q14" value="d"><label>Imposible de saber sin calcular \(N(t)\)</label></div>
-      <div class="alt"><input type="radio" name="q14" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
-      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q14">Confirmar respuesta grupal</button></div>
-      <div class="feedback-block hide" id="fb-q14"></div>
-    </fieldset>
-    <fieldset data-q="q15" data-type="mc" class="q-block hide"
-      data-expl="Si \(N\) tiene \(k\) cifras, \(10^{k-1}\le N\lt 10^k\), así que \(k-1\le\log N\lt k\). Ojo: \(\log99\,999\approx4{,}99999\) redondea a 5, pero tiene 5 cifras, no 6. Su explicación se evalúa en papel.">
-      <legend>Pregunta 15 · Problema 6b (conjetura)</legend>
-      <div class="ctx"><b>¿Cuántas cifras tiene \(2^{1000}\)?</b> Exploración con \(N=7,\ 45,\ 380,\ 5000,\ 99\,999,\ 123\,456\).</div>
-      <p class="q-stem">¿Qué conjetura resiste todos los casos de la tabla?</p>
-      <div class="alt"><input type="radio" name="q15" value="a" data-correct="1"><label>N.º de cifras = parte entera de \(\log N\) + 1</label></div>
-      <div class="alt"><input type="radio" name="q15" value="b"><label>N.º de cifras = \(\log N\) redondeado</label></div>
-      <div class="alt"><input type="radio" name="q15" value="c"><label>N.º de cifras = \(10\cdot\log N\)</label></div>
-      <div class="alt"><input type="radio" name="q15" value="d"><label>N.º de cifras = parte entera de \(\log N\)</label></div>
-      <div class="alt"><input type="radio" name="q15" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
-      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q15">Confirmar respuesta grupal</button></div>
-      <div class="feedback-block hide" id="fb-q15"></div>
-    </fieldset>
-    <fieldset data-q="q16" data-type="num" class="q-block hide"
       data-expl="\(\log2^{1000}=1000\log2\approx301{,}03\): parte entera 301, más 1, da 302 cifras.">
-      <legend>Pregunta 16 · Problema 6d</legend>
+      <legend>Pregunta 12 · Problema 4d</legend>
       <div class="ctx"><b>¿Cuántas cifras tiene \(2^{1000}\)?</b> Exploración con \(N=7,\ 45,\ 380,\ 5000,\ 99\,999,\ 123\,456\).</div>
       <p class="q-stem">¿Cuántas cifras tiene \(2^{1000}\)?</p>
-      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q16" data-correct="302" data-tol="0" placeholder="Respuesta…"><span class="num-unit">cifras</span></div>
-      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q16">Confirmar respuesta grupal</button></div>
-      <div class="feedback-block hide" id="fb-q16"></div>
-    </fieldset>
-    <fieldset data-q="q17" data-type="num" class="q-block hide"
-      data-expl="\(T=\dfrac{\log2}{\log1{,}05}\approx14{,}21\) h; la regla da \(70/5=14\) h.">
-      <legend>Pregunta 17 · Problema 7a (desafío)</legend>
-      <div class="ctx"><b>Regla del 70.</b> Crecimiento de \(r\%\) por hora: tiempo de duplicación exacto \(T\) con \((1+\tfrac r{100})^T=2\); regla práctica \(T\approx70/r\).</div>
-      <p class="q-stem">Con 5 % por hora, ¿cuál es el tiempo de duplicación exacto?</p>
-      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q17" data-correct="14.21" data-tol="0.02" placeholder="Respuesta…"><span class="num-unit">h</span></div>
-      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q17">Confirmar respuesta grupal</button></div>
-      <div class="feedback-block hide" id="fb-q17"></div>
-    </fieldset>
-    <fieldset data-q="q18" data-type="num" class="q-block hide"
-      data-expl="\(T=\dfrac{\log2}{\log1{,}35}\approx2{,}31\) h; la regla da 2 h. Con \(r\) grande la regla empeora.">
-      <legend>Pregunta 18 · Problema 7b (desafío)</legend>
-      <div class="ctx"><b>Regla del 70.</b> Crecimiento de \(r\%\) por hora: tiempo de duplicación exacto \(T\) con \((1+\tfrac r{100})^T=2\); regla práctica \(T\approx70/r\).</div>
-      <p class="q-stem">Con 35 % por hora, ¿cuál es el tiempo de duplicación exacto?</p>
-      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q18" data-correct="2.31" data-tol="0.01" placeholder="Respuesta…"><span class="num-unit">h</span></div>
-      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q18">Confirmar respuesta grupal</button></div>
-      <div class="feedback-block hide" id="fb-q18"></div>
+      <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q12" data-correct="302" data-tol="0" placeholder="Respuesta…"><span class="num-unit">cifras</span></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q12">Confirmar respuesta grupal</button></div>
+      <div class="feedback-block hide" id="fb-q12"></div>
     </fieldset>
   </section>
 
@@ -327,9 +269,9 @@ function mjxTypeset(nodes){
   if(window.MathJax && MathJax.typesetPromise) return nodes?MathJax.typesetPromise(nodes):MathJax.typesetPromise();
   return Promise.resolve();
 }
-const qIds=Array.from({length:18},(_,i)=>'q'+(i+1));
+const qIds=Array.from({length:12},(_,i)=>'q'+(i+1));
 const qPts=Object.fromEntries(qIds.map(q=>[q,1]));
-const qLabels={"q1": "V/F a", "q2": "V/F b", "q3": "V/F c", "q4": "V/F d", "q5": "P1a", "q6": "P1c", "q7": "P2b", "q8": "P2c", "q9": "P3b", "q10": "P3c", "q11": "P4a", "q12": "P4b", "q13": "P5b", "q14": "P5d", "q15": "P6b conjetura", "q16": "P6d", "q17": "P7a", "q18": "P7b"};
+const qLabels={"q1": "V/F a", "q2": "V/F b", "q3": "V/F c", "q4": "V/F d", "q5": "P1a", "q6": "P1c", "q7": "P2b", "q8": "P2c", "q9": "P3b", "q10": "P3c", "q11": "P4b conjetura", "q12": "P4d"};
 let integrantes=[];
 const grupo={answers:{},correct:{},locked:{},step:1,done:false};
 function nowStamp(){return new Date().toLocaleString('es-CL')}
@@ -446,7 +388,7 @@ function grade(){
 function mensajeMotivacional(p){
   if(p>=85) return '🎉 ¡Excelente trabajo! Dominan muy bien el tema.';
   if(p>=55) return '👍 ¡Buen esfuerzo! Hay aspectos por reforzar: revisen las explicaciones de las preguntas falladas.';
-  return '💪 Sigan practicando: repasen el apunte de la Sesión 1 y los errores frecuentes.';
+  return '💪 Sigan practicando: repasen el apunte de la Sesión 2 y los errores frecuentes.';
 }
 function buildResults(){
   $('#lista-integrantes').innerHTML='<b>Integrantes:</b> '+integrantes.join(' · ');
