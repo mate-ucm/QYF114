@@ -21,330 +21,338 @@
 ║  • "archivo" puede ser una ruta (U1/S01/archivo.pdf) o un enlace     ║
 ║    completo (https://drive.google.com/…).                            ║
 ║  • Una sesión sin "docs" aparece como "Próximamente".                ║
+║  • Una unidad con "sesiones": [] aparece como "Próximamente" y       ║
+║    muestra sus "temas".                                              ║
+║  • "imprimible": agrega un segundo botón con la versión en PDF.      ║
 ║  • Cuidado con las comas: cada elemento va separado por coma, pero   ║
 ║    el último de una lista no la lleva.                               ║
 ╚══════════════════════════════════════════════════════════════════════╝
 -->
-<script id="datos" type="application/json">{
- "config": {
-  "codigo": "QYF 114",
-  "curso": "Matemáticas I",
-  "carrera": "Química y Farmacia",
-  "vista": "estudiante"
- },
- "general": [
-  {
-   "tipo": "apunte",
-   "titulo": "Programa y sistema de evaluación (resumen)",
-   "archivo": "General/QYF114_S00_programa_evaluacion.pdf"
+<script id="datos" type="application/json">
+{
+  "config": {
+    "codigo": "QYF 114",
+    "curso": "Matemáticas I",
+    "carrera": "Química y Farmacia",
+    "vista": "estudiante"
   },
-  {
-   "tipo": "esquema",
-   "titulo": "¿Cómo se organiza cada sesión?",
-   "archivo": "General/esquema_sesion_QYF114.pdf"
-  },
-  {
-   "tipo": "glosario",
-   "titulo": "Glosario de Química y Farmacia (consulta)",
-   "archivo": "General/QYF114_Glosario_QyF.html"
-  },
-  {
-   "tipo": "fundamentos",
-   "titulo": "Fundamentos del diseño del sitio",
-   "archivo": "General/QYF114_fundamentos_sitio.pdf"
-  },
-  {
-   "tipo": "bibliografia",
-   "titulo": "Bibliografía básica y complementaria",
-   "archivo": "General/QYF114_bibliografia.pdf"
-  },
-  {
-   "tipo": "guia",
-   "titulo": "Preguntas de verdadero o falso: cómo responderlas y justificarlas",
-   "archivo": "General/QYF114_verdadero_falso.pdf"
-  },
-  {
-   "tipo": "guia",
-   "titulo": "Los 7 pecados capitales del álgebra (y cómo se evalúan)",
-   "archivo": "General/QYF114_7_pecados_capitales.html"
-  },
-  {
-   "tipo": "guia",
-   "titulo": "Resumen imprimible de los 7 pecados capitales",
-   "archivo": "General/QYF114_LPC_7_pecados.pdf"
-  }
- ],
- "unidades": [
-  {
-   "n": 1,
-   "titulo": "Números reales",
-   "sesiones": [
+  "general": [
     {
-     "n": "S0",
-     "clase": "sesion",
-     "fecha": "",
-     "titulo": "Introducción al curso: programa, sistema de evaluación y prueba de diagnóstico",
-     "docs": [
-      {
-       "tipo": "evaluacion",
-       "titulo": "Prueba de diagnóstico (Socrative, sala 159159)",
-       "archivo": "U1/S00/QYF114_S00_diagnostico_socrative.html"
-      },
-      {
-       "tipo": "evaluacion",
-       "titulo": "Prueba de diagnóstico en la web (si no la rendiste en clase)",
-       "archivo": "U1/S00/QYF114_S00_diagnostico.html"
-      },
-      {
-       "tipo": "apunte",
-       "titulo": "Programa y sistema de evaluación (resumen)",
-       "archivo": "General/QYF114_S00_programa_evaluacion.pdf"
-      }
-     ]
+      "tipo": "apunte",
+      "titulo": "Programa y sistema de evaluación (resumen)",
+      "archivo": "General/QYF114_S00_programa_evaluacion.pdf"
     },
     {
-     "n": "S1",
-     "clase": "sesion",
-     "fecha": "",
-     "titulo": "Sistemas numéricos de los racionales y reales. Representación decimal. Operatoria",
-     "docs": [
-      {
-       "tipo": "apunte",
-       "titulo": "Apunte de la sesión",
-       "archivo": "U1/S01/QYF114_S01_numeros_racionales_reales.pdf"
-      },
-      {
-       "tipo": "juego",
-       "titulo": "Juegos para practicar",
-       "archivo": "U1/S01/QYF114_S01_juegos.html"
-      }
-     ]
+      "tipo": "esquema",
+      "titulo": "¿Cómo se organiza cada sesión?",
+      "archivo": "General/esquema_sesion_QYF114.pdf"
     },
     {
-     "n": "T1",
-     "clase": "taller",
-     "fecha": "",
-     "titulo": "Taller 1: números racionales y reales",
-     "docs": [
-      {
-       "tipo": "taller",
-       "titulo": "Enunciado del taller",
-       "archivo": "U1/T01/QYF114_Taller1_racionales.pdf"
-      },
-      {
-       "tipo": "tgi",
-       "titulo": "TGI: ingreso de respuestas del grupo",
-       "archivo": "U1/T01/QYF114_TGI_Taller1_racionales.html"
-      }
-     ]
+      "tipo": "glosario",
+      "titulo": "Glosario de Química y Farmacia (consulta)",
+      "archivo": "General/QYF114_Glosario_QyF.html"
     },
     {
-     "n": "S2",
-     "clase": "sesion",
-     "fecha": "",
-     "titulo": "Radicales y potencias con exponentes racionales. Logaritmos: definición y propiedades",
-     "docs": [
-      {
-       "tipo": "apunte",
-       "titulo": "Apunte de la sesión",
-       "archivo": "U1/S02/QYF114_S02_potencias_logaritmos.pdf"
-      },
-      {
-       "tipo": "juego",
-       "titulo": "Juegos para practicar",
-       "archivo": "U1/S02/QYF114_S02_juegos.html"
-      }
-     ]
+      "tipo": "bibliografia",
+      "titulo": "Bibliografía básica y complementaria",
+      "archivo": "General/QYF114_bibliografia.pdf"
     },
     {
-     "n": "T2",
-     "clase": "taller",
-     "fecha": "",
-     "titulo": "Taller 2: potencias, radicales y logaritmos",
-     "docs": [
-      {
-       "tipo": "taller",
-       "titulo": "Enunciado del taller",
-       "archivo": "U1/T02/QYF114_Taller2_logaritmos.pdf"
-      },
-      {
-       "tipo": "tgi",
-       "titulo": "TGI: ingreso de respuestas del grupo",
-       "archivo": "U1/T02/QYF114_TGI_Taller2_logaritmos.html"
-      }
-     ]
+      "tipo": "guia",
+      "titulo": "Preguntas de verdadero o falso: cómo responderlas y justificarlas",
+      "archivo": "General/QYF114_verdadero_falso.pdf"
     },
     {
-     "n": "S3",
-     "clase": "sesion",
-     "fecha": "",
-     "titulo": "Expresiones algebraicas: formas polinomial y racional. Factorización. Ecuaciones polinomiales, racionales y radicales",
-     "docs": [
-      {
-       "tipo": "apunte",
-       "titulo": "Apunte de la sesión",
-       "archivo": "U1/S03/QYF114_S03_algebra_ecuaciones.pdf"
-      },
-      {
-       "tipo": "juego",
-       "titulo": "Juegos para practicar",
-       "archivo": "U1/S03/QYF114_S03_juegos.html"
-      }
-     ]
-    },
-    {
-     "n": "T3",
-     "clase": "taller",
-     "fecha": "",
-     "titulo": "Taller 3: expresiones algebraicas, factorización y ecuaciones",
-     "docs": [
-      {
-       "tipo": "taller",
-       "titulo": "Enunciado del taller",
-       "archivo": "U1/T03/QYF114_Taller3_algebra.pdf"
-      },
-      {
-       "tipo": "tgi",
-       "titulo": "TGI: ingreso de respuestas del grupo",
-       "archivo": "U1/T03/QYF114_TGI_Taller3_algebra.html"
-      }
-     ]
-    },
-    {
-     "n": "S4",
-     "clase": "sesion",
-     "fecha": "",
-     "titulo": "Orden en los reales. Intervalos. Desigualdades. Resolución gráfica de ecuaciones e inecuaciones",
-     "docs": [
-      {
-       "tipo": "apunte",
-       "titulo": "Apunte de la sesión",
-       "archivo": "U1/S04/QYF114_S04_orden_desigualdades.pdf"
-      },
-      {
-       "tipo": "juego",
-       "titulo": "Juegos para practicar",
-       "archivo": "U1/S04/QYF114_S04_juegos.html"
-      }
-     ]
-    },
-    {
-     "n": "T4",
-     "clase": "taller",
-     "fecha": "",
-     "titulo": "Taller 4: orden, intervalos y desigualdades",
-     "docs": [
-      {
-       "tipo": "taller",
-       "titulo": "Enunciado del taller",
-       "archivo": "U1/T04/QYF114_Taller4_desigualdades.pdf"
-      },
-      {
-       "tipo": "tgi",
-       "titulo": "TGI: ingreso de respuestas del grupo",
-       "archivo": "U1/T04/QYF114_TGI_Taller4_desigualdades.html"
-      }
-     ]
-    },
-    {
-     "n": "C",
-     "clase": "consulta",
-     "fecha": "",
-     "titulo": "Consultas generales",
-     "docs": [
-      {
-       "tipo": "formulario",
-       "titulo": "Formulario oficial de la Unidad I",
-       "archivo": "U1/formulario/QYF114_U1_formulario.pdf"
-      },
-      {
-       "tipo": "guia",
-       "titulo": "Guía final de la Unidad I",
-       "archivo": "U1/consultas/QYF114_U1_guia_final.pdf"
-      },
-      {
-       "tipo": "evaluacion",
-       "titulo": "Preprueba de la Unidad I",
-       "archivo": "U1/consultas/QYF114_U1_preprueba.pdf"
-      }
-     ]
-    },
-    {
-     "n": "E1",
-     "clase": "evaluacion",
-     "fecha": "",
-     "titulo": "Evaluación Unidad 1",
-     "docs": [
-      {
-       "tipo": "formulario",
-       "titulo": "Formulario oficial de la Unidad I",
-       "archivo": "U1/formulario/QYF114_U1_formulario.pdf"
-      }
-     ]
+      "tipo": "guia",
+      "titulo": "Los 7 pecados capitales del álgebra (y cómo se evalúan)",
+      "archivo": "General/QYF114_7_pecados_capitales.html",
+      "imprimible": "General/QYF114_LPC_7_pecados.pdf"
     }
-   ]
-  },
-  {
-   "n": 2,
-   "titulo": "Funciones reales",
-   "sesiones": [
+  ],
+  "unidades": [
     {
-     "n": "S1",
-     "clase": "sesion",
-     "fecha": "",
-     "titulo": "Modelos funcionales: función, dominio, codominio, imágenes y preimágenes, gráfico, inyectividad y función inversa",
-     "docs": [
-      {
-       "tipo": "apunte",
-       "titulo": "Apunte de la sesión",
-       "archivo": "U2/S01/QYF114_U2_S01_funciones.pdf"
-      },
-      {
-       "tipo": "juego",
-       "titulo": "Juegos para practicar",
-       "archivo": "U2/S01/QYF114_U2_S01_juegos.html"
-      }
-     ]
+      "n": 1,
+      "titulo": "Números reales",
+      "sesiones": [
+        {
+          "n": "S0",
+          "clase": "sesion",
+          "fecha": "",
+          "titulo": "Introducción al curso: programa, sistema de evaluación y prueba de diagnóstico",
+          "docs": [
+            {
+              "tipo": "evaluacion",
+              "titulo": "Prueba de diagnóstico (Socrative, sala 159159)",
+              "archivo": "U1/S00/QYF114_S00_diagnostico_socrative.html"
+            },
+            {
+              "tipo": "evaluacion",
+              "titulo": "Prueba de diagnóstico en la web (si no la rendiste en clase)",
+              "archivo": "U1/S00/QYF114_S00_diagnostico.html"
+            },
+            {
+              "tipo": "apunte",
+              "titulo": "Programa y sistema de evaluación (resumen)",
+              "archivo": "General/QYF114_S00_programa_evaluacion.pdf"
+            }
+          ]
+        },
+        {
+          "n": "S1",
+          "clase": "sesion",
+          "fecha": "",
+          "titulo": "Sistemas numéricos de los racionales y reales. Representación decimal. Operatoria",
+          "docs": [
+            {
+              "tipo": "apunte",
+              "titulo": "Apunte de la sesión",
+              "archivo": "U1/S01/QYF114_S01_numeros_racionales_reales.pdf"
+            },
+            {
+              "tipo": "juego",
+              "titulo": "Juegos para practicar",
+              "archivo": "U1/S01/QYF114_S01_juegos.html"
+            }
+          ]
+        },
+        {
+          "n": "T1",
+          "clase": "taller",
+          "fecha": "",
+          "titulo": "Taller 1: números racionales y reales",
+          "docs": [
+            {
+              "tipo": "taller",
+              "titulo": "Enunciado del taller",
+              "archivo": "U1/T01/QYF114_Taller1_racionales.pdf"
+            },
+            {
+              "tipo": "tgi",
+              "titulo": "TGI: ingreso de respuestas del grupo",
+              "archivo": "U1/T01/QYF114_TGI_Taller1_racionales.html"
+            }
+          ]
+        },
+        {
+          "n": "S2",
+          "clase": "sesion",
+          "fecha": "",
+          "titulo": "Radicales y potencias con exponentes racionales. Logaritmos: definición y propiedades",
+          "docs": [
+            {
+              "tipo": "apunte",
+              "titulo": "Apunte de la sesión",
+              "archivo": "U1/S02/QYF114_S02_potencias_logaritmos.pdf"
+            },
+            {
+              "tipo": "juego",
+              "titulo": "Juegos para practicar",
+              "archivo": "U1/S02/QYF114_S02_juegos.html"
+            }
+          ]
+        },
+        {
+          "n": "T2",
+          "clase": "taller",
+          "fecha": "",
+          "titulo": "Taller 2: potencias, radicales y logaritmos",
+          "docs": [
+            {
+              "tipo": "taller",
+              "titulo": "Enunciado del taller",
+              "archivo": "U1/T02/QYF114_Taller2_logaritmos.pdf"
+            },
+            {
+              "tipo": "tgi",
+              "titulo": "TGI: ingreso de respuestas del grupo",
+              "archivo": "U1/T02/QYF114_TGI_Taller2_logaritmos.html"
+            }
+          ]
+        },
+        {
+          "n": "S3",
+          "clase": "sesion",
+          "fecha": "",
+          "titulo": "Expresiones algebraicas: formas polinomial y racional. Factorización. Ecuaciones polinomiales, racionales y radicales",
+          "docs": [
+            {
+              "tipo": "apunte",
+              "titulo": "Apunte de la sesión",
+              "archivo": "U1/S03/QYF114_S03_algebra_ecuaciones.pdf"
+            },
+            {
+              "tipo": "juego",
+              "titulo": "Juegos para practicar",
+              "archivo": "U1/S03/QYF114_S03_juegos.html"
+            }
+          ]
+        },
+        {
+          "n": "T3",
+          "clase": "taller",
+          "fecha": "",
+          "titulo": "Taller 3: expresiones algebraicas, factorización y ecuaciones",
+          "docs": [
+            {
+              "tipo": "taller",
+              "titulo": "Enunciado del taller",
+              "archivo": "U1/T03/QYF114_Taller3_algebra.pdf"
+            },
+            {
+              "tipo": "tgi",
+              "titulo": "TGI: ingreso de respuestas del grupo",
+              "archivo": "U1/T03/QYF114_TGI_Taller3_algebra.html"
+            }
+          ]
+        },
+        {
+          "n": "S4",
+          "clase": "sesion",
+          "fecha": "",
+          "titulo": "Orden en los reales. Intervalos. Desigualdades. Resolución gráfica de ecuaciones e inecuaciones",
+          "docs": [
+            {
+              "tipo": "apunte",
+              "titulo": "Apunte de la sesión",
+              "archivo": "U1/S04/QYF114_S04_orden_desigualdades.pdf"
+            },
+            {
+              "tipo": "juego",
+              "titulo": "Juegos para practicar",
+              "archivo": "U1/S04/QYF114_S04_juegos.html"
+            }
+          ]
+        },
+        {
+          "n": "T4",
+          "clase": "taller",
+          "fecha": "",
+          "titulo": "Taller 4: orden, intervalos y desigualdades",
+          "docs": [
+            {
+              "tipo": "taller",
+              "titulo": "Enunciado del taller",
+              "archivo": "U1/T04/QYF114_Taller4_desigualdades.pdf"
+            },
+            {
+              "tipo": "tgi",
+              "titulo": "TGI: ingreso de respuestas del grupo",
+              "archivo": "U1/T04/QYF114_TGI_Taller4_desigualdades.html"
+            }
+          ]
+        },
+        {
+          "n": "C",
+          "clase": "consulta",
+          "fecha": "",
+          "titulo": "Consultas generales",
+          "docs": [
+            {
+              "tipo": "formulario",
+              "titulo": "Formulario oficial de la Unidad I",
+              "archivo": "U1/formulario/QYF114_U1_formulario.pdf"
+            },
+            {
+              "tipo": "guia",
+              "titulo": "Guía final de la Unidad I",
+              "archivo": "U1/consultas/QYF114_U1_guia_final.pdf"
+            },
+            {
+              "tipo": "evaluacion",
+              "titulo": "Preprueba de la Unidad I",
+              "archivo": "U1/consultas/QYF114_U1_preprueba.pdf"
+            }
+          ]
+        },
+        {
+          "n": "E1",
+          "clase": "evaluacion",
+          "fecha": "",
+          "titulo": "Evaluación Unidad 1",
+          "docs": [
+            {
+              "tipo": "formulario",
+              "titulo": "Formulario oficial de la Unidad I",
+              "archivo": "U1/formulario/QYF114_U1_formulario.pdf"
+            }
+          ]
+        }
+      ]
     },
     {
-     "n": "S2",
-     "clase": "sesion",
-     "fecha": "",
-     "titulo": "Modelos lineales. Modelos cuadráticos",
-     "docs": []
+      "n": 2,
+      "titulo": "Funciones reales",
+      "sesiones": [
+        {
+          "n": "S1",
+          "clase": "sesion",
+          "fecha": "",
+          "titulo": "Modelos funcionales: función, dominio, codominio, imágenes y preimágenes, gráfico, inyectividad y función inversa",
+          "docs": [
+            {
+              "tipo": "apunte",
+              "titulo": "Apunte de la sesión",
+              "archivo": "U2/S01/QYF114_U2_S01_funciones.pdf"
+            },
+            {
+              "tipo": "juego",
+              "titulo": "Juegos para practicar",
+              "archivo": "U2/S01/QYF114_U2_S01_juegos.html"
+            }
+          ]
+        },
+        {
+          "n": "S2",
+          "clase": "sesion",
+          "fecha": "",
+          "titulo": "Modelos lineales. Modelos cuadráticos",
+          "docs": []
+        },
+        {
+          "n": "S3",
+          "clase": "sesion",
+          "fecha": "",
+          "titulo": "Modelos trigonométricos: ángulos y radianes; funciones trigonométricas de ángulos agudos, de un ángulo cualquiera y de números reales",
+          "docs": []
+        },
+        {
+          "n": "T",
+          "clase": "taller",
+          "fecha": "",
+          "titulo": "Taller grupal: funciones (sesiones 1 a 3)",
+          "docs": []
+        },
+        {
+          "n": "S4",
+          "clase": "sesion",
+          "fecha": "",
+          "titulo": "Identidades básicas. Gráficas y propiedades de las funciones trigonométricas. Funciones trigonométricas inversas. Ecuaciones trigonométricas",
+          "docs": []
+        },
+        {
+          "n": "E2",
+          "clase": "evaluacion",
+          "fecha": "",
+          "titulo": "Evaluación Unidad 2",
+          "docs": []
+        }
+      ]
     },
     {
-     "n": "S3",
-     "clase": "sesion",
-     "fecha": "",
-     "titulo": "Modelos trigonométricos: ángulos y radianes; funciones trigonométricas de ángulos agudos, de un ángulo cualquiera y de números reales",
-     "docs": []
+      "n": 3,
+      "titulo": "Funciones exponenciales y logarítmicas",
+      "temas": "Función exponencial y exponencial natural. Logaritmos y sus leyes. Ecuaciones exponenciales y logarítmicas. Modelado.",
+      "sesiones": []
     },
     {
-     "n": "T",
-     "clase": "taller",
-     "fecha": "",
-     "titulo": "Taller grupal: funciones (sesiones 1 a 3)",
-     "docs": []
-    },
-    {
-     "n": "S4",
-     "clase": "sesion",
-     "fecha": "",
-     "titulo": "Identidades básicas. Gráficas y propiedades de las funciones trigonométricas. Funciones trigonométricas inversas. Ecuaciones trigonométricas",
-     "docs": []
-    },
-    {
-     "n": "E2",
-     "clase": "evaluacion",
-     "fecha": "",
-     "titulo": "Evaluación Unidad 2",
-     "docs": []
+      "n": 4,
+      "titulo": "Sucesiones y series",
+      "temas": "Números naturales. Sucesiones y notación de suma. Sucesiones aritméticas y geométricas. Teorema del binomio.",
+      "sesiones": []
     }
-   ]
-  }
- ]
-}</script>
+  ]
+}
+</script>
 
 <style>
 :root{--blue:#1a3a5c;--gold:#c8a84b;--dark:#0d1f30;--light:#e8eef4;--green:#2d6a4f;--greenl:#d8f3dc;
@@ -429,6 +437,22 @@ main{max-width:1100px;margin:0 auto;padding:20px 28px 40px}
 .t-taller{border-left:4px solid var(--green)} .t-tgi{border-left:4px solid #2563eb}
 .t-pauta,.t-docente,.t-latex{border-left:4px solid var(--violet)} .t-esquema{border-left:4px solid var(--orange)}
 .t-evaluacion{border-left:4px solid var(--red)}
+.doc.par{gap:10px}
+.doc.par a{display:flex;align-items:center;gap:7px;text-decoration:none;flex:1}
+.doc.par a:hover{text-decoration:underline}
+.doc.par .imp{flex:none;border-left:1px solid var(--border);padding-left:10px;font-weight:600}
+/* Color de cada unidad: --s fondo suave, --f etiqueta y título, --b borde */
+.c0{--s:#fbf5e3;--f:#7a5c12;--b:#e6d7a8}   /* material general: crema */
+.c1{--s:#e3eefa;--f:#1a4f86;--b:#b9d1ea}   /* U1: azul */
+.c2{--s:#e2f3ea;--f:#22694a;--b:#b2dac5}   /* U2: verde */
+.c3{--s:#fdebdf;--f:#99481a;--b:#f0c9ae}   /* U3: durazno */
+.c4{--s:#efe8f8;--f:#5d3b8c;--b:#d3c3ea}   /* U4: lila */
+.unit[class*=" c"]{border-color:var(--b);border-left:6px solid var(--f)}
+.unit[class*=" c"]>summary{background:var(--s)}
+.unit[class*=" c"]>summary .u{background:var(--f)}
+.unit[class*=" c"]>summary h2,.unit[class*=" c"]>summary .car{color:var(--f)}
+.unit.prox .cnt{font-weight:600}
+.temas{margin:10px 0 4px}
 .empty{color:var(--muted);text-align:center;padding:30px}
 footer{text-align:center;color:var(--muted);font-size:.8rem;padding:18px;border-top:1px solid var(--border)}
 @media (max-width:640px){.bar{position:static}.unit>summary{padding:12px 14px;gap:8px}.unit>summary h2{font-size:1.12rem}.unit>summary .cnt{white-space:nowrap;font-size:.78rem}.ses{grid-template-columns:60px 1fr}.hero h1{font-size:1.5rem}main,.bar .in{padding-left:14px;padding-right:14px}}
@@ -499,6 +523,11 @@ const TIPOS = {
   esquema:{i:'🗺️',n:'Esquemas'}, glosario:{i:'🔤',n:'Glosario'}, fundamentos:{i:'🏛️',n:'Fundamentos'}, bibliografia:{i:'📚',n:'Bibliografía'},
   pauta:{i:'🔑',n:'Pautas'}, docente:{i:'🎓',n:'Docente'}, latex:{i:'📜',n:'LaTeX'}, otro:{i:'📎',n:'Otros'}
 };
+/* Filtros: cada botón agrupa uno o más tipos. Lo que no está aquí se ve solo en “Todos”. */
+const GRUPOS = {
+  apunte:['apunte'], juego:['juego'], taller:['taller','tgi'], guia:['guia','formulario'], evaluacion:['evaluacion'],
+  presentacion:['presentacion'], pauta:['pauta'], docente:['docente'], latex:['latex']
+};
 const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = a => { const m=(a||'').split('?')[0].match(/\.([a-z0-9]+)$/i); return a&&a.startsWith('http')&&!m?'WEB':(m?m[1].toUpperCase():''); };
 const visibles = docs => (docs||[]).filter(d=>DOCENTE||!d.docente);
@@ -523,11 +552,17 @@ const FORMATOS = {
 const FMT_OTRO = {i:'📎',c:'#64748b'};
 function docHTML(d){
   const t=TIPOS[d.tipo]||TIPOS.otro, f=d.formato||fmt(d.archivo), F=FORMATOS[f]||FMT_OTRO;
+  if(d.imprimible){
+    const p=fmt(d.imprimible), P=FORMATOS[p]||FMT_OTRO;
+    return `<span class="doc par" style="border-left:4px solid ${F.c}" data-tipo="${esc(d.tipo)}">
+      <a href="${esc(d.archivo)}" target="_blank" rel="noopener"><span class="i">${t.i}</span>${esc(d.titulo)} <span class="f" style="color:${F.c}">${f}</span></a>
+      <a class="imp" href="${esc(d.imprimible)}" target="_blank" rel="noopener" aria-label="${esc(d.titulo)}: resumen para imprimir">🖨️ Resumen <span class="f" style="color:${P.c}">${p}</span></a></span>`;
+  }
   return `<a class="doc ${d.docente?'docente':''}" style="border-left:4px solid ${F.c}" href="${esc(d.archivo)}" target="_blank" rel="noopener"
     data-tipo="${esc(d.tipo)}"><span class="i">${t.i}</span>${esc(d.titulo)}${f?` <span class="f" style="color:${F.c}">${f}</span>`:''}${d.docente?' <span class="lock">🔒 docente</span>':''}</a>`;
 }
 function pasa(d,ctx){
-  if(filtro!=='todos' && d.tipo!==filtro) return false;
+  if(filtro!=='todos' && !GRUPOS[filtro].includes(d.tipo)) return false;
   if(!texto) return true;
   return (d.titulo+' '+d.tipo+' '+(ctx||'')).toLowerCase().includes(texto);
 }
@@ -541,7 +576,7 @@ function render(){
     <div class="docs">${visibles(nx.s.docs).map(docHTML).join('')||'<span class="soon">Material próximamente</span>'}</div></div>` : '';
   /* Material general */
   const g=visibles(D.general).filter(d=>pasa(d,'general'));
-  document.getElementById('general').innerHTML = g.length ? `<details class="unit" open><summary><span class="u">★</span><h2>Material general del curso</h2><span class="cnt">${g.length} documento${g.length>1?'s':''}</span><span class="car">▶</span></summary>
+  document.getElementById('general').innerHTML = g.length ? `<details class="unit c0" ${texto||filtro!=='todos'?'open':''}><summary><span class="u">★</span><h2>Material general del curso</h2><span class="cnt">${g.length} documento${g.length>1?'s':''}</span><span class="car">▶</span></summary>
     <div class="list"><div class="docs gen" style="padding:10px 0">${g.map(docHTML).join('')}</div></div></details>` : '';
   /* Unidades */
   let total=0;
@@ -557,9 +592,15 @@ function render(){
         <div><div class="title">${esc(s.titulo)}${hoy?`<span class="flag">${f&&f.getTime()===HOY.getTime()?'HOY':'PRÓXIMA'}</span>`:''}</div>
         <div class="docs">${docs.map(docHTML).join('') || (visibles(s.docs).length?'':'<span class="soon">Próximamente</span>')}</div></div></div>`;
     }).join('');
+    if(!u.sesiones.length){
+      const t=`unidad ${u.n} ${u.titulo} ${u.temas||''}`.toLowerCase();
+      if(filtro!=='todos'||(texto&&!t.includes(texto))) return '';
+      return `<details class="unit prox c${u.n}" ${texto?'open':''}><summary><span class="u">U${u.n}</span><h2>${esc(u.titulo)}</h2><span class="cnt">Próximamente</span><span class="car">▶</span></summary>
+        <div class="list"><p class="temas"><b>Contenidos:</b> ${esc(u.temas)}</p></div></details>`;
+    }
     if(!filas) return '';
     const n=u.sesiones.reduce((a,s)=>a+visibles(s.docs).length,0);
-    return `<details class="unit" ${texto||filtro!=='todos'||u===(nx&&nx.u)||D.unidades.length===1?'open':''}>
+    return `<details class="unit c${u.n}" ${texto||filtro!=='todos'||u===(nx&&nx.u)||D.unidades.length===1?'open':''}>
       <summary><span class="u">U${u.n}</span><h2>${esc(u.titulo)}</h2><span class="cnt">${n} documento${n!==1?'s':''}</span><span class="car">▶</span></summary>
       <div class="list">${filas}</div></details>`;
   }).join('');
@@ -570,7 +611,7 @@ function render(){
 function chips(){
   const usados=new Set();
   [...visibles(D.general),...D.unidades.flatMap(u=>u.sesiones.flatMap(s=>visibles(s.docs)))].forEach(d=>usados.add(d.tipo));
-  const lista=['todos',...Object.keys(TIPOS).filter(t=>usados.has(t))];
+  const lista=['todos',...Object.keys(GRUPOS).filter(t=>GRUPOS[t].some(x=>usados.has(x)))];
   document.getElementById('chips').innerHTML=lista.map(t=>`<button class="chip ${t===filtro?'on':''}" data-t="${t}">${t==='todos'?'Todos':TIPOS[t].i+' '+TIPOS[t].n}</button>`).join('');
   document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{filtro=c.dataset.t;chips();render();});
 }
@@ -591,7 +632,7 @@ function exportar(){
 /* ── Inicio ── */
 document.getElementById('tag').textContent=`${C.codigo} · ${C.carrera} · UCM`;
 document.getElementById('h1').textContent=`${C.curso}`;
-const v=document.getElementById('vista'); v.textContent=DOCENTE?'🎓 Vista docente':'👩‍🎓 Vista estudiantes'; if(!DOCENTE) v.classList.add('est');
+const v=document.getElementById('vista'); if(DOCENTE) v.textContent='🎓 Vista docente'; else { v.remove(); document.getElementById('q').placeholder='🔎 Buscar (ej.: decimales, taller, guía…)'; }
 document.getElementById('foot').textContent=`${C.curso} · ${C.codigo} · Universidad Católica del Maule · Depto. de Matemática, Física y Estadística`;
 if(DOCENTE) document.getElementById('export').onclick=exportar; else document.getElementById('export').remove();
 document.getElementById('q').oninput=e=>{texto=e.target.value.trim().toLowerCase();render();};
