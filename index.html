@@ -306,7 +306,18 @@
           "clase": "sesion",
           "fecha": "",
           "titulo": "Modelos lineales. Modelos cuadráticos",
-          "docs": []
+          "docs": [
+            {
+              "tipo": "apunte",
+              "titulo": "Apunte de la sesión",
+              "archivo": "U2/S02/QYF114_U2_S02_lineales_cuadraticos.pdf"
+            },
+            {
+              "tipo": "escena",
+              "titulo": "Escena interactiva: recta, parábola y tablas",
+              "archivo": "U2/S02/QYF114_U2_S02_escena.html"
+            }
+          ]
         },
         {
           "n": "S3",
@@ -518,14 +529,14 @@ const D = JSON.parse(document.getElementById('datos').textContent);
 const C = D.config, DOCENTE = C.vista !== 'estudiante';
 
 const TIPOS = {
-  apunte:{i:'📖',n:'Apuntes'}, juego:{i:'🎮',n:'Juegos'}, presentacion:{i:'🖥️',n:'Presentaciones'}, taller:{i:'👥',n:'Talleres'},
+  apunte:{i:'📖',n:'Apuntes'}, juego:{i:'🎮',n:'Juegos y escenas'}, escena:{i:'🎬',n:'Escenas'}, presentacion:{i:'🖥️',n:'Presentaciones'}, taller:{i:'👥',n:'Talleres'},
   tgi:{i:'⚡',n:'TGI'}, guia:{i:'📝',n:'Guías'}, formulario:{i:'📐',n:'Formulario'}, evaluacion:{i:'🏁',n:'Evaluaciones'},
   esquema:{i:'🗺️',n:'Esquemas'}, glosario:{i:'🔤',n:'Glosario'}, fundamentos:{i:'🏛️',n:'Fundamentos'}, bibliografia:{i:'📚',n:'Bibliografía'},
   pauta:{i:'🔑',n:'Pautas'}, docente:{i:'🎓',n:'Docente'}, latex:{i:'📜',n:'LaTeX'}, otro:{i:'📎',n:'Otros'}
 };
 /* Filtros: cada botón agrupa uno o más tipos. Lo que no está aquí se ve solo en “Todos”. */
 const GRUPOS = {
-  apunte:['apunte'], juego:['juego'], taller:['taller','tgi'], guia:['guia','formulario'], evaluacion:['evaluacion'],
+  apunte:['apunte'], juego:['juego','escena'], taller:['taller','tgi'], guia:['guia','formulario'], evaluacion:['evaluacion'],
   presentacion:['presentacion'], pauta:['pauta'], docente:['docente'], latex:['latex']
 };
 const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

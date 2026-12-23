@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelos lineales y cuadráticos · QYF 114</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a1e);--ink:light-dark(#10191c,#f2f6f7);--mute:light-dark(#33434a,#cfdbde);--line:light-dark(#a9b8bc,#4b5f64);--card:light-dark(#f3f7f8,#13262b);--acc:light-dark(#0f4c5c,#7fc4d3);--on-acc:light-dark(#ffffff,#0c1a1e);--brand:#e09f3e;
+--cx:light-dark(#991d49,#ff7da9);--cy:light-dark(#1d5d2a,#51cf66);--cz:light-dark(#164da7,#6ea8ff);--h:light-dark(#8f5a0a,#f0b44f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(18px,3vw,40px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:24px}
+h3{font-size:20px;margin-bottom:8px}
+.top{background:var(--acc);color:var(--on-acc);padding-bottom:20px;border-bottom:6px solid var(--brand)}
+.top p{margin:.4em 0 0;max-width:74ch;font-size:17px}
+.top b{font-weight:600}
+label{font-size:14px;color:var(--mute)}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input[type=number],input[type=text],select{min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+input[type=number]{width:5em}
+:focus-visible{outline:3px solid var(--cz);outline-offset:2px}
+button{min-height:44px;padding:8px 14px;border-radius:8px;border:1.5px solid var(--ink);background:var(--bg);cursor:pointer;font-weight:600}
+button.hot{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+button:hover{filter:brightness(.95)}
+button:disabled,input:disabled{opacity:.45;cursor:not-allowed}
+.stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:901px){.panel{position:sticky;top:12px}canvas{max-height:62vh}}
+.panel h2{margin-bottom:6px}
+.panel h2 small{font:14px "Instrument Sans",sans-serif;color:var(--mute);font-weight:400}
+canvas{display:block;width:100%;aspect-ratio:10/8.4;max-height:78vh;border-radius:10px;background:var(--card);touch-action:pan-y}
+.vbt{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.vbt button{font-weight:400;border-color:var(--line);padding:8px 12px}
+.read{margin-top:12px;font-size:17px}
+.big{font-size:26px;font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;line-height:1.2}
+.big b{color:var(--acc)}
+.read p{margin:4px 0}
+#steps{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+#steps li{padding:8px 12px;border-radius:8px;background:var(--card);color:var(--mute);border-left:5px solid var(--line);font-variant-numeric:tabular-nums}
+#steps li.on{color:var(--ink);font-weight:600}
+#steps li.ok{color:var(--ink)}
+#steps li[data-k=x].on,#steps li[data-k=x].ok{border-color:var(--cx)}
+#steps li[data-k=y].on,#steps li[data-k=y].ok{border-color:var(--cy)}
+#steps li[data-k=z].on,#steps li[data-k=z].ok{border-color:var(--cz)}
+#steps li[data-k=h].on,#steps li[data-k=h].ok{border-color:var(--h)}
+#steps li[data-k=d].on,#steps li[data-k=d].ok{border-color:var(--acc)}
+#steps li i{font-weight:400}
+.side section{border-top:1.5px solid var(--line);padding:14px 0 16px}
+.side section:first-child{border-top:0;padding-top:0}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}
+.pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px}
+@media(max-width:420px){.pts{grid-template-columns:minmax(0,1fr)}}
+.pts h4{margin:0;font-size:17px}
+.pts h4 .sw{vertical-align:-1px;margin-right:6px}
+.coord{display:grid;grid-template-columns:1.8em minmax(0,1fr) 4.6em;align-items:center;gap:8px;margin:2px 0}
+.coord span{font-weight:600;font-size:17px;font-style:italic}
+.coord input[type=number]{width:100%}
+input[type=range]{accent-color:var(--acc);width:100%;min-height:32px}
+.chk{display:flex;flex-wrap:wrap;gap:0 18px}
+.chk label{display:flex;align-items:center;gap:8px;min-height:40px;color:var(--ink);font-size:15px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--acc);margin:0}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px}
+.kx{background:var(--cx)}.ky{background:var(--cy)}.kz{background:var(--cz)}.kh{background:var(--h)}.kd{background:var(--acc)}.kp{background:var(--ink);border-radius:50%}
+.pre{display:flex;flex-wrap:wrap;gap:6px}
+.pre button{font-weight:400;font-size:14px;border-color:var(--line);padding:6px 10px}
+.note{font-size:15px;color:var(--mute);margin:6px 0 0}
+.note b{color:var(--ink)}
+#vT2{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+#cmsg{font-weight:600;color:var(--acc);min-height:1.4em;margin:6px 0 0}
+#ans{width:9em}
+.ideas{background:var(--card);margin-top:20px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px 40px;margin-top:12px}
+details{background:var(--bg);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:.6em 0 0}
+.facts{margin:10px 0 0;padding-left:1.2em}
+.facts li{margin-bottom:8px}
+.fx{font-size:22px;font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;background:var(--bg);border-radius:10px;padding:12px 16px;margin:10px 0}
+.small{font-size:14px;color:var(--mute)}
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tabs button{background:transparent;color:var(--on-acc);border-color:var(--on-acc)}
+.tabs button[aria-selected=true]{background:var(--on-acc);color:var(--acc)}
+.coord{grid-template-columns:1.8em minmax(0,1fr) 5em}
+.tb{overflow-x:auto}
+.tb table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:16px}
+.tb th,.tb td{border:1px solid var(--line);padding:5px 10px;text-align:center}
+.tb th{text-align:left;font-weight:600}
+.tb td.d{color:var(--h);font-weight:600}.tb td.s{color:var(--cx);font-weight:600}
+#ctx{padding:8px 12px;border-radius:8px;background:var(--card);border-left:5px solid var(--brand);margin:10px 0 0}
+input.a{width:6em}
+.side p.msg{font-weight:600;color:var(--acc);min-height:1.4em;margin:6px 0 0}
+.score{font-size:15px;color:var(--mute)}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','option','select','canvas']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Modelos lineales y cuadráticos</h1>
+<p>Con dos puntos se construye una <b>recta</b>. Con el vértice y los cortes se construye una <b>parábola</b>. Mueve los puntos, cambia los números y avanza paso a paso.</p>
+<div class="tabs" role="tablist"><button role="tab" data-m="r">1. La recta</button><button role="tab" data-m="p">2. La parábola</button><button role="tab" data-m="t">3. ¿Qué modelo es?</button></div>
+</div></header>
+
+<main class="band"><div class="wrap stage">
+<div class="panel">
+  <h2 id="ttl"></h2>
+  <canvas id="cv" role="img" aria-label="Plano cartesiano con la gráfica del modelo"></canvas>
+  <div class="vbt"><button id="v0">Vista inicial</button><button id="zIn" aria-label="Acercar">+</button><button id="zOut" aria-label="Alejar">−</button></div>
+  <div class="read">
+    <div class="big" id="rD"></div>
+    <p id="ctx" hidden></p>
+    <ol id="steps"></ol>
+  </div>
+</div>
+
+<div class="side">
+  <section data-s="r">
+    <h3>Los dos puntos</h3>
+    <div class="pts">
+      <div><h4><i class="sw kp"></i>\(P_1\)</h4><div class="coord"><span>\(x_1\)</span><input type="range" id="s_x1" min="-10" max="10" step="0.5" aria-label="x1"><input type="number" id="n_x1" min="-10" max="10" step="0.5" aria-label="valor de x1"></div><div class="coord"><span>\(y_1\)</span><input type="range" id="s_y1" min="-10" max="10" step="0.5" aria-label="y1"><input type="number" id="n_y1" min="-10" max="10" step="0.5" aria-label="valor de y1"></div></div>
+      <div><h4><i class="sw kd"></i>\(P_2\)</h4><div class="coord"><span>\(x_2\)</span><input type="range" id="s_x2" min="-10" max="10" step="0.5" aria-label="x2"><input type="number" id="n_x2" min="-10" max="10" step="0.5" aria-label="valor de x2"></div><div class="coord"><span>\(y_2\)</span><input type="range" id="s_y2" min="-10" max="10" step="0.5" aria-label="y2"><input type="number" id="n_y2" min="-10" max="10" step="0.5" aria-label="valor de y2"></div></div>
+    </div>
+    <div class="row"><button id="swap">Intercambiar \(P_1\) y \(P_2\)</button></div>
+  </section>
+  <section data-s="p">
+    <h3>Los coeficientes de \(y=ax^2+bx+c\)</h3>
+    <div class="coord"><span>\(a\)</span><input type="range" id="s_a" min="-3" max="3" step="0.5" aria-label="a"><input type="number" id="n_a" min="-3" max="3" step="0.5" aria-label="valor de a"></div><div class="coord"><span>\(b\)</span><input type="range" id="s_b" min="-12" max="12" step="0.5" aria-label="b"><input type="number" id="n_b" min="-12" max="12" step="0.5" aria-label="valor de b"></div><div class="coord"><span>\(c\)</span><input type="range" id="s_c" min="-15" max="15" step="0.5" aria-label="c"><input type="number" id="n_c" min="-15" max="15" step="0.5" aria-label="valor de c"></div>
+    <p class="note">También puedes arrastrar el vértice.</p>
+    <div class="chk"><label><input type="checkbox" id="oDom"> <span>Usar solo \(x\) entre \(p\) y \(q\)</span></label></div>
+    <div id="domBox" hidden><div class="coord"><span>\(p\)</span><input type="range" id="s_p" min="-10" max="9.5" step="0.5" aria-label="p"><input type="number" id="n_p" min="-10" max="9.5" step="0.5" aria-label="valor de p"></div><div class="coord"><span>\(q\)</span><input type="range" id="s_q" min="-9.5" max="10" step="0.5" aria-label="q"><input type="number" id="n_q" min="-9.5" max="10" step="0.5" aria-label="valor de q"></div></div>
+  </section>
+  <section data-s="rp">
+    <p class="note" style="margin-top:0">Ejemplos:</p>
+    <div class="pre" id="pre"></div>
+  </section>
+  <section data-s="rp">
+    <h3>Construir paso a paso</h3>
+    <div class="row"><button id="play" class="hot">Paso a paso</button><button id="next">Paso siguiente</button><button id="full">Ver completo</button></div>
+    <div class="row"><label for="vel">Velocidad</label><input type="range" id="vel" min="1" max="8" step="1" value="3" style="width:130px"></div>
+  </section>
+  <section data-s="rp">
+    <h3>Mostrar</h3>
+    <div class="chk">
+      <label><input type="checkbox" id="oLab" checked> Medidas y coordenadas</label>
+      <label><input type="checkbox" id="oGrid" checked> Cuadrícula</label>
+      <label><input type="checkbox" id="oCmp"> <span id="cmpL"></span></label>
+      <label><input type="checkbox" id="oTab"> Tabla de diferencias</label>
+    </div>
+    <div class="tb" id="tab"></div>
+  </section>
+  <section data-s="rp">
+    <h3>Practica: calcula tú</h3>
+    <p class="note" id="pTxt"></p>
+    <div class="row"><button id="chal">Nuevo ejercicio</button></div>
+    <div id="chalBox" hidden>
+      <div class="row"><label for="a1" id="l1"></label><input type="text" class="a" id="a1" autocomplete="off"><label for="a2" id="l2"></label><input type="text" class="a" id="a2" autocomplete="off"></div>
+      <div class="row"><button id="chk" class="hot">Comprobar</button><button id="show">Ver solución</button></div>
+    </div>
+    <p id="cmsg" class="msg" role="status"></p>
+  </section>
+  <section data-s="t">
+    <h3>¿Qué modelo sigue la tabla?</h3>
+    <p class="note">Calcula las diferencias entre los valores de \(y\). Si no son constantes, calcula las diferencias de las diferencias.</p>
+    <div class="tb" id="tab3" style="margin-top:10px"></div>
+    <div class="row" id="opt"><button data-k="lineal">Lineal</button><button data-k="cuadrático">Cuadrático</button><button data-k="ninguno">Ninguno de los dos</button></div>
+    <div class="row"><button id="tDif">Ver las diferencias</button><button id="tNew" class="hot">Otra tabla</button></div>
+    <p id="tmsg" class="msg" role="status"></p>
+    <p class="score" id="score"></p>
+  </section>
+</div>
+</div></main>
+
+<section class="band ideas"><div class="wrap">
+<h2>Para recordar</h2>
+<div class="cols">
+  <div>
+    <div class="fx">\(m=\dfrac{y_2-y_1}{x_2-x_1}\) &emsp; \(y-y_1=m(x-x_1)\)</div>
+    <ul class="facts">
+      <li>La <b>pendiente</b> \(m\) dice cuánto cambia \(y\) cuando \(x\) aumenta en \(1\). En un problema lleva unidades.</li>
+      <li>El <b>intercepto</b> \(b\) es el valor de \(y\) cuando \(x=0\).</li>
+      <li>Si las <b>diferencias</b> son constantes, el modelo es lineal.</li>
+      <li>Error frecuente: restar en distinto orden arriba y abajo. Cambia el signo de \(m\).</li>
+    </ul>
+  </div>
+  <div>
+    <div class="fx">\(h=-\dfrac{b}{2a}\) &emsp; \(k=f(h)\) &emsp; \(y=a(x-h)^2+k\)</div>
+    <ul class="facts">
+      <li>\(h\) dice <b>dónde</b> está el máximo o el mínimo; \(k\) dice <b>cuánto</b> vale.</li>
+      <li>Si las <b>segundas diferencias</b> son constantes y distintas de cero, el modelo es cuadrático. Con \(x\) de \(1\) en \(1\), valen \(2a\).</li>
+      <li>En un intervalo se revisan los extremos y el vértice, <b>solo si el vértice está dentro</b>.</li>
+      <li>Error frecuente: leer \((x+2)^2-3\) con vértice \((2,-3)\). Es \((-2,-3)\).</li>
+    </ul>
+  </div>
+</div>
+<h2 style="margin-top:28px">Preguntas para la clase</h2>
+<div class="cols">
+  <div>
+    <details><summary>1. Recta. Intercambia \(P_1\) y \(P_2\). ¿Qué cambia en \(\Delta x\) y \(\Delta y\)? ¿Cambia la pendiente?</summary><p>Los dos cambian de signo, y su cociente queda igual. La pendiente no depende del orden, siempre que sea el mismo arriba y abajo.</p></details>
+    <details><summary>2. Recta. Deja fijo \(P_1\) y mueve \(P_2\) hasta que la pendiente sea \(0\). ¿Dónde puede estar \(P_2\)?</summary><p>En cualquier punto con la misma altura que \(P_1\) (\(y_2=y_1\)) y distinto de \(P_1\). La recta es horizontal.</p></details>
+    <details><summary>3. Recta. Pon \(P_2\) en la misma vertical que \(P_1\) (\(x_2=x_1\)). ¿Por qué no hay pendiente?</summary><p>Porque \(\Delta x=0\) y no se puede dividir por cero. La recta es vertical: a un mismo \(x\) le corresponden muchos \(y\), así que no es una función.</p></details>
+    <details><summary>4. Recta. En el ejemplo del suero, ¿qué significan \(m\) y \(b\)? ¿Hasta qué hora sirve el modelo?</summary><p>\(m=-0{,}5\): el volumen baja \(0{,}5\) dL (\(50\) mL) por hora. \(b=5\): la bolsa tenía \(5\) dL (\(500\) mL) al inicio. Sirve hasta \(x=10\) h, cuando la bolsa se vacía.</p></details>
+  </div>
+  <div>
+    <details><summary>5. Parábola. Deja fijos \(b\) y \(c\), y cambia \(a\). ¿Qué punto no se mueve nunca?</summary><p>El corte con el eje \(y\), \((0,c)\), porque al reemplazar \(x=0\) siempre queda \(y=c\).</p></details>
+    <details><summary>6. Parábola. Cambia solo \(c\). ¿Qué le pasa al vértice?</summary><p>Sube o baja, pero no se mueve hacia los lados: \(h=-\frac{b}{2a}\) no depende de \(c\).</p></details>
+    <details><summary>7. Parábola. Pon \(a=0\). ¿Qué gráfica aparece? ¿Por qué se pide \(a\neq0\)?</summary><p>Queda \(y=bx+c\), una recta. Sin el término \(x^2\), el modelo ya no es cuadrático.</p></details>
+    <details><summary>8. Parábola. Elige el ejemplo «vértice fuera del intervalo». ¿Por qué el máximo no es \(k\)?</summary><p>Porque el vértice está en \(x=1\), fuera de \([2,4]\). En ese intervalo la parábola solo baja: el máximo es \(f(2)=2\) y el mínimo es \(f(4)=-6\).</p></details>
+  </div>
+</div>
+<p class="small" style="margin-top:14px">Los valores se mueven en pasos de \(0{,}5\). Elaborado con asistencia de Claude (Anthropic).</p>
+</div></section>
+<script>
+{
+const $=id=>document.getElementById(id);
+/* ---------- Texto y fórmulas ---------- */
+const T=s=>`<span data-t="${s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}"></span>`;
+let mj=false;
+function put(id,h){const el=$(id);const key=h+mj;if(el._h===key)return;el._h=key;el.innerHTML=h;
+  let any=false;el.querySelectorAll('[data-t]').forEach(s=>{if(mj){s.replaceChildren(MathJax.tex2chtml(s.dataset.t,{display:false}));any=true}else s.textContent=s.dataset.t});
+  if(any){MathJax.startup.document.clear();MathJax.startup.document.updateDocument()}}
+const r2=v=>{const w=Math.round(v*100)/100;return Object.is(w,-0)?0:w};
+const fmt=v=>String(r2(v)).replace('-','−').replace('.',',');            // para el lienzo
+const F=v=>String(r2(v)).replace('.','{,}');                            // para LaTeX
+const par=v=>v<0?`(${F(v)})`:F(v);
+const isI=v=>Math.abs(v-Math.round(v))<1e-9;
+const ptT=(x,y)=>`(${F(x)}${isI(r2(x))&&isI(r2(y))?',':';'}\\,${F(y)})`;
+const ptC=(x,y)=>`(${fmt(x)}${isI(r2(x))&&isI(r2(y))?', ':'; '}${fmt(y)})`;
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function fr(n,d){if(d<0){n=-n;d=-d}const q=gcd(n,d)||1;n/=q;d/=q;return d===1?String(n):`${n<0?'-':''}\\dfrac{${Math.abs(n)}}{${d}}`}
+const fd=(n,d,L)=>!L.every(isI)&&isI(n/d*100)?F(n/d):fr(n,d); // decimal si los datos son decimales
+const co=(t,v)=>t==='1'?v:t==='-1'?'-'+v:t+v;                           // coeficiente · variable
+const plus=t=>t.startsWith('-')?t:'+'+t;
+function linT(m,b){ // m y b en LaTeX
+  if(m==='0')return 'y='+b;return 'y='+co(m,'x')+(b==='0'?'':plus(b))}
+function quadT(a,b,c){let s='';if(a)s=co(F(a),'x^2');if(b)s+=s?plus(co(F(b),'x')):co(F(b),'x');if(c||!s)s+=s?plus(F(c)):F(c);return s}
+function canT(a,h,k,hT,kT){const u=h===0?'x^2':`\\left(x${h>0?'-'+hT:'+'+hT.replace('-','')}\\right)^2`;return co(F(a),u)+(k===0?'':plus(kT))}
+
+/* ---------- Colores ---------- */
+let K={};
+function colors(){for(const k of ['ink','mute','line','card','bg','cx','cy','cz','acc','h']){const s=document.createElement('span');s.style.color=`var(--${k})`;document.body.append(s);K[k]=getComputedStyle(s).color;s.remove()}}
+function A(c,al){const m=c.match(/[\d.]+/g);return `rgba(${m[0]},${m[1]},${m[2]},${al})`}
+
+/* ---------- Estado ---------- */
+let mode='r',R=[1,3,3,7],Q=[1,-6,5],D=[0,4],Z={r:1,p:1,t:1},ctx='',chal=null,drag=null;
+const view0={r:[-7,11,-5,10.5],p:[-7,11,-7,10]};
+let anim={t:4,on:false,target:4,last:0};
+const N=()=>mode==='r'?4:5;
+const f=x=>Q[0]*x*x+Q[1]*x+Q[2];
+let tb=null,score=[0,0];
+const on=id=>$(id).checked;
+
+const PRE={
+ r:[['sube',[1,3,3,7]],['baja',[1,4,4,1]],['horizontal',[-2,3,4,3]],['pendiente fracción',[-2,-1,4,2]],['vertical',[2,-1,2,4]],
+    ['bolsa de suero',[2,4,8,1],'Una bolsa de suero gotea a ritmo constante: a las 2 h quedan 4 dL y a las 8 h queda 1 dL. Aquí \\(x\\) son horas e \\(y\\) son decilitros.']],
+ p:[['dos cortes con x',[1,-6,5]],['un corte',[1,-4,4]],['ningún corte',[1,-2,3]],['signo de h',[1,4,1]],
+    ['vértice fuera del intervalo',[-1,2,2],'',[2,4]],
+    ['fármaco oral',[-.5,3,0],'La concentración de un fármaco oral sube y después baja, entre las 0 y las 6 horas. Aquí \\(x\\) son horas e \\(y\\) son mg/L.',[0,6]]]
+};
+
+/* ---------- Lienzo ---------- */
+const cv=$('cv'),g=cv.getContext('2d');let W,H,X0,Y0,SX,SY;
+const px=x=>X0+x*SX,py=y=>Y0-y*SY,ix=p=>(p-X0)/SX,iy=p=>(Y0-p)/SY;
+function setView(){
+  if(mode==='t'){const ys=tb.y,lo=Math.min(0,...ys),hi=Math.max(1,...ys),pad=(hi-lo)*.12;
+    SX=W/6.4*Z.t;SY=H/((hi-lo)+2.4*pad)*Z.t;X0=W*.14;Y0=H-(-lo+1.1*pad)*SY;return}
+  const [a,b,c,d]=view0[mode],s=Math.min(W/(b-a),H/(d-c))*Z[mode];SX=SY=s;X0=W/2-(a+b)/2*s;Y0=H/2+(c+d)/2*s}
+const nice=s=>{const raw=34/s,p=10**Math.floor(Math.log10(raw));for(const m of [1,2,5,10])if(m*p>=raw)return Math.max(1,m*p)};
+function line(x1,y1,x2,y2,c,w=2,dash){g.strokeStyle=c;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(px(x1),py(y1));g.lineTo(px(x2),py(y2));g.stroke();g.setLineDash([])}
+function dot(x,y,r,fill,ring){g.beginPath();g.arc(px(x),py(y),r,0,7);g.fillStyle=fill;g.fill();if(ring){g.strokeStyle=ring;g.lineWidth=2.2;g.stroke()}}
+let used=[];
+function text(x,y,s,c,dx=10,dy=-10,font='600 15px "Instrument Sans",sans-serif'){g.font=font;const w=g.measureText(s).width;
+  const tryAt=(a,b)=>[Math.min(Math.max(px(x)+a,4),W-w-4),Math.min(Math.max(py(y)+b,18),H-6)];
+  const cand=[[dx,dy],[dx,-dy+10],[-w-Math.abs(dx),dy],[-w-Math.abs(dx),-dy+10],[dx,dy-22],[dx,-dy+32],[-w/2,dy-22],[-w/2,-dy+32]].map(q=>tryAt(...q));
+  const hit=q=>used.some(u=>q[0]<u[2]&&q[0]+w>u[0]&&q[1]-15<u[3]&&q[1]+4>u[1]);
+  const q=cand.find(q=>!hit(q))||cand[0];used.push([q[0]-3,q[1]-15,q[0]+w+3,q[1]+4]);
+  g.fillStyle=A(K.card,.88);g.fillRect(q[0]-3,q[1]-15,w+6,20);g.fillStyle=c;g.fillText(s,q[0],q[1])}
+function head(x1,y1,x2,y2,c){const a=Math.atan2(py(y2)-py(y1),px(x2)-px(x1)),q=[px(x2),py(y2)];g.fillStyle=c;g.beginPath();g.moveTo(...q);for(const s of [-.4,.4])g.lineTo(q[0]-12*Math.cos(a+s),q[1]-12*Math.sin(a+s));g.fill()}
+function curve(fn,a,b,c,w=3,dash){g.strokeStyle=c;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();const n=240;for(let i=0;i<=n;i++){const x=a+(b-a)*i/n,Y=Math.max(-3000,Math.min(3000,py(fn(x))));i?g.lineTo(px(x),Y):g.moveTo(px(x),Y)}g.stroke();g.setLineDash([])}
+const pr=i=>Math.max(0,Math.min(1,anim.t-i));
+
+function axes(){
+  const xa=ix(0),xb=ix(W),ya=iy(H),yb=iy(0),dx=nice(SX),dy=nice(SY);
+  g.font='13px "Instrument Sans",sans-serif';
+  const grid=mode==='t'||on('oGrid');
+  for(let x=Math.ceil(xa/dx)*dx;x<=xb;x+=dx){if(grid)line(x,ya,x,yb,A(K.line,.45),1)}
+  for(let y=Math.ceil(ya/dy)*dy;y<=yb;y+=dy){if(grid)line(xa,y,xb,y,A(K.line,.45),1)}
+  const ex=xb-6/SX,ey=yb-6/SY;
+  line(xa,0,ex,0,K.ink,1.8);head(ex-1/SX,0,ex,0,K.ink);line(0,ya,0,ey,K.ink,1.8);head(0,ey-1/SY,0,ey,K.ink);
+  g.fillStyle=K.mute;g.textAlign='center';
+  for(let x=Math.ceil(xa/dx)*dx;x<xb-14/SX;x+=dx)if(Math.abs(x)>1e-9)g.fillText(fmt(x),px(x),py(0)+17);
+  g.textAlign='right';for(let y=Math.ceil(ya/dy)*dy;y<yb-22/SY;y+=dy)if(Math.abs(y)>1e-9)g.fillText(fmt(y),px(0)-7,py(y)+4);
+  g.textAlign='left';g.font='italic 700 18px "Instrument Sans",sans-serif';g.fillStyle=K.ink;g.fillText('x',W-16,py(0)-10);g.fillText('y',px(0)+12,18);
+}
+function draw(){
+  const dpr=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;if(!W)return;
+  const w=Math.round(W*dpr),h=Math.round(H*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);used=[];setView();axes();
+  ({r:drawR,p:drawP,t:drawT})[mode]()}
+
+function drawR(){
+  const [x1,y1,x2,y2]=R,dx=x2-x1,dy=y2-y1,m=dy/dx,b=y1-m*x1,lab=on('oLab'),xa=ix(0),xb=ix(W),t=chal?0:anim.t;
+  if(on('oCmp')&&!chal){curve(x=>x,xa,xb,A(K.ink,.5),1.8,[6,5])}
+  if(t>2){const u=pr(2),v=pr(3);
+    if(dx)curve(x=>m*x+b,v?x1+(Math.min(xa,xb)-x1)*v:x1,v?x2+(xb-x2)*v:x1+dx*u,K.acc,4);
+    else if(dy)line(x1,v?y1+(iy(H)-y1)*v:y1,x1,v?y2+(iy(0)-y2)*v:y1+dy*u,K.acc,4)}
+  if(t>0&&dx){const e=x1+dx*pr(0);line(x1,y1,e,y1,K.cx,4);if(pr(0)<1)head(x1,y1,e,y1,K.cx);else if(lab)text((x1+x2)/2,y1,'Δx = '+fmt(dx),K.cx,-24,dy<0?-10:22)}
+  if(t>1&&dy){const e=y1+dy*pr(1);line(x2,y1,x2,e,K.cy,4);if(pr(1)<1)head(x2,y1,x2,e,K.cy);else if(lab)text(x2,(y1+y2)/2,'Δy = '+fmt(dy),K.cy,dx<0?-74:10,5)}
+  dot(x1,y1,9,K.ink,K.bg);dot(x2,y2,9,K.acc,K.bg);
+  text(x1,y1,'P₁'+(lab?' '+ptC(x1,y1):''),K.ink,lab?-84:-30,dy*dx<0?26:-12);text(x2,y2,'P₂'+(lab?' '+ptC(x2,y2):''),K.acc,12,-12);
+  if(t>=4&&dx){dot(0,b,6,K.bg,K.h);if(lab)text(0,b,'b = '+fmt(b),K.h,12,20)}
+}
+function ext(){ // máximo y mínimo en [p,q]
+  const [a,b]=Q,[p,q]=D,h=-b/(2*a),L=[[p,f(p)],[q,f(q)]];if(a&&h>p&&h<q)L.push([h,f(h)]);
+  L.sort((s,t)=>s[1]-t[1]);return {mn:L[0],mx:L[L.length-1],h}}
+function drawP(){
+  if(chal)return;
+  const [a,b,c]=Q,lab=on('oLab'),xa=ix(0),xb=ix(W),t=anim.t,dom=on('oDom');
+  if(dom){g.fillStyle=A(K.brand||K.h,.13);g.fillRect(px(D[0]),0,(D[1]-D[0])*SX,H)}
+  if(on('oCmp'))curve(x=>x*x,xa,xb,A(K.ink,.5),1.8,[6,5]);
+  if(!a){curve(f,xa,xb,K.acc,4);if(lab)text(0,c,'c = '+fmt(c),K.cy);dot(0,c,6,K.bg,K.cy);return}
+  const h=-b/(2*a),k=f(h),N0=b*b-4*a*c;
+  if(t>1){const u=pr(1);const Y0_=iy(H),Y1_=iy(0);line(h,Y0_,h,Y0_+(Y1_-Y0_)*u,A(K.cx,.8),2,[7,5])}
+  if(t>4){const u=pr(4),l=Math.max(h-xa,xb-h);
+    if(dom){curve(f,h-l*u,h+l*u,A(K.acc,.45),2,[5,5]);if(u>=1)curve(f,D[0],D[1],K.acc,4.5)}else curve(f,h-l*u,h+l*u,K.acc,4)}
+  else if(t>0){const s=.9*pr(0),w=1.2;curve(x=>k+Math.sign(a)*Math.min(1,Math.abs(a))*(x-h)**2,h-w*s,h+w*s,A(K.acc,.55),3)}
+  if(t>=3){dot(0,c,6,K.bg,K.cy);if(lab)text(0,c,ptC(0,c),K.cy,12,-10);
+    if(h){line(0,c,2*h,c,A(K.cy,.7),1.6,[4,4]);dot(2*h,c,5,K.bg,K.cy);if(lab)text(2*h,c,ptC(2*h,c),K.cy,12,-10)}}
+  if(t>=4&&N0>=0)for(const s of N0>1e-9?[-1,1]:[1]){const x=(-b+s*Math.sqrt(N0))/(2*a);dot(x,0,6,K.bg,K.cz);if(lab&&N0>1e-9)text(x,0,'x '+(isI(x*100)?'= ':'≈ ')+fmt(x),K.cz,10,-12)}
+  if(t>=2){dot(h,k,9,K.cx,K.bg);if(lab)text(h,k,'V '+ptC(h,k),K.cx,12,a>0?24:-14)}
+  if(dom&&t>=5){const {mn,mx}=ext();for(const [P,s] of [[mx,'máx'],[mn,'mín']]){dot(P[0],P[1],8,K.h,K.bg);text(P[0],P[1],s+' = '+fmt(P[1]),K.h,12,s==='máx'?-32:34)}}
+}
+function drawT(){
+  const {y,fn,shown}=tb;
+  if(shown&&fn)curve(fn,ix(0),ix(W),K.acc,3.5);
+  y.forEach((v,i)=>{dot(i,v,8,K.acc,K.bg);text(i,v,ptC(i,v),K.ink,10,-12)})}
+
+/* ---------- Lecturas ---------- */
+const difs=y=>y.slice(1).map((v,i)=>v-y[i]);
+function tabla(y,d1,d2){const row=(n,a,off,cl)=>`<tr><th>${n}</th>${Array.from({length:5},(_,i)=>`<td${cl?` class="${cl}"`:''}>${i>=off?a[i-off]===undefined?'':fmt(a[i-off]):''}</td>`).join('')}</tr>`;
+  return `<table>${row(T('x'),[0,1,2,3,4],0)}${row(T('y'),y,0)}${d1?row('Diferencias',difs(y),1,'d'):''}${d2?row('Segundas dif.',difs(difs(y)),2,'s'):''}</table>`}
+function readout(){
+  put('ctx',ctx.replace(/\\\((.*?)\\\)/g,(_,s)=>T(s)));$('ctx').hidden=!ctx||!!chal||mode==='t';
+  if(mode==='t'){readT();return}
+  let L,big;
+  if(mode==='r')[big,L]=readR();else [big,L]=readP();
+  put('rD',big);
+  put('steps',chal?'':L.map(([k,s],i)=>`<li data-k="${k}" class="${i>=N()?(anim.t>=N()?'ok':''):anim.t>=i+1?'ok':anim.on&&Math.floor(anim.t)===i?'on':''}">${i<N()&&anim.t<=i&&!(anim.on&&Math.floor(anim.t)===i)?`Paso ${i+1}.`:i>=N()&&anim.t<N()?'En el intervalo.':s}</li>`).join(''));
+  const y=[0,1,2,3,4].map(x=>mode==='r'?(R[2]===R[0]?null:R[1]+(R[3]-R[1])/(R[2]-R[0])*(x-R[0])):f(x));
+  const show=on('oTab')&&!chal;
+  put('tab',!show?'':y[0]===null?'<p class="note">Una recta vertical no es función: no tiene tabla.</p>':tabla(y,1,1)+`<p class="note">${mode==='r'?`Las diferencias son constantes: valen ${T('m')}.`:Q[0]?`Las segundas diferencias son constantes: valen ${T('2a='+F(2*Q[0]))}.`:`Con ${T('a=0')} las segundas diferencias son ${T('0')}: el modelo es lineal.`}</p>`);
+}
+function readR(){
+  const [x1,y1,x2,y2]=R,dx=x2-x1,dy=y2-y1;
+  if(chal)return [`${T('P_1='+ptT(x1,y1))}, ${T('P_2='+ptT(x2,y2))}<br>${T('y=mx+b')} <b>?</b>`,[]];
+  const same=!dx&&!dy;
+  const m=dx?fd(2*dy,2*dx,R):'',bn=(y1*dx-dy*x1),b=dx?fd(Math.round(4*bn),Math.round(4*dx),R):'';
+  const eq=dx?linT(m,b):same?'':'x='+F(x1);
+  const nt=!dx?same?'Los dos puntos son el mismo. Se necesitan dos puntos distintos.':`Recta vertical ${T(eq)}: no es una función.`:'';
+  const big=dx?`${T('y=mx+b')}: <b>${anim.t>=4?T(eq):'?'}</b>`:nt;
+  const un=v=>`${T(F(Math.abs(v)))} ${Math.abs(v)===1?'unidad':'unidades'}`;
+  return [big,[
+   ['x',`Paso 1. ${T(`\\Delta x=x_2-x_1=${F(x2)}-${par(x1)}=\\mathbf{${F(dx)}}`)}. <i>${dx?`${dx>0?'Avanza':'Retrocede'} ${un(dx)}.`:'No avanza.'}</i>`],
+   ['y',`Paso 2. ${T(`\\Delta y=y_2-y_1=${F(y2)}-${par(y1)}=\\mathbf{${F(dy)}}`)}. <i>${dy?`${dy>0?'Sube':'Baja'} ${un(dy)}.`:'No sube ni baja.'}</i>`],
+   ['d',dx?`Paso 3. ${T(`m=\\dfrac{\\Delta y}{\\Delta x}=\\dfrac{${F(dy)}}{${F(dx)}}${m===`\\dfrac{${F(dy)}}{${F(dx)}}`?'':'=\\mathbf{'+m+'}'}`)}. <i>${dy===0?'La recta es horizontal.':`Cuando ${T('x')} aumenta en ${T('1')}, ${T('y')} ${dy/dx>0?'aumenta':'disminuye'} en ${T(m.replace('-',''))}.`}</i>`:'Paso 3. No se puede dividir por cero: no hay pendiente.'],
+   ['h',dx?`Paso 4. ${T(`b=y_1-m\\,x_1=${F(y1)}-${m.startsWith('-')?`\\left(${m}\\right)`:m}\\cdot ${par(x1)}=\\mathbf{${b}}`)}. <i>La recta es ${T(eq)}.</i>`:'Paso 4. A un mismo valor de '+T('x')+' le corresponden muchos valores de '+T('y')+': no es función.']
+  ]]}
+function readP(){
+  const [a,b,c]=Q,E=quadT(a,b,c);
+  if(chal)return [`${T('y='+E)}<br>Vértice ${T('(h,\\,k)')} <b>?</b>`,[]];
+  if(!a)return [`${T('y='+E)}<br>Con ${T('a=0')} no es una parábola: es una <b>recta</b>.`,[]];
+  const A2=2*a,B2=2*b,C2=2*c,hT=fd(-B2,2*A2,Q),kT=fd(4*A2*C2-B2*B2,8*A2,Q),h=-b/(2*a),k=f(h),n=B2*B2-4*A2*C2,N0=b*b-4*a*c,s=Math.sqrt(Math.max(n,0));
+  const mm=a>0?'mínimo':'máximo';
+  let cx;
+  if(n<0)cx=`${T(`\\Delta=b^2-4ac=${F(N0)}<0`)}. <i>No corta al eje ${T('x')}.</i>`;
+  else if(n===0)cx=`${T('\\Delta=b^2-4ac=0')}. <i>Un solo corte, en el vértice: ${T('x='+hT)}.</i>`;
+  else{const e=isI(s),r=[-1,1].map(q=>(-B2+q*s)/(2*A2)).sort((u,v)=>u-v),t=e?[fd(-B2-Math.round(s),2*A2,Q),fd(-B2+Math.round(s),2*A2,Q)]:null;
+    if(t&&a<0)t.reverse();cx=`${T(`\\Delta=b^2-4ac=${F(N0)}`)}. <i>Dos cortes: ${T(e?`x=${t[0]}`:`x\\approx ${F(r[0])}`)} y ${T(e?`x=${t[1]}`:`x\\approx ${F(r[1])}`)}. El vértice está en el medio.</i>`}
+  const L=[
+   ['d',`Paso 1. ${T(`a=${F(a)}${a>0?'>0':'<0'}`)}. <i>Abre hacia ${a>0?'arriba':'abajo'}: tiene ${mm}.</i>`],
+   ['x',`Paso 2. Vértice: ${T(`h=-\\dfrac{b}{2a}=-\\dfrac{${F(b)}}{2\\cdot ${par(a)}}=\\mathbf{${hT}}`)}, ${T(`k=f(h)=\\mathbf{${kT}}`)}.`],
+   ['y',`Paso 3. Corte con el eje ${T('y')}: ${T(ptT(0,c))}. ${h?`<i>Por simetría, también pasa por ${T(ptT(2*h,c))}.</i>`:'<i>Es el mismo vértice.</i>'}`],
+   ['z',`Paso 4. Corte con el eje ${T('x')}: ${cx}`],
+   ['d',`Paso 5. Se unen los puntos. Forma canónica: ${T('y='+canT(a,h,k,hT,kT))}. <i>${on('oDom')?'':`Recorrido: ${T(a>0?`[${kT},\\,+\\infty)`:`(-\\infty,\\,${kT}]`)}.`}</i>`]];
+  if(on('oDom')){const [p,q]=D,e=ext(),ins=h>=p&&h<=q,br=isI(r2(e.mn[1]))&&isI(r2(e.mx[1]))?',':';';
+    L.push(['h',`En ${T(`[${F(p)}${isI(p)&&isI(q)?',':';'}\\,${F(q)}]`)}: ${T(`f(${F(p)})=${F(f(p))}`)}, ${T(`f(${F(q)})=${F(f(q))}`)}${ins?` y el vértice, ${T('k='+kT)}`:`. El vértice (${T('h='+hT)}) queda <b>fuera</b> y no se usa`}.<br>Mínimo ${T(F(e.mn[1]))}, máximo ${T(F(e.mx[1]))}. Recorrido: ${T(`[${F(e.mn[1])}${br}\\,${F(e.mx[1])}]`)}.`])}
+  return [`${T('y='+E)}<br>Vértice: <b>${anim.t>=2?T(`(${hT}${isI(h)&&isI(k)?',':';'}\\,${kT})`):'?'}</b>`,L]}
+
+/* ---------- ¿Qué modelo es? ---------- */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[ri(0,a.length-1)];
+function newT(){const old=tb&&tb.y.join();do{
+    const k=pick(['lineal','lineal','cuadrático','cuadrático','ninguno']);
+    if(k==='lineal'){const m=pick([-4,-3,-2,2,3,4,5]),b=ri(-3,12);tb={k,fn:x=>m*x+b,eq:linT(String(m),String(b))}}
+    else if(k==='cuadrático'){const a=pick([-2,-1,1,2]),b=ri(-5,6),c=ri(-2,9);tb={k,fn:x=>a*x*x+b*x+c,eq:'y='+quadT(a,b,c),a}}
+    else{const c=pick([1,2,3,5]),up=Math.random()<.6;tb={k,fn:x=>up?c*2**x:16*c/2**x,up}}
+    tb.y=[0,1,2,3,4].map(tb.fn)}while(tb.y.join()===old);
+  tb.d=0;tb.shown=false;tb.tries=0;put('tmsg','');for(const b of $('opt').children)b.disabled=false;redraw()}
+function readT(){put('rD',tb.shown?(tb.k==='ninguno'?'No es lineal ni cuadrático':T(tb.eq)):'¿Lineal, cuadrático o ninguno?');put('steps','');
+  put('tab3',tabla(tb.y,tb.d>0,tb.d>1));$('tDif').textContent=tb.d?'Ver las segundas diferencias':'Ver las diferencias';$('tDif').disabled=tb.d>1;
+  $('score').textContent=score[1]?`Aciertos al primer intento: ${score[0]} de ${score[1]}`:''}
+$('tNew').onclick=newT;$('tDif').onclick=()=>{tb.d++;redraw()};
+$('opt').onclick=e=>{const k=e.target.dataset.k;if(!k||tb.shown)return;tb.tries++;if(tb.tries===1)score[1]++;
+  if(k===tb.k){if(tb.tries===1)score[0]++;tb.shown=true;tb.d=2;for(const b of $('opt').children)b.disabled=true;
+    put('tmsg','¡Correcto! '+(k==='lineal'?'Las diferencias son constantes.':k==='cuadrático'?`Las segundas diferencias valen siempre ${T(String(2*tb.a))}, que es ${T('2a')}.`:`Ni las diferencias ni las segundas diferencias son constantes. Aquí ${T('y')} ${tb.up?'se duplica':'se reduce a la mitad'} en cada paso: es un modelo exponencial, de la Unidad III.`))}
+  else put('tmsg',tb.d?'Mira de nuevo: ¿qué fila de diferencias es constante?':'Todavía no. Calcula las diferencias y vuelve a intentar.');
+  redraw()};
+
+/* ---------- Controles ---------- */
+let queued=false;function redraw(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;draw();readout()})}
+const KEYS={x1:[R,0],y1:[R,1],x2:[R,2],y2:[R,3],a:[Q,0],b:[Q,1],c:[Q,2],p:[D,0],q:[D,1]};
+const SRC=k=>'xy'.includes(k[0])?R:'pq'.includes(k)?D:Q;
+function sync(){for(const k in KEYS){const v=SRC(k)[KEYS[k][1]];$('s_'+k).value=v;$('n_'+k).value=v}$('domBox').hidden=!on('oDom')}
+function setK(k,v){const s=$('s_'+k);v=Math.max(+s.min,Math.min(+s.max,Math.round(v*2)/2));SRC(k)[KEYS[k][1]]=v;
+  if(k==='p'&&D[1]<=v)D[1]=v+.5;if(k==='q'&&D[0]>=v)D[0]=v-.5;ctx='';sync();redraw()}
+for(const k in KEYS){$('s_'+k).oninput=e=>setK(k,+e.target.value);$('n_'+k).onchange=e=>{const v=parseFloat(e.target.value.replace(',','.'));if(!isNaN(v))setK(k,v);else sync()}}
+$('swap').onclick=()=>{R=[R[2],R[3],R[0],R[1]];sync();redraw()};
+$('pre').onclick=e=>{const b=e.target.closest('button');if(!b||chal)return;const p=PRE[mode][+b.dataset.i];
+  if(mode==='r')R=[...p[1]];else{Q=[...p[1]];$('oDom').checked=!!p[3];if(p[3])D=[...p[3]]}ctx=p[2]||'';sync();anim.t=0;go(N())};
+for(const id of ['oLab','oGrid','oCmp','oTab','oDom'])$(id).onchange=()=>{sync();redraw()};
+const zoom=k=>{Z[mode]=k?Math.max(.4,Math.min(3,Z[mode]*k)):1;redraw()};
+$('v0').onclick=()=>zoom(0);$('zIn').onclick=()=>zoom(1.2);$('zOut').onclick=()=>zoom(1/1.2);
+
+function setMode(m){mode=m;ctx='';endChal('');anim.on=false;anim.t=N();
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
+  document.querySelectorAll('[data-s]').forEach(s=>s.hidden=!s.dataset.s.includes(m));
+  put('ttl',{r:'Recta por dos puntos <small>arrastra los puntos</small>',p:'Parábola <small>arrastra el vértice</small>',t:'Los puntos de la tabla'}[m]);
+  if(m!=='t'){$('pre').innerHTML=PRE[m].map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join('');
+    put('cmpL','Comparar con '+T(m==='r'?'y=x':'y=x^2'));put('l1',T(m==='r'?'m=':'h='));put('l2',T(m==='r'?'b=':'k='));
+    put('pTxt',m==='r'?`Aparecen dos puntos nuevos. Calcula ${T('m')} y ${T('b')}. Puedes escribir fracciones, como <b>3/2</b>.`:`Aparece una función nueva. Calcula su vértice ${T('(h,\\,k)')}. Puedes escribir fracciones, como <b>3/2</b>.`)}
+  else if(!tb)newT();
+  sync();redraw()}
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)};
+
+/* ---------- Animación ---------- */
+function tick(now){if(!anim.on)return;const dt=Math.min(now-anim.last,100)/1000;anim.last=now;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)anim.t=anim.target;else anim.t=Math.min(anim.target,anim.t+dt*(.15+.17*$('vel').value));
+  if(anim.t>=anim.target)anim.on=false;redraw();if(anim.on)requestAnimationFrame(tick)}
+function go(t){anim.target=t;anim.last=performance.now();if(!anim.on){anim.on=true;requestAnimationFrame(tick)}}
+$('play').onclick=()=>{if(chal)return;anim.t=0;go(N())};
+$('next').onclick=()=>{if(chal)return;if(anim.on){anim.t=anim.target;anim.on=false}if(anim.t>=N())anim.t=0;go(Math.min(N(),Math.floor(anim.t+1e-9)+1))};
+$('full').onclick=()=>{anim.on=false;anim.t=N();redraw()};
+
+/* ---------- Práctica ---------- */
+function lock(x){for(const k in KEYS){$('s_'+k).disabled=x;$('n_'+k).disabled=x}for(const i of ['swap','play','next','full','oDom','oTab','oCmp'])$(i).disabled=x}
+function num(s){s=s.trim().replace(/,/g,'.').replace(/−/g,'-').replace(/\s/g,'');const m=s.match(/^(-?\d*\.?\d+)(?:\/(-?\d*\.?\d+))?$/);return m?(+m[1])/(m[2]?+m[2]:1):NaN}
+$('chal').onclick=()=>{ctx='';anim.on=false;$('oDom').checked=false;
+  if(mode==='r'){let m,x1,x2,y1,y2,b;do{const d=pick([1,1,1,2]);m=pick([-3,-2,-1,1,2,3])/d;b=ri(-4,8);x1=ri(-4,4);x2=x1+pick([-4,-2,2,4]);y1=m*x1+b;y2=m*x2+b}while(!isI(y1)||!isI(y2)||Math.abs(y1)>9||Math.abs(y2)>9||y1<-5||y2<-5||!x1||!x2);
+    R=[x1,y1,x2,y2];chal=[m,b]}
+  else{let a,h,k,b,c;do{a=pick([-2,-1,1,2]);h=pick([-3,-2,-1,1,2,3]);k=ri(-6,8);b=-2*a*h;c=a*h*h+k}while(Math.abs(c)>15||!k||!c);Q=[a,b,c];chal=[h,k]}
+  sync();lock(true);$('chalBox').hidden=false;$('a1').value=$('a2').value='';put('cmsg','');$('a1').focus({preventScroll:true});redraw()};
+function endChal(msg){const was=chal;chal=null;lock(false);$('chalBox').hidden=true;put('cmsg',msg);if(was&&msg){anim.t=0;go(N())}}
+$('chk').onclick=()=>{const u=num($('a1').value),v=num($('a2').value);if(isNaN(u)||isNaN(v)){put('cmsg','Escribe los dos números. Por ejemplo, 3 o 3/2.');return}
+  const eq=(p,q)=>Math.abs(p-q)<.006,[A1,B1]=chal,o1=eq(u,A1),o2=eq(v,B1);
+  if(o1&&o2){endChal('¡Correcto! Mira la construcción paso a paso.');return}
+  let s;
+  if(mode==='r')s=o1?`La pendiente está bien. Para ${T('b')}, reemplaza un punto en ${T('y=mx+b')}.`:eq(u,-A1)?`Revisa el signo de ${T('m')}: resta en el mismo orden arriba y abajo.`:eq(u,1/A1)?`Está al revés: ${T('\\Delta y')} va arriba y ${T('\\Delta x')} va abajo.`:`Revisa ${T('m')}: calcula ${T('\\Delta y')} y ${T('\\Delta x')}, con cuidado al restar negativos.`;
+  else s=o1?`${T('h')} está bien. Para ${T('k')}, reemplaza ${T('x=h')} en la función.`:eq(u,-A1)?`Revisa el signo: es ${T('h=-\\frac{b}{2a}')}, con el menos adelante.`:eq(u,2*A1)?`Falta el ${T('2')}: se divide por ${T('2a')}, no por ${T('a')}.`:`Revisa ${T('h=-\\frac{b}{2a}')}. Identifica primero ${T('a')} y ${T('b')} con su signo.`;
+  put('cmsg',s)};
+for(const i of ['a1','a2'])$(i).onkeydown=e=>{if(e.key==='Enter')$('chk').click()};
+$('show').onclick=()=>endChal(mode==='r'?'Esta es la construcción completa.':'Este es el desarrollo completo.');
+
+/* ---------- Arrastrar ---------- */
+function hit(e){const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,near=(u,v)=>Math.hypot(px(u)-x,py(v)-y)<26;
+  if(chal||mode==='t')return null;if(mode==='r')return near(R[2],R[3])?'P2':near(R[0],R[1])?'P1':null;
+  if(!Q[0]||anim.t<2)return null;const h=-Q[1]/(2*Q[0]);return near(h,f(h))?'V':null}
+cv.addEventListener('touchstart',e=>{if(hit(e.touches[0]))e.preventDefault()},{passive:false});
+cv.addEventListener('pointerdown',e=>{drag=hit(e);if(drag){cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'}});
+cv.addEventListener('pointermove',e=>{if(!drag){cv.style.cursor=hit(e)?'grab':'';return}
+  const b=cv.getBoundingClientRect(),x=ix(e.clientX-b.left),y=iy(e.clientY-b.top),cl=(v,l)=>Math.max(-l,Math.min(l,Math.round(v*2)/2));ctx='';
+  if(drag==='V'){const a=Q[0],h=Math.round(x),k=Math.round(y*2)/2,B=-2*a*h||0,c=a*h*h+k;if(Math.abs(B)<=12&&Math.abs(c)<=15)Q=[a,B,c]}
+  else{const o=drag==='P1'?0:2;R[o]=cl(x,10);R[o+1]=cl(y,10)}
+  sync();redraw()});
+const up=()=>{drag=null;cv.style.cursor=''};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+
+/* ---------- Inicio ---------- */
+const hashM=()=>({'#parabola':'p','#tabla':'t'})[location.hash]||'r';
+colors();setMode(hashM());addEventListener('hashchange',()=>setMode(hashM()));
+const themed=()=>{colors();redraw()};
+new MutationObserver(themed).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',themed);
+new ResizeObserver(redraw).observe(cv);
+document.fonts&&document.fonts.ready.then(redraw);
+addEventListener('load',()=>{const M=window.MathJax;if(M&&M.startup&&M.startup.promise)M.startup.promise.then(()=>{mj=true;const m=mode;setMode(m)})});
+}
+</script>
+</body>
+</html>
