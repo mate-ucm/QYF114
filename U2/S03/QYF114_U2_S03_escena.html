@@ -109,6 +109,8 @@ input.a{width:6em}
 @media(max-width:480px){.vals{grid-template-columns:minmax(0,1fr)}}
 #q{font-size:21px;margin:6px 0 10px;min-height:2.2em}
 #ans{width:9em}
+#seg button{font-size:16px;padding:8px 14px}#seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc);font-weight:600}
+#cNote{min-height:3.2em}#temp{min-height:2em}#temp:empty{min-height:0}
 html{scrollbar-gutter:stable;overflow-anchor:none}
 #rD{min-height:2.7em;display:flex;align-items:center}
 .vals div{min-height:3.9em;display:flex;align-items:center;gap:.3em}
@@ -136,6 +138,13 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
   <div class="read" data-s="c"><ol id="steps"></ol></div>
 </div>
 <div class="side">
+  <section data-s="o">
+    <h3>¿Qué curva quieres ver?</h3>
+    <div class="pre seg" id="seg" role="group" aria-label="Curva"><button type="button" data-c="s">Seno</button><button type="button" data-c="c">Coseno</button><button type="button" data-c="d">Las dos</button><button type="button" data-c="t">🌡️ Temperatura del cuerpo</button></div>
+    <div hidden><input type="checkbox" id="oS" checked><input type="checkbox" id="oC"><input type="checkbox" id="oTemp"></div>
+    <p class="note" id="cNote" style="margin-top:10px"></p>
+    <p id="temp" class="msg"></p>
+  </section>
   <section data-s="co">
     <h3>El ángulo</h3>
     <div class="coord"><span>\(\theta\)</span><input type="range" id="sA" min="-360" max="720" step="1" aria-label="ángulo en grados"><input type="number" id="nA" min="-360" max="720" step="1" aria-label="ángulo en grados"></div>
@@ -160,20 +169,6 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
       <label><input type="checkbox" id="oPts" checked> Puntos notables</label>
     </div>
     <p class="leg"><i style="background:var(--cx)"></i>coseno (horizontal) &emsp; <i style="background:var(--cy)"></i>seno (vertical)</p>
-  </section>
-  <section data-s="o">
-    <h3>Mostrar</h3>
-    <div class="chk">
-      <label><input type="checkbox" id="oS" checked> Curva del seno</label>
-      <label><input type="checkbox" id="oC"> Curva del coseno</label>
-    </div>
-    <p class="note">La barra del círculo y la barra de la curva miden siempre lo mismo.</p>
-  </section>
-  <section data-s="o">
-    <h3>🌡️ La temperatura del cuerpo</h3>
-    <p class="note">En el modelo de la sesión, una vuelta completa son 24 horas.</p>
-    <div class="chk"><label><input type="checkbox" id="oTemp"> Leer la curva como temperatura</label></div>
-    <p id="temp" class="msg"></p>
   </section>
   <section data-s="p">
     <h3>Ejercicio <span id="num"></span></h3>
@@ -216,8 +211,8 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
  <details><summary>4. Pestaña 1. Lleva el ángulo a \(390^\circ\). ¿Por qué da lo mismo que \(30^\circ\)?</summary><p>\(390^\circ=360^\circ+30^\circ\): una vuelta completa y \(30^\circ\) más. El punto es el mismo.</p></details></div><div>
  <details><summary>5. Pestaña 1. ¿Qué diferencia hay entre \(60^\circ\) y \(-60^\circ\)?</summary><p>El punto se refleja en el eje \(x\): el coseno es igual y el seno cambia de signo.</p></details>
  <details><summary>6. Pestaña 2. ¿Dónde sube más rápido la curva del seno?</summary><p>Cuando pasa por \(0\) subiendo: en \(0\), \(2\pi\), etc. Ahí el punto se mueve casi vertical.</p></details>
- <details><summary>7. Pestaña 2. Muestra las dos curvas. ¿En qué se parecen?</summary><p>Tienen la misma forma. La del coseno está adelantada \(\frac{\pi}{2}\): parte en su máximo.</p></details>
- <details><summary>8. Pestaña 2. Lee la curva como temperatura. ¿A qué hora es máxima y por qué se repite cada día?</summary><p>Es máxima a las 16 h, con \(37{,}2\) °C. En 24 horas el ángulo aumenta \(2\pi\), una vuelta completa.</p></details></div></div>
+ <details><summary>7. Pestaña 2. Elige «Las dos». ¿En qué se parecen?</summary><p>Tienen la misma forma. La del coseno está adelantada \(\frac{\pi}{2}\): parte en su máximo.</p></details>
+ <details><summary>8. Pestaña 2. Elige «Temperatura del cuerpo». ¿A qué hora es máxima y por qué se repite cada día?</summary><p>Es máxima a las 16 h, con \(37{,}2\) °C. En 24 horas el ángulo aumenta \(2\pi\), una vuelta completa.</p></details></div></div>
 <p class="small" style="margin-top:14px">Elaborado con asistencia de Claude (Anthropic).</p>
 </div></section>
 <script>
@@ -295,20 +290,21 @@ function curva(){
   line(x0-6,cy,x1+4,cy,K.ink,1.6);head(x1+8,cy,0,K.ink);line(x0,cy+R+16,x0,cy-R-18,K.ink,1.6);head(x0,cy-R-22,-Math.PI/2,K.ink);
   const tm=on('oTemp');g.font='13px "Instrument Sans",sans-serif';g.fillStyle=K.mute;g.textAlign='right';
   g.fillText(tm?'37,2':'1',x0-7,cy-R+5);g.fillText(tm?'36,4':'−1',x0-7,cy+R+5);if(tm)g.fillText('36,8',x0-7,cy+14);g.textAlign='center';
-  for(let k=1;k<=8;k+=W<520?2:1)g.fillText(tm?String(10+k*6):radC(k*90),U(k*90)-(k===8?6:0),cy+(tm?R+24:18));if(tm)g.fillText('hora t',(x0+x1)/2,cy+R+42);g.textAlign='left';
+  if(tm)g.fillText('10',x0,cy+R+24+(W<520?-1:0));for(let k=1;k<=8;k+=W<520?2:1)g.fillText(tm?String(10+k*6):radC(k*90),U(k*90)-(k===8?6:0),cy+(tm?R+24:18));if(tm)g.fillText('t: horas desde la primera medianoche',(x0+x1)/2,cy+R+42);g.textAlign='left';
+  if(tm)txt(x0+8,cy-R-14,'T (°C)',K.cy);else{const sS=on('oS'),sC=on('oC');if(sS)txt(U(90),cy-R-8,'sen θ',K.cy,'center');if(sC)txt(U(360),cy-R-8,'cos θ',K.cx,'center')}
   const pl=(fn,c,b,w)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();for(let i=0;i<=b;i+=2){const Y=cy-R*fn(i*D2R);i?g.lineTo(U(i),Y):g.moveTo(U(i),Y)}g.lineTo(U(b),cy-R*fn(b*D2R));g.stroke()};
   const x=Math.cos(th*D2R),y=Math.sin(th*D2R);
   if(on('oC')&&!tm){pl(Math.cos,A(K.cx,.28),ang,1.6);pl(Math.cos,K.cx,a,3.5);line(cx,cy,px(x),cy,K.cx,5);line(U(a),cy,U(a),cy-R*x,K.cx,4);dot(U(a),cy-R*x,6,K.cx,K.bg)}
   if(on('oS')||tm){pl(Math.sin,A(K.cy,.28),ang,1.6);pl(Math.sin,K.cy,a,3.5);line(px(x),cy,px(x),py(y),K.cy,5);line(px(x),py(y),U(a),py(y),A(K.cy,.7),1.4,[5,5]);line(U(a),cy,U(a),py(y),K.cy,4);dot(U(a),py(y),6,K.cy,K.bg)}
   {const n=nor(th)||(th?360:0);if(n>8){arc(R*.26,0,n,K.h,2.2);const m=n/2;txt(px(.46*Math.cos(m*D2R)),py(.46*Math.sin(m*D2R))+6,'θ',K.h,'center','italic 700 17px "Instrument Sans",sans-serif')}
-    if(a>8){line(x0,cy,U(a),cy,K.h,4);txt(U(a),cy+(y>=0?36:-10),'θ',K.h,'center','italic 700 17px "Instrument Sans",sans-serif')}}
+    if(a>8){line(x0,cy,U(a),cy,K.h,4);txt(U(a),cy+(y>=0?36:-10),on('oTemp')?'t':'θ',K.h,'center','italic 700 17px "Instrument Sans",sans-serif')}}
   line(cx,cy,px(x),py(y),K.ink,2.2);dot(px(x),py(y),9,K.acc,K.bg)}
 /* lecturas */
 function readout(){
   if(mode==='p')return;
   if(spin){const d=Math.round(th);$('sA').value=d;$('nA').value=d;
     plain('rD',`θ = ${d}° ≈ ${fm(d*D2R)} rad`);plain('vC','cos θ ≈ '+fm(num('c',th)));plain('vS','sen θ ≈ '+fm(num('s',th)));plain('vT',Math.abs(num('c',th))<.02?'tan θ: crece sin límite':'tan θ ≈ '+fm(num('t',th)));
-    if(mode==='o'&&on('oTemp')){const t=10+th/15;plain('temp',`t = ${fm(t,1)} h: T = ${fm(36.8+.4*Math.sin(th*D2R),1)} °C`)}return}
+    if(mode==='o'&&on('oTemp')){const t=10+th/15;plain('temp',`t = ${fm(t,1)} h: T = ${fm(36.8+.4*Math.sin(th*D2R),1)} °C`)}else if(mode==='o')plain('temp','');return}
   const v=T(`${nor(th)!==th&&mode==='c'?'':''}\\theta=${th}^\\circ=${rad(th)}`);
   const ok=mode==='o'||vis>3;
   put('rD',v);
@@ -330,13 +326,20 @@ $('sA').oninput=e=>{stop();setA(snap(+e.target.value))};$('nA').onchange=e=>{sto
 $('pre').innerHTML=NOT.map(a=>`<button type="button" data-a="${a}">${a}°</button>`).join('');
 $('pre').onclick=e=>{const a=e.target.dataset.a;if(a!==undefined){stop();setA(+a)}};
 $('cero').onclick=()=>{stop();setA(0)};
-const LK=['rD','vC','vS','vT','steps','temp'];
+const LK=['rD','vC','vS','vT','steps'];
 function lock(x){for(const i of LK){const e=$(i);e.style.height=x?e.offsetHeight+'px':'';e.style.overflow=x?'hidden':''}$('steps').style.visibility=x?'hidden':''}
 function stop(){if(!spin)return;spin=false;lock(false);$('gira').textContent='Girar';setA(snap(Math.round(th)))}
 let fth=0;function tick(t){if(!spin)return;fth+=Math.min(t-last,100)/1000*(12+14*$('vel').value);last=t;if(fth>=720){if(mode==='o'){th=720;stop();return}fth-=720}
   th=fth;draw();readout();if(spin)requestAnimationFrame(tick)}
 $('gira').onclick=()=>{if(spin){stop();return}lock(true);spin=true;$('gira').textContent='Detener';fth=th>=720?0:th;last=performance.now();requestAnimationFrame(tick)};
 $('hide').onclick=()=>{vis=0;redraw()};$('next').onclick=()=>{vis=vis>=4?1:vis+1;redraw()};$('full').onclick=()=>{vis=4;redraw()};
+const NOTA={s:`La barra <b>vertical</b> del círculo mide ${T('\\sen\\theta')}. Es igual a la barra de la curva.`,
+ c:`La barra <b>horizontal</b> del círculo mide ${T('\\cos\\theta')}. En la curva se dibuja parada: mide lo mismo.`,
+ d:`Las dos curvas tienen la misma forma. La del coseno va adelantada ${T('\\frac{\\pi}{2}')}.`,
+ t:`Es la <b>curva del seno</b> con otros ejes:<span style="display:block;text-align:center;margin:10px 0">${T('T=36{,}8+0{,}4\\,\\sen\\theta,\\quad \\theta=\\dfrac{\\pi}{12}\\,(t-10)')}</span>La altura da la temperatura ${T('T')} (°C) y el ángulo da la hora ${T('t')}. Una vuelta completa son 24 horas.`};
+let cv2='s';function curvaSel(k){cv2=k;$('oS').checked=k!=='c';$('oC').checked=k==='c'||k==='d';$('oTemp').checked=k==='t';
+  document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===k));put('cNote',NOTA[k]);draw();readout()}
+$('seg').onclick=e=>{const b=e.target.closest('button');if(b)curvaSel(b.dataset.c)};
 for(const i of ['oSeg','oRef','oTan','oRfl','oPts','oS','oC','oTemp','oSnap'])$(i).onchange=redraw;
 /* arrastrar */
 const pos=e=>{const b=cv.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
@@ -380,7 +383,7 @@ document.querySelectorAll('[data-k]').forEach(b=>{if(b.tagName==='BUTTON')b.oncl
 function setMode(m){stop();mode=m;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
   document.querySelectorAll('[data-s]').forEach(s=>s.hidden=!s.dataset.s.includes(m));cv.style.aspectRatio=m==='o'?'10/5.2':'';
   put('ttl',{c:'Circunferencia unitaria <small>arrastra el punto</small>',o:'El giro dibuja una curva <small>pulsa «Girar» o arrastra</small>',p:'El dibujo aparece al responder'}[m]);
-  if(m==='o'&&th<0)th=nor(th);if(m==='p'&&!ex)nuevo();setA(th)}
+  if(m==='o'&&th<0)th=nor(th);if(m==='o')curvaSel(cv2);if(m==='p'&&!ex)nuevo();setA(th)}
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)};
 const hm=()=>({'#curva':'o','#practica':'p'})[location.hash]||'c';
 colors();setMode(hm());addEventListener('hashchange',()=>setMode(hm()));
