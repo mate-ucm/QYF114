@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelos trigonométricos · QYF 114</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a1e);--ink:light-dark(#10191c,#f2f6f7);--mute:light-dark(#33434a,#cfdbde);--line:light-dark(#a9b8bc,#4b5f64);--card:light-dark(#f3f7f8,#13262b);--acc:light-dark(#0f4c5c,#7fc4d3);--on-acc:light-dark(#ffffff,#0c1a1e);--brand:#e09f3e;
+--cx:light-dark(#991d49,#ff7da9);--cy:light-dark(#1d5d2a,#51cf66);--cz:light-dark(#164da7,#6ea8ff);--h:light-dark(#8f5a0a,#f0b44f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(18px,3vw,40px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:24px}
+h3{font-size:20px;margin-bottom:8px}
+.top{background:var(--acc);color:var(--on-acc);padding-bottom:20px;border-bottom:6px solid var(--brand)}
+.top p{margin:.4em 0 0;max-width:74ch;font-size:17px}
+.top b{font-weight:600}
+label{font-size:14px;color:var(--mute)}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input[type=number],input[type=text],select{min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+input[type=number]{width:5em}
+:focus-visible{outline:3px solid var(--cz);outline-offset:2px}
+button{min-height:44px;padding:8px 14px;border-radius:8px;border:1.5px solid var(--ink);background:var(--bg);cursor:pointer;font-weight:600}
+button.hot{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+button:hover{filter:brightness(.95)}
+button:disabled,input:disabled{opacity:.45;cursor:not-allowed}
+.stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:901px){.panel{position:sticky;top:12px}canvas{max-height:62vh}}
+.panel h2{margin-bottom:6px}
+.panel h2 small{font:14px "Instrument Sans",sans-serif;color:var(--mute);font-weight:400}
+canvas{display:block;width:100%;aspect-ratio:10/8.4;max-height:78vh;border-radius:10px;background:var(--card);touch-action:pan-y}
+.vbt{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.vbt button{font-weight:400;border-color:var(--line);padding:8px 12px}
+.read{margin-top:12px;font-size:17px}
+.big{font-size:26px;font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;line-height:1.2}
+.big b{color:var(--acc)}
+.read p{margin:4px 0}
+#steps{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+#steps li{padding:8px 12px;border-radius:8px;background:var(--card);color:var(--mute);border-left:5px solid var(--line);font-variant-numeric:tabular-nums}
+#steps li.on{color:var(--ink);font-weight:600}
+#steps li.ok{color:var(--ink)}
+#steps li[data-k=x].on,#steps li[data-k=x].ok{border-color:var(--cx)}
+#steps li[data-k=y].on,#steps li[data-k=y].ok{border-color:var(--cy)}
+#steps li[data-k=z].on,#steps li[data-k=z].ok{border-color:var(--cz)}
+#steps li[data-k=h].on,#steps li[data-k=h].ok{border-color:var(--h)}
+#steps li[data-k=d].on,#steps li[data-k=d].ok{border-color:var(--acc)}
+#steps li i{font-weight:400}
+.side section{border-top:1.5px solid var(--line);padding:14px 0 16px}
+.side section:first-child{border-top:0;padding-top:0}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}
+.pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px}
+@media(max-width:420px){.pts{grid-template-columns:minmax(0,1fr)}}
+.pts h4{margin:0;font-size:17px}
+.pts h4 .sw{vertical-align:-1px;margin-right:6px}
+.coord{display:grid;grid-template-columns:1.8em minmax(0,1fr) 4.6em;align-items:center;gap:8px;margin:2px 0}
+.coord span{font-weight:600;font-size:17px;font-style:italic}
+.coord input[type=number]{width:100%}
+input[type=range]{accent-color:var(--acc);width:100%;min-height:32px}
+.chk{display:flex;flex-wrap:wrap;gap:0 18px}
+.chk label{display:flex;align-items:center;gap:8px;min-height:40px;color:var(--ink);font-size:15px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--acc);margin:0}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px}
+.kx{background:var(--cx)}.ky{background:var(--cy)}.kz{background:var(--cz)}.kh{background:var(--h)}.kd{background:var(--acc)}.kp{background:var(--ink);border-radius:50%}
+.pre{display:flex;flex-wrap:wrap;gap:6px}
+.pre button{font-weight:400;font-size:14px;border-color:var(--line);padding:6px 10px}
+.note{font-size:15px;color:var(--mute);margin:6px 0 0}
+.note b{color:var(--ink)}
+#vT2{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+#cmsg{font-weight:600;color:var(--acc);min-height:1.4em;margin:6px 0 0}
+#ans{width:9em}
+.ideas{background:var(--card);margin-top:20px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px 40px;margin-top:12px}
+details{background:var(--bg);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:.6em 0 0}
+.facts{margin:10px 0 0;padding-left:1.2em}
+.facts li{margin-bottom:8px}
+.fx{font-size:22px;font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;background:var(--bg);border-radius:10px;padding:12px 16px;margin:10px 0}
+.small{font-size:14px;color:var(--mute)}
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tabs button{background:transparent;color:var(--on-acc);border-color:var(--on-acc)}
+.tabs button[aria-selected=true]{background:var(--on-acc);color:var(--acc)}
+.coord{grid-template-columns:1.8em minmax(0,1fr) 5em}
+.tb{overflow-x:auto}
+.tb table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:16px}
+.tb th,.tb td{border:1px solid var(--line);padding:5px 10px;text-align:center}
+.tb th{text-align:left;font-weight:600}
+.tb td.d{color:var(--h);font-weight:600}.tb td.s{color:var(--cx);font-weight:600}
+#ctx{padding:8px 12px;border-radius:8px;background:var(--card);border-left:5px solid var(--brand);margin:10px 0 0}
+input.a{width:6em}
+.side p.msg{font-weight:600;color:var(--acc);min-height:1.4em;margin:6px 0 0}
+.score{font-size:15px;color:var(--mute)}
+
+.kx{color:var(--cx)}.ky{color:var(--cy)}.kz{color:var(--cz)}
+#steps li.off{color:var(--line)}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.vals div{background:var(--card);border-radius:8px;padding:8px 10px;border-top:4px solid var(--line);overflow-x:auto}
+.vals .a{border-color:var(--cx)}.vals .b{border-color:var(--cy)}.vals .c{border-color:var(--cz)}
+@media(max-width:480px){.vals{grid-template-columns:minmax(0,1fr)}}
+#q{font-size:21px;margin:6px 0 10px;min-height:2.2em}
+#ans{width:9em}
+html{scrollbar-gutter:stable;overflow-anchor:none}
+#rD{min-height:2.7em;display:flex;align-items:center}
+.vals div{min-height:3.9em;display:flex;align-items:center;gap:.3em}
+#steps li{min-height:3.6em}
+.leg{font-size:15px;margin:4px 0}
+.leg i{display:inline-block;width:22px;height:5px;border-radius:3px;vertical-align:middle;margin-right:6px}
+</style>
+<script>window.MathJax={tex:{macros:{sen:'\\operatorname{sen}'},inlineMath:[['\\(','\\)']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','option','select','canvas']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Seno y coseno: el punto que gira</h1>
+<p>Un punto da vueltas en una circunferencia de radio 1. Su coordenada horizontal es el <b>coseno</b> y su coordenada vertical es el <b>seno</b>. Arrastra el punto y mira qué cambia.</p>
+<div class="tabs" role="tablist"><button role="tab" data-m="c">1. El punto que gira</button><button role="tab" data-m="o">2. La curva</button><button role="tab" data-m="p">3. Practica</button></div>
+</div></header>
+<main class="band"><div class="wrap stage">
+<div class="panel">
+  <h2 id="ttl"></h2>
+  <canvas id="cv" role="img" aria-label="Circunferencia unitaria con el punto P"></canvas>
+  <div class="read" data-s="co">
+    <div class="big" id="rD"></div>
+    <div class="vals"><div class="a" id="vC"></div><div class="b" id="vS"></div><div class="c" id="vT"></div></div>
+  </div>
+  <div class="read" data-s="c"><ol id="steps"></ol></div>
+</div>
+<div class="side">
+  <section data-s="co">
+    <h3>El ángulo</h3>
+    <div class="coord"><span>\(\theta\)</span><input type="range" id="sA" min="-360" max="720" step="1" aria-label="ángulo en grados"><input type="number" id="nA" min="-360" max="720" step="1" aria-label="ángulo en grados"></div>
+    <p class="note">El número está en grados. También puedes arrastrar el punto.</p>
+    <div class="chk"><label><input type="checkbox" id="oSnap" checked> Saltar a los ángulos notables</label></div>
+    <p class="note">Ángulos notables:</p><div class="pre" id="pre"></div>
+    <div class="row"><button id="gira" class="hot">Girar</button><button id="cero">Volver a 0</button></div>
+    <div class="row"><label for="vel">Velocidad</label><input type="range" id="vel" min="1" max="8" step="1" value="3" style="width:130px"></div>
+  </section>
+  <section data-s="c">
+    <h3>Encontrar el valor exacto</h3>
+    <p class="note">Oculta los pasos, trata de decirlos tú y avanza de a uno.</p>
+    <div class="row"><button id="hide">Ocultar los pasos</button><button id="next">Paso siguiente</button><button id="full">Ver todo</button></div>
+  </section>
+  <section data-s="c">
+    <h3>Mostrar</h3>
+    <div class="chk">
+      <label><input type="checkbox" id="oSeg" checked> Seno y coseno</label>
+      <label><input type="checkbox" id="oRef" checked> Ángulo de referencia</label>
+      <label><input type="checkbox" id="oTan"> Tangente</label>
+      <label><input type="checkbox" id="oRfl"> Reflejos en los ejes</label>
+      <label><input type="checkbox" id="oPts" checked> Puntos notables</label>
+    </div>
+    <p class="leg"><i style="background:var(--cx)"></i>coseno (horizontal) &emsp; <i style="background:var(--cy)"></i>seno (vertical)</p>
+  </section>
+  <section data-s="o">
+    <h3>Mostrar</h3>
+    <div class="chk">
+      <label><input type="checkbox" id="oS" checked> Curva del seno</label>
+      <label><input type="checkbox" id="oC"> Curva del coseno</label>
+    </div>
+    <p class="note">La barra del círculo y la barra de la curva miden siempre lo mismo.</p>
+  </section>
+  <section data-s="o">
+    <h3>🌡️ La temperatura del cuerpo</h3>
+    <p class="note">En el modelo de la sesión, una vuelta completa son 24 horas.</p>
+    <div class="chk"><label><input type="checkbox" id="oTemp"> Leer la curva como temperatura</label></div>
+    <p id="temp" class="msg"></p>
+  </section>
+  <section data-s="p">
+    <h3>Ejercicio <span id="num"></span></h3>
+    <p id="q"></p>
+    <div class="row"><input type="text" id="ans" autocomplete="off" aria-label="Tu respuesta"><button data-k="√">√</button><button data-k="π">π</button><button data-k="/">/</button><button data-k="no existe">no existe</button></div>
+    <div class="row"><button id="chk" class="hot">Comprobar</button><button id="show">Ver respuesta</button><button id="nuevo">Otro ejercicio</button></div>
+    <p id="cmsg" class="msg" role="status"></p>
+    <p class="score" id="score"></p>
+    <p class="note">Escribe, por ejemplo: <b>5π/6</b>, <b>-√3/2</b>, <b>3/5</b> o <b>150</b>.</p>
+  </section>
+  <section data-s="p">
+    <h3>Tipo de ejercicio</h3>
+    <div class="chk">
+      <label><input type="checkbox" class="ty" value="conv" checked> Grados y radianes</label>
+      <label><input type="checkbox" class="ty" value="val" checked> Valor exacto</label>
+      <label><input type="checkbox" class="ty" value="pit" checked> Identidad y signo</label>
+    </div>
+  </section>
+</div>
+</div></main>
+<section class="band ideas"><div class="wrap">
+<h2>Para recordar</h2>
+<div class="cols">
+ <div><div class="fx">\(P(\theta)=(\cos\theta,\ \sen\theta)\)</div><ul class="facts">
+  <li>\(180^\circ=\pi\) radianes.</li>
+  <li>El <b>ángulo de referencia</b> \(\alpha\) se mide hasta el eje \(x\). Da el número.</li>
+  <li>El <b>cuadrante</b> da el signo: el coseno es positivo a la derecha y el seno es positivo arriba.</li>
+  <li>Error frecuente: medir la referencia hasta el eje \(y\).</li></ul></div>
+ <div><div class="fx">\(\sen^2\theta+\cos^2\theta=1\)</div><ul class="facts">
+  <li>\(\sen\theta\) y \(\cos\theta\) van siempre de \(-1\) a \(1\).</li>
+  <li>Se <b>repiten</b> cada \(2\pi\), porque una vuelta completa lleva al mismo punto.</li>
+  <li>\(\tan\theta=\dfrac{\sen\theta}{\cos\theta}\). No existe cuando \(\cos\theta=0\).</li>
+  <li>Error frecuente: olvidar el signo al usar la identidad.</li></ul></div>
+</div>
+<h2 style="margin-top:28px">Preguntas para la clase</h2>
+<div class="cols"><div>
+ <details><summary>1. Pestaña 1. Compara \(30^\circ\) y \(150^\circ\). ¿Qué tienen igual y qué cambió?</summary><p>La altura es la misma: \(\sen30^\circ=\sen150^\circ=\frac12\). El coseno cambió de signo, porque el punto pasó a la izquierda.</p></details>
+ <details><summary>2. Pestaña 1. ¿En qué ángulos el seno y el coseno son iguales?</summary><p>En \(45^\circ\) y \(225^\circ\) (y al sumar vueltas completas): el punto está sobre la recta \(y=x\).</p></details>
+ <details><summary>3. Pestaña 1. Activa la tangente y acércate a \(90^\circ\). ¿Qué pasa?</summary><p>Crece sin límite, porque el coseno se acerca a \(0\). En \(90^\circ\) no existe.</p></details>
+ <details><summary>4. Pestaña 1. Lleva el ángulo a \(390^\circ\). ¿Por qué da lo mismo que \(30^\circ\)?</summary><p>\(390^\circ=360^\circ+30^\circ\): una vuelta completa y \(30^\circ\) más. El punto es el mismo.</p></details></div><div>
+ <details><summary>5. Pestaña 1. ¿Qué diferencia hay entre \(60^\circ\) y \(-60^\circ\)?</summary><p>El punto se refleja en el eje \(x\): el coseno es igual y el seno cambia de signo.</p></details>
+ <details><summary>6. Pestaña 2. ¿Dónde sube más rápido la curva del seno?</summary><p>Cuando pasa por \(0\) subiendo: en \(0\), \(2\pi\), etc. Ahí el punto se mueve casi vertical.</p></details>
+ <details><summary>7. Pestaña 2. Muestra las dos curvas. ¿En qué se parecen?</summary><p>Tienen la misma forma. La del coseno está adelantada \(\frac{\pi}{2}\): parte en su máximo.</p></details>
+ <details><summary>8. Pestaña 2. Lee la curva como temperatura. ¿A qué hora es máxima y por qué se repite cada día?</summary><p>Es máxima a las 16 h, con \(37{,}2\) °C. En 24 horas el ángulo aumenta \(2\pi\), una vuelta completa.</p></details></div></div>
+<p class="small" style="margin-top:14px">Elaborado con asistencia de Claude (Anthropic).</p>
+</div></section>
+<script>
+{
+const $=id=>document.getElementById(id);
+const T=s=>`<span data-t="${s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}"></span>`;
+let mj=false;
+function put(id,h){const el=$(id),key=h+mj;if(el._h===key)return;el._h=key;el.innerHTML=h;let any=false;
+  el.querySelectorAll('[data-t]').forEach(s=>{if(mj){s.replaceChildren(MathJax.tex2chtml(s.dataset.t,{display:false}));any=true}else s.textContent=s.dataset.t});
+  if(any){MathJax.startup.document.clear();MathJax.startup.document.updateDocument()}}
+const on=id=>$(id).checked,D2R=Math.PI/180;
+const F=(v,n=2)=>{let w=+v.toFixed(n);if(Object.is(w,-0))w=0;return String(w).replace('.','{,}')};
+const fm=(v,n=2)=>F(v,n).replace('{,}',',').replace('-','−');
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function rad(d){const g=gcd(d,180)||1,n=d/g,m=180/g;if(!n)return '0';const a=Math.abs(n),s=n<0?'-':'',N=(a===1?'':a)+'\\pi';return m===1?s+N:`${s}\\dfrac{${N}}{${m}}`}
+const radC=d=>{const g=gcd(d,180)||1,n=d/g,m=180/g;return !n?'0':(n<0?'−':'')+(Math.abs(n)===1?'':Math.abs(n))+'π'+(m===1?'':'/'+m)};
+const nor=d=>((d%360)+360)%360;
+const quad=d=>{d=nor(d);return d%90===0?0:Math.floor(d/90)+1};
+const ref=d=>{d=nor(d);const q=quad(d);return q===1?d:q===2?180-d:q===3?d-180:q===4?360-d:0};
+const RO=['','I','II','III','IV'],NOT=[0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330];
+const TB={s:{0:'0',30:'\\dfrac12',45:'\\dfrac{\\sqrt2}{2}',60:'\\dfrac{\\sqrt3}{2}',90:'1'},t:{0:'0',30:'\\dfrac{\\sqrt3}{3}',45:'1',60:'\\sqrt3'}};
+const isN=d=>nor(d)%30===0||nor(d)%45===0;
+const num=(k,d)=>k==='s'?Math.sin(d*D2R):k==='c'?Math.cos(d*D2R):Math.tan(d*D2R);
+function exact(k,d){ // LaTeX del valor exacto, o null
+  if(!isN(d))return null;const n=nor(d);let a=n%180;if(a>90)a=180-a;
+  if(k==='t'&&a===90)return 'no existe';
+  const v=num(k,d),t=k==='s'?TB.s[a]:k==='c'?TB.s[90-a]:TB.t[a];return (Math.abs(v)>1e-9&&v<0?'-':'')+t}
+const show=(k,d)=>{const e=exact(k,d);return e==='no existe'?'\\text{no existe}':e!==null?'='+e:'\\approx '+F(num(k,d),3)};
+/* colores */
+let K={};function colors(){for(const k of ['ink','mute','line','card','bg','cx','cy','cz','acc','h']){const s=document.createElement('span');s.style.color=`var(--${k})`;document.body.append(s);K[k]=getComputedStyle(s).color;s.remove()}}
+const A=(c,al)=>{const m=c.match(/[\d.]+/g);return `rgba(${m[0]},${m[1]},${m[2]},${al})`};
+/* estado */
+let mode='c',th=30,vis=4,spin=false,last=0,drag=false,ex=null,sc=[0,0],nq=0;
+/* lienzo */
+const cv=$('cv'),g=cv.getContext('2d');let W,H,cx,cy,R;
+const px=x=>cx+x*R,py=y=>cy-y*R;
+function line(x1,y1,x2,y2,c,w=2,da){g.strokeStyle=c;g.lineWidth=w;g.setLineDash(da||[]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([])}
+function dot(x,y,r,f,s){g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=f;g.fill();if(s){g.strokeStyle=s;g.lineWidth=2;g.stroke()}}
+function txt(x,y,s,c,al='left',f='600 15px "Instrument Sans",sans-serif'){g.font=f;const w=g.measureText(s).width;let a=al==='center'?x-w/2:al==='right'?x-w:x;a=Math.min(Math.max(a,4),W-w-4);y=Math.min(Math.max(y,15),H-5);g.fillStyle=A(K.card,.85);g.fillRect(a-2,y-14,w+4,19);g.fillStyle=c;g.fillText(s,a,y)}
+function head(x,y,a,c){g.fillStyle=c;g.beginPath();g.moveTo(x,y);for(const s of [-.4,.4])g.lineTo(x-11*Math.cos(a+s),y-11*Math.sin(a+s));g.fill()}
+function arc(r,a,b,c,w){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.arc(cx,cy,r,-a*D2R,-b*D2R,b>a);g.stroke()}
+function base(l=1.3){
+  line(px(-l),cy,px(l),cy,K.ink,1.5);head(px(l),cy,0,K.ink);line(cx,py(-l),cx,py(l),K.ink,1.5);head(cx,py(l),-Math.PI/2,K.ink);
+  g.strokeStyle=K.acc;g.lineWidth=2.5;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke()}
+function circulo(d,o){
+  const n=nor(d),x=Math.cos(d*D2R),y=Math.sin(d*D2R),X=px(x),Y=py(y),q=quad(d),al=ref(d);
+  if(o.pts)for(const a of NOT)dot(px(Math.cos(a*D2R)),py(Math.sin(a*D2R)),3.5,A(K.ink,.55));
+  if(o.rfl){const P=[[x,y],[-x,y],[-x,-y],[x,-y]];g.setLineDash([5,5]);g.strokeStyle=A(K.ink,.6);g.lineWidth=1.4;g.beginPath();P.forEach((p,i)=>i?g.lineTo(px(p[0]),py(p[1])):g.moveTo(px(p[0]),py(p[1])));g.closePath();g.stroke();g.setLineDash([]);P.slice(1).forEach(p=>dot(px(p[0]),py(p[1]),6,K.bg,K.acc))}
+  if(o.ref&&q){const [a,b]=[[0,n],[n,180],[180,n],[n,360]][q-1];g.fillStyle=A(K.cz,.18);g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,R*.42,-a*D2R,-b*D2R,true);g.fill();arc(R*.42,a,b,K.cz,2.5);const m=(a+b)/2*D2R;{const k=q===1||al<25?.5:.3;txt(px(k*Math.cos(m)),py(k*Math.sin(m))+5,'α',K.cz,'center','italic 700 18px "Instrument Sans",sans-serif')}}
+  // giro
+  const tot=d;g.strokeStyle=K.h;g.lineWidth=2.5;g.beginPath();const st=Math.max(2,Math.ceil(Math.abs(tot)/3));for(let i=0;i<=st;i++){const a=tot*i/st,r=R*(.18+.04*Math.abs(a)/360);const u=cx+r*Math.cos(a*D2R),v=cy-r*Math.sin(a*D2R);i?g.lineTo(u,v):g.moveTo(u,v)}g.stroke();
+  if(Math.abs(tot)>12){const r=R*(.18+.04*Math.abs(tot)/360);head(cx+r*x,cy-r*y,-d*D2R-(d>0?1:-1)*Math.PI/2,K.h)}
+  if(Math.abs(tot)>8){let m=Math.abs(tot)>=360?(tot>0?110:-110):tot/2;const e=nor(m)%90;if(Math.abs(tot)>=60&&(e<14||e>76))m+=(e<14?14-e:76-e);txt(px(.31*Math.cos(m*D2R)),py(.31*Math.sin(m*D2R))+6,'θ',K.h,'center','italic 700 19px "Instrument Sans",sans-serif')}
+  if(o.tan&&q||o.tan&&n%180===0){const t=y/x;line(px(1),py(-1.3),px(1),py(1.3),A(K.cz,.5),1.2,[4,4]);const ty=Math.max(-1.35,Math.min(1.35,t));line(cx,cy,px(ty/t||1),py(ty),A(K.ink,.4),1.4,[5,4]);line(px(1),cy,px(1),py(ty),K.cz,5);txt(px(1)+8,py(ty/2)+5,'tan',K.cz)}
+  if(o.seg){line(cx,cy,X,cy,K.cx,5);line(X,cy,X,Y,K.cy,5);if(q){const s=9*-Math.sign(x),u=9*Math.sign(y);g.strokeStyle=K.ink;g.lineWidth=1.2;g.strokeRect(X,cy,s,-u)}}
+  line(cx,cy,X,Y,K.ink,2.5);dot(X,Y,10,K.acc,K.bg)}
+function draw(){
+  const dpr=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;if(!W)return;const w=Math.round(W*dpr),h=Math.round(H*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  if(mode==='o')return curva();
+  cx=W/2;cy=H/2;R=Math.min(W,H)*.355;base();
+  g.font='600 14px "Instrument Sans",sans-serif';g.fillStyle=K.mute;
+  if(mode==='c'){[['I',.93,.93],['II',-1.0,.93],['III',-1.0,-1.0],['IV',.93,-1.0]].forEach(q=>g.fillText(q[0],px(q[1]),py(q[2])));
+    circulo(th,{pts:on('oPts'),seg:on('oSeg'),ref:on('oRef')&&vis>1,tan:on('oTan'),rfl:on('oRfl')});
+    if(on('oSeg')){const x=Math.cos(th*D2R),y=Math.sin(th*D2R);if(Math.abs(x)>.15)txt(px(x/2),cy+(y>=0?20:-10),'cos θ',K.cx,'center');if(Math.abs(y)>.12){const L=x>=0&&!on('oTan');txt(px(x)+(L?10:-10),py(y/2)+(L||x<0?5:-6),'sen θ',K.cy,L?'left':'right')}}
+    const x=Math.cos(th*D2R),y=Math.sin(th*D2R);txt(px(1.13*x),py(1.15*y)+5,'P',K.acc,'center','700 17px "Instrument Sans",sans-serif')}
+  else if(ex){if(ex.done||ex.draw){circulo(ex.d,{pts:1,seg:ex.done,ref:ex.done});}}
+}
+function curva(){
+  const ang=720,ml=W<520?.17:.18;R=Math.min(W*ml-14,H*.33);cx=R+16;cy=H*.5;
+  line(cx-R-10,cy,cx+R+6,cy,K.line,1.4);line(cx,cy-R-10,cx,cy+R+10,K.line,1.4);g.strokeStyle=K.acc;g.lineWidth=2.5;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();
+  const x0=cx+R+(W<520?26:44),x1=W-16,U=a=>x0+a/ang*(x1-x0);const a=Math.max(0,Math.min(ang,th));
+  for(let k=0;k<=8;k++){line(U(k*90),cy-R-6,U(k*90),cy+R+6,A(K.line,.5),1)}
+  for(const v of [-1,1]){line(x0,cy-v*R,x1,cy-v*R,A(K.line,.5),1)}
+  line(x0-6,cy,x1+4,cy,K.ink,1.6);head(x1+8,cy,0,K.ink);line(x0,cy+R+16,x0,cy-R-18,K.ink,1.6);head(x0,cy-R-22,-Math.PI/2,K.ink);
+  const tm=on('oTemp');g.font='13px "Instrument Sans",sans-serif';g.fillStyle=K.mute;g.textAlign='right';
+  g.fillText(tm?'37,2':'1',x0-7,cy-R+5);g.fillText(tm?'36,4':'−1',x0-7,cy+R+5);if(tm)g.fillText('36,8',x0-7,cy+14);g.textAlign='center';
+  for(let k=1;k<=8;k+=W<520?2:1)g.fillText(tm?String(10+k*6):radC(k*90),U(k*90)-(k===8?6:0),cy+(tm?R+24:18));if(tm)g.fillText('hora t',(x0+x1)/2,cy+R+42);g.textAlign='left';
+  const pl=(fn,c,b,w)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();for(let i=0;i<=b;i+=2){const Y=cy-R*fn(i*D2R);i?g.lineTo(U(i),Y):g.moveTo(U(i),Y)}g.lineTo(U(b),cy-R*fn(b*D2R));g.stroke()};
+  const x=Math.cos(th*D2R),y=Math.sin(th*D2R);
+  if(on('oC')&&!tm){pl(Math.cos,A(K.cx,.28),ang,1.6);pl(Math.cos,K.cx,a,3.5);line(cx,cy,px(x),cy,K.cx,5);line(U(a),cy,U(a),cy-R*x,K.cx,4);dot(U(a),cy-R*x,6,K.cx,K.bg)}
+  if(on('oS')||tm){pl(Math.sin,A(K.cy,.28),ang,1.6);pl(Math.sin,K.cy,a,3.5);line(px(x),cy,px(x),py(y),K.cy,5);line(px(x),py(y),U(a),py(y),A(K.cy,.7),1.4,[5,5]);line(U(a),cy,U(a),py(y),K.cy,4);dot(U(a),py(y),6,K.cy,K.bg)}
+  {const n=nor(th)||(th?360:0);if(n>8){arc(R*.26,0,n,K.h,2.2);const m=n/2;txt(px(.46*Math.cos(m*D2R)),py(.46*Math.sin(m*D2R))+6,'θ',K.h,'center','italic 700 17px "Instrument Sans",sans-serif')}
+    if(a>8){line(x0,cy,U(a),cy,K.h,4);txt(U(a),cy+(y>=0?36:-10),'θ',K.h,'center','italic 700 17px "Instrument Sans",sans-serif')}}
+  line(cx,cy,px(x),py(y),K.ink,2.2);dot(px(x),py(y),9,K.acc,K.bg)}
+/* lecturas */
+function readout(){
+  if(mode==='p')return;
+  if(spin){const d=Math.round(th);$('sA').value=d;$('nA').value=d;
+    plain('rD',`θ = ${d}° ≈ ${fm(d*D2R)} rad`);plain('vC','cos θ ≈ '+fm(num('c',th)));plain('vS','sen θ ≈ '+fm(num('s',th)));plain('vT',Math.abs(num('c',th))<.02?'tan θ: crece sin límite':'tan θ ≈ '+fm(num('t',th)));
+    if(mode==='o'&&on('oTemp')){const t=10+th/15;plain('temp',`t = ${fm(t,1)} h: T = ${fm(36.8+.4*Math.sin(th*D2R),1)} °C`)}return}
+  const v=T(`${nor(th)!==th&&mode==='c'?'':''}\\theta=${th}^\\circ=${rad(th)}`);
+  const ok=mode==='o'||vis>3;
+  put('rD',v);
+  put('vC',T('\\cos\\theta')+' '+(ok?T(show('c',th)):'<b>?</b>'));put('vS',T('\\sen\\theta')+' '+(ok?T(show('s',th)):'<b>?</b>'));put('vT',T('\\tan\\theta')+' '+(ok?(exact('t',th)==='no existe'?'no existe':T(show('t',th))):'<b>?</b>'));
+  if(mode==='c'){const n=nor(th),q=quad(th),al=ref(th),k=Math.floor(th/360);
+    const v0=n!==th?`${T(`${th}^\\circ=${k===1?'':k===-1?'-':k+'\\cdot'}360^\\circ+${n}^\\circ`)}: es el mismo punto que ${T(n+'^\\circ')}. `:'';
+    const L=q?[`Paso 1. ${v0}Cuadrante: <b>${RO[q]}</b>.`,
+      `Paso 2. Ángulo de referencia: ${T(q===1?`\\alpha=${rad(n)}`:q===2?`\\alpha=\\pi-${rad(n)}=${rad(al)}`:q===3?`\\alpha=${rad(n)}-\\pi=${rad(al)}`:`\\alpha=2\\pi-${rad(n)}=${rad(al)}`)}, es decir, ${T(al+'^\\circ')}.`,
+      `Paso 3. Números: ${T('\\cos\\alpha'+show('c',al))} y ${T('\\sen\\alpha'+show('s',al))}.`,
+      `Paso 4. Signos en ${RO[q]}: coseno ${q===1||q===4?'positivo':'negativo'} y seno ${q<3?'positivo':'negativo'}. Entonces ${T('\\cos\\theta'+show('c',th))} y ${T('\\sen\\theta'+show('s',th))}.`]
+     :[`Paso 1. ${v0}El punto está sobre un <b>eje</b>.`,`Paso 2. No hace falta el ángulo de referencia: se leen las coordenadas.`,`Paso 3. ${T(`P(\\theta)=(${Math.round(Math.cos(th*D2R))||0},\\ ${Math.round(Math.sin(th*D2R))||0})`)}.`,`Paso 4. ${T('\\cos\\theta'+show('c',th))} y ${T('\\sen\\theta'+show('s',th))}.`];
+    const cl=['h','z','d','y'];put('steps',L.map((s,i)=>`<li data-k="${cl[i]}" class="${vis>i?'ok':''}">${vis>i?s:`Paso ${i+1}.`}</li>`).join(''))}
+  if(mode==='o'){const t=10+th/15,h=((t%24)+24)%24;put('temp',!on('oTemp')?'':`${T('t='+F(t)+'\\text{ h}')} (las ${fm(h,1)} h del día): ${T('T='+F(36.8+.4*Math.sin(th*D2R))+'\\ ^\\circ\\text{C}')}`)}}
+const plain=(id,s)=>{const e=$(id);e._h=null;e.textContent=s};
+let qd=false;function redraw(){if(qd)return;qd=true;requestAnimationFrame(()=>{qd=false;draw();readout()})}
+function setA(d,keep){th=Math.max(-360,Math.min(720,Math.round(d)));if(mode==='o')th=Math.max(0,th);$('sA').value=th;$('nA').value=th;redraw()}
+const snap=d=>{if(!on('oSnap'))return d;const n=nor(d);for(const a of [...NOT,360])if(Math.abs(n-a)<=4)return d-n+a;return d};
+$('sA').oninput=e=>{stop();setA(snap(+e.target.value))};$('nA').onchange=e=>{stop();const v=parseFloat(e.target.value);setA(isNaN(v)?th:v)};
+$('pre').innerHTML=NOT.map(a=>`<button type="button" data-a="${a}">${a}°</button>`).join('');
+$('pre').onclick=e=>{const a=e.target.dataset.a;if(a!==undefined){stop();setA(+a)}};
+$('cero').onclick=()=>{stop();setA(0)};
+const LK=['rD','vC','vS','vT','steps','temp'];
+function lock(x){for(const i of LK){const e=$(i);e.style.height=x?e.offsetHeight+'px':'';e.style.overflow=x?'hidden':''}$('steps').style.visibility=x?'hidden':''}
+function stop(){if(!spin)return;spin=false;lock(false);$('gira').textContent='Girar';setA(snap(Math.round(th)))}
+let fth=0;function tick(t){if(!spin)return;fth+=Math.min(t-last,100)/1000*(12+14*$('vel').value);last=t;if(fth>=720){if(mode==='o'){th=720;stop();return}fth-=720}
+  th=fth;draw();readout();if(spin)requestAnimationFrame(tick)}
+$('gira').onclick=()=>{if(spin){stop();return}lock(true);spin=true;$('gira').textContent='Detener';fth=th>=720?0:th;last=performance.now();requestAnimationFrame(tick)};
+$('hide').onclick=()=>{vis=0;redraw()};$('next').onclick=()=>{vis=vis>=4?1:vis+1;redraw()};$('full').onclick=()=>{vis=4;redraw()};
+for(const i of ['oSeg','oRef','oTan','oRfl','oPts','oS','oC','oTemp','oSnap'])$(i).onchange=redraw;
+/* arrastrar */
+const pos=e=>{const b=cv.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
+const hit=e=>{if(mode==='p')return false;const [x,y]=pos(e);return Math.hypot(px(Math.cos(th*D2R))-x,py(Math.sin(th*D2R))-y)<30};
+cv.addEventListener('touchstart',e=>{if(hit(e.touches[0]))e.preventDefault()},{passive:false});
+cv.addEventListener('pointerdown',e=>{drag=hit(e);if(drag){stop();cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'}});
+cv.addEventListener('pointermove',e=>{if(!drag){cv.style.cursor=hit(e)?'grab':'';return}const [x,y]=pos(e);let a=Math.atan2(cy-y,x-cx)/D2R,d=a-nor(th);d=((d+540)%360)-180;let n=th+d;if(n>720)n-=360;if(n<-360)n+=360;if(mode==='o'&&n<0)n=0;
+  setA(snap(Math.round(n)))});
+const up=()=>{drag=false;cv.style.cursor=''};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+/* práctica */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const NM={s:'sen',c:'cos',t:'tan'},TX={s:'\\sen',c:'\\cos',t:'\\tan'};
+function parse(s){s=s.trim().toLowerCase().replace(/−/g,'-').replace(/,/g,'.').replace(/\s+/g,' ');if(/no\s*ex|no def/.test(s))return 'no';s=s.replace(/pi/g,'π').replace(/ra[ií]z|sqrt/g,'√').replace(/[\s()*·°]/g,'');
+  const m=s.match(/^([+-]?)(\d*\.?\d*)(?:√(\d+))?(π?)(?:√(\d+))?(?:\/(-?)(\d*\.?\d*)(?:√(\d+))?)?$/);if(!m||!/[\dπ]/.test(s))return NaN;
+  const a=(m[2]?+m[2]:1)*(m[3]?Math.sqrt(m[3]):1)*(m[4]?Math.PI:1)*(m[5]?Math.sqrt(m[5]):1),b=(m[7]?+m[7]:1)*(m[8]?Math.sqrt(m[8]):1);return (m[1]==='-'?-1:1)*(m[6]?-1:1)*a/b}
+function nuevo(){const ty=[...document.querySelectorAll('.ty:checked')].map(x=>x.value);const k=pick(ty.length?ty:['val']);nq++;const old=ex&&ex.q;
+  do{if(k==='conv'){const d=pick([30,45,60,120,135,150,210,225,240,270,300,315,330,75,105,20,40,36]);
+      ex=Math.random()<.5?{k:'gr',d,q:`Convierte ${T(d+'^\\circ')} a radianes.`,v:d*D2R,r:rad(d)}:{k:'rg',d,q:`Convierte ${T(rad(d))} a grados.`,v:d,r:d+'^\\circ'}}
+    else if(k==='val'){const f=pick(['s','c','s','c','t']),d=pick([...NOT.slice(1),390,405,-30,-45,-60]);const e=exact(f,d);
+      ex={k:'val',f,d,draw:0,q:`Encuentra el valor exacto de ${T(TX[f]+(d<0?`\\left(${rad(d)}\\right)`:rad(d)))}.`,v:e==='no existe'?'no':num(f,d),r:e==='no existe'?'\\text{no existe}':e}}
+    else{const [a,b,c]=pick([[3,4,5],[4,3,5],[5,12,13],[12,5,13],[8,15,17],[15,8,17],[7,24,25],[24,7,25]]),q=pick([2,3,4,1]),sy=q<3?1:-1,sx=q===1||q===4?1:-1,g1=pick(['s','c']),w=pick(g1==='s'?['c','t']:['s','t']);
+      const val={s:[sy*a,c],c:[sx*b,c],t:[sy*sx*a,b]},fr=p=>`${p[0]<0?'-':''}\\dfrac{${Math.abs(p[0])}}{${p[1]}}`;
+      ex={k:'pit',d:Math.atan2(sy*a,sx*b)/D2R,q:`Si ${T(TX[g1]+'\\theta='+fr(val[g1]))} y ${T('\\theta')} está en el cuadrante ${RO[q]}, encuentra ${T(TX[w]+'\\theta')}.`,v:val[w][0]/val[w][1],r:fr(val[w]),q4:q};ex.d=nor(ex.d)}}while(ex.q===old);
+  ex.tr=0;$('ans').value='';put('q',ex.q);put('num',String(nq));put('cmsg','');$('chk').disabled=$('show').disabled=false;redraw()}
+function fin(ok){ex.done=true;$('chk').disabled=$('show').disabled=true;if(ok!==null){sc[1]++;if(ok)sc[0]++}
+  put('score',`Correctos al primer intento: ${sc[0]} de ${sc[1]}`);redraw()}
+$('chk').onclick=()=>{const u=parse($('ans').value);if(u!=='no'&&isNaN(u)){put('cmsg','No entendí la respuesta. Escribe, por ejemplo, -√3/2 o 5π/6.');return}
+  const eq=(a,b)=>a!=='no'&&b!=='no'&&Math.abs(a-b)<.004;
+  if(u===ex.v||eq(u,ex.v)){put('cmsg',`¡Correcto! ${T(ex.r)}. Mira el dibujo.`);fin(ex.tr===0);return}
+  ex.tr++;let s;
+  if(ex.k==='gr')s=eq(u,ex.d)?`Ese es el mismo número en grados. Multiplica por ${T('\\frac{\\pi}{180}')}.`:eq(u,ex.d/180)?`Falta el ${T('\\pi')}.`:`Revisa: ${T(`${ex.d}\\cdot\\frac{\\pi}{180}`)}. Simplifica la fracción.`;
+  else if(ex.k==='rg')s=`Cambia ${T('\\pi')} por ${T('180^\\circ')} y calcula.`;
+  else if(ex.k==='val'){const w=num(ex.f,ex.d),o=ex.f==='s'?num('c',ex.d):num('s',ex.d);
+    s=ex.v==='no'?'Mira el coseno de ese ángulo. ¿Se puede dividir?':u==='no'?'Sí existe. ¿Cuánto vale el coseno?':Math.abs(w)>1e-9&&eq(u,-w)?`El número está bien. Revisa el <b>signo</b>: ¿en qué cuadrante está?`:ex.f!=='t'&&Math.abs(Math.abs(u)-Math.abs(o))<.004?`Parece que cambiaste seno por coseno. El coseno es la coordenada ${T('x')}.`:`Busca primero el cuadrante y después el ángulo de referencia, hasta el eje ${T('x')}.`}
+  else s=eq(u,-ex.v)?`El número está bien. Revisa el <b>signo</b> en el cuadrante ${RO[ex.q4]}.`:`Usa ${T('\\sen^2\\theta+\\cos^2\\theta=1')}, o dibuja un triángulo rectángulo.`;
+  put('cmsg',s)};
+$('show').onclick=()=>{put('cmsg',`La respuesta es ${T(ex.r)}. Mira el dibujo y explica por qué.`);fin(false)};
+$('nuevo').onclick=nuevo;$('ans').onkeydown=e=>{if(e.key==='Enter')(ex.done?nuevo():$('chk').click())};
+document.querySelectorAll('[data-k]').forEach(b=>{if(b.tagName==='BUTTON')b.onclick=()=>{const a=$('ans');if(b.dataset.k==='no existe')a.value='no existe';else{const p=a.selectionStart??a.value.length;a.value=a.value.slice(0,p)+b.dataset.k+a.value.slice(p);a.selectionStart=a.selectionEnd=p+1}a.focus()}});
+/* modos */
+function setMode(m){stop();mode=m;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
+  document.querySelectorAll('[data-s]').forEach(s=>s.hidden=!s.dataset.s.includes(m));cv.style.aspectRatio=m==='o'?'10/5.2':'';
+  put('ttl',{c:'Circunferencia unitaria <small>arrastra el punto</small>',o:'El giro dibuja una curva <small>pulsa «Girar» o arrastra</small>',p:'El dibujo aparece al responder'}[m]);
+  if(m==='o'&&th<0)th=nor(th);if(m==='p'&&!ex)nuevo();setA(th)}
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)};
+const hm=()=>({'#curva':'o','#practica':'p'})[location.hash]||'c';
+colors();setMode(hm());addEventListener('hashchange',()=>setMode(hm()));
+const themed=()=>{colors();redraw()};matchMedia('(prefers-color-scheme: dark)').addEventListener('change',themed);
+new MutationObserver(themed).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+new ResizeObserver(redraw).observe(cv);document.fonts&&document.fonts.ready.then(redraw);
+addEventListener('load',()=>{const M=window.MathJax;if(M&&M.startup&&M.startup.promise)M.startup.promise.then(()=>{mj=true;setMode(mode);if(ex){put('q',ex.q)}})});
+window.__ex=()=>ex;
+}
+</script>
+</body></html>
