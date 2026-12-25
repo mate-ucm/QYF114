@@ -38,35 +38,59 @@
   },
   "general": [
     {
+      "tipo": "programa",
+      "titulo": "Programa (oficial)",
+      "archivo": "General/QYF114_programa_oficial.pdf",
+      "col": 1
+    },
+    {
+      "tipo": "plan",
+      "titulo": "Planificación desarrollo (oficial 2026)",
+      "archivo": "General/QYF114_planificacion_oficial_2026.pdf",
+      "col": 1
+    },
+    {
       "tipo": "apunte",
-      "titulo": "Programa y sistema de evaluación (resumen)",
-      "archivo": "General/QYF114_S00_programa_evaluacion.pdf"
+      "titulo": "Programación y evaluación",
+      "archivo": "General/QYF114_S00_programa_evaluacion.pdf",
+      "col": 1
+    },
+    {
+      "tipo": "bibliografia",
+      "titulo": "Bibliografía",
+      "archivo": "General/QYF114_bibliografia.pdf",
+      "col": 1
+    },
+    {
+      "tipo": "plan",
+      "titulo": "Plan clase a clase",
+      "archivo": "General/QYF114_plan_clase_a_clase.pdf",
+      "col": 1
     },
     {
       "tipo": "esquema",
       "titulo": "¿Cómo se organiza cada sesión?",
-      "archivo": "General/esquema_sesion_QYF114.pdf"
+      "archivo": "General/esquema_sesion_QYF114.pdf",
+      "col": 2
+    },
+    {
+      "tipo": "guia",
+      "titulo": "Preguntas de verdadero o falso: cómo responderlas",
+      "archivo": "General/QYF114_verdadero_falso.pdf",
+      "col": 2
+    },
+    {
+      "tipo": "guia",
+      "titulo": "Los 7 pecados capitales",
+      "archivo": "General/QYF114_7_pecados_capitales.html",
+      "imprimible": "General/QYF114_LPC_7_pecados.pdf",
+      "col": 2
     },
     {
       "tipo": "glosario",
-      "titulo": "Glosario de Química y Farmacia (consulta)",
-      "archivo": "General/QYF114_Glosario_QyF.html"
-    },
-    {
-      "tipo": "bibliografia",
-      "titulo": "Bibliografía básica y complementaria",
-      "archivo": "General/QYF114_bibliografia.pdf"
-    },
-    {
-      "tipo": "guia",
-      "titulo": "Preguntas de verdadero o falso: cómo responderlas y justificarlas",
-      "archivo": "General/QYF114_verdadero_falso.pdf"
-    },
-    {
-      "tipo": "guia",
-      "titulo": "Los 7 pecados capitales del álgebra (y cómo se evalúan)",
-      "archivo": "General/QYF114_7_pecados_capitales.html",
-      "imprimible": "General/QYF114_LPC_7_pecados.pdf"
+      "titulo": "Glosario de Química y Farmacia",
+      "archivo": "General/QYF114_Glosario_QyF.html",
+      "col": 2
     }
   ],
   "unidades": [
@@ -92,7 +116,7 @@
             },
             {
               "tipo": "apunte",
-              "titulo": "Programa y sistema de evaluación (resumen)",
+              "titulo": "Programación y evaluación",
               "archivo": "General/QYF114_S00_programa_evaluacion.pdf"
             }
           ]
@@ -364,6 +388,24 @@
           ]
         },
         {
+          "n": "C",
+          "clase": "consulta",
+          "fecha": "",
+          "titulo": "Consultas generales",
+          "docs": [
+            {
+              "tipo": "formulario",
+              "titulo": "Formulario oficial de la Unidad II",
+              "archivo": "U2/formulario/QYF114_U2_formulario.pdf"
+            },
+            {
+              "tipo": "guia",
+              "titulo": "Guía final de la Unidad II",
+              "archivo": "U2/consultas/QYF114_U2_guia_final.pdf"
+            }
+          ]
+        },
+        {
           "n": "E2",
           "clase": "evaluacion",
           "fecha": "",
@@ -607,7 +649,14 @@ main{max-width:1100px;margin:0 auto;padding:20px 28px 40px}
 .docs.gen{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .docs.gen .doc{display:flex}
 .docs.gen .doc .f{margin-left:auto}
-@media (max-width:640px){.docs.gen{grid-template-columns:1fr}}
+.gcols{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:10px 0;align-items:start}
+.gcol h3{margin:0 0 8px;font-size:.95rem;color:var(--f)}
+.gcol .docs{flex-direction:column;flex-wrap:nowrap}
+.gcol .docs .doc .f{margin-left:auto}
+.doc .lock{white-space:nowrap}
+.gdoc{border-top:1px solid var(--b);padding:14px 0 6px;margin-top:6px}
+.gdoc .docs{display:grid;grid-template-columns:1fr 1fr}
+@media (max-width:640px){.docs.gen,.gcols,.gdoc .docs{grid-template-columns:1fr}}
 .doc{display:inline-flex;align-items:center;gap:7px;text-decoration:none;border:1px solid var(--border);border-radius:10px;padding:6px 11px;font-size:.88rem;background:#fff;transition:transform .12s,box-shadow .12s}
 .doc:hover{transform:translateY(-1px);box-shadow:0 3px 8px rgba(0,0,0,.08)}
 .doc .i{font-size:1.05rem}
@@ -699,7 +748,7 @@ const D = JSON.parse(document.getElementById('datos').textContent);
 const C = D.config, DOCENTE = C.vista !== 'estudiante';
 
 const TIPOS = {
-  apunte:{i:'📖',n:'Apuntes'}, juego:{i:'🎮',n:'Juegos y escenas'}, escena:{i:'🎬',n:'Escenas'}, presentacion:{i:'🖥️',n:'Presentaciones'}, taller:{i:'👥',n:'Talleres'},
+  apunte:{i:'📖',n:'Apuntes'}, programa:{i:'📋',n:'Programa'}, plan:{i:'🗓️',n:'Planificación'}, juego:{i:'🎮',n:'Juegos y escenas'}, escena:{i:'🎬',n:'Escenas'}, presentacion:{i:'🖥️',n:'Presentaciones'}, taller:{i:'👥',n:'Talleres'},
   tgi:{i:'⚡',n:'TGI'}, guia:{i:'📝',n:'Guías'}, formulario:{i:'📐',n:'Formulario'}, evaluacion:{i:'🏁',n:'Evaluaciones'},
   esquema:{i:'🗺️',n:'Esquemas'}, glosario:{i:'🔤',n:'Glosario'}, fundamentos:{i:'🏛️',n:'Fundamentos'}, bibliografia:{i:'📚',n:'Bibliografía'},
   pauta:{i:'🔑',n:'Pautas'}, docente:{i:'🎓',n:'Docente'}, latex:{i:'📜',n:'LaTeX'}, otro:{i:'📎',n:'Otros'}
@@ -748,6 +797,12 @@ function pasa(d,ctx){
   return (d.titulo+' '+d.tipo+' '+(ctx||'')).toLowerCase().includes(texto);
 }
 
+/* Material general: "col":1 izquierda, "col":2 derecha; lo docente (sin "col") va debajo */
+function columnas(g){
+  const caja=(t,L,cl)=>L.length?`<section class="gcol ${cl||''}"><h3>${t}</h3><div class="docs">${L.map(docHTML).join('')}</div></section>`:'';
+  return `<div class="gcols">${caja('Documentos del curso',g.filter(d=>d.col===1))}${caja('Para estudiar mejor',g.filter(d=>d.col===2))}</div>${caja('Solo para el docente',g.filter(d=>!d.col),'gdoc')}`;
+}
+
 function render(){
   const nx=proxima();
   /* Próxima clase */
@@ -758,7 +813,7 @@ function render(){
   /* Material general */
   const g=visibles(D.general).filter(d=>pasa(d,'general'));
   document.getElementById('general').innerHTML = g.length ? `<details class="unit c0" ${texto||filtro!=='todos'?'open':''}><summary><span class="u">★</span><h2>Material general del curso</h2><span class="cnt">${g.length} documento${g.length>1?'s':''}</span><span class="car">▶</span></summary>
-    <div class="list"><div class="docs gen" style="padding:10px 0">${g.map(docHTML).join('')}</div></div></details>` : '';
+    <div class="list">${columnas(g)}</div></details>` : '';
   /* Unidades */
   let total=0;
   const html=D.unidades.map(u=>{
