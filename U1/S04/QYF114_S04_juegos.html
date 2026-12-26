@@ -179,7 +179,7 @@ footer{text-align:center;color:var(--text-muted);font-size:.8rem;padding:1.2rem;
 .mcard .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
 .mcard.flip .inner,.mcard.done .inner{transform:rotateY(180deg)}
 .mcard .fc,.mcard .bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center}
-.mcard .bk{background:linear-gradient(135deg,var(--ucm-blue),var(--ucm-dark));color:var(--ucm-gold);font:600 2rem 'Playfair Display',serif}
+.mcard .bk{font-variant-numeric:lining-nums!important;background:linear-gradient(135deg,var(--ucm-blue),var(--ucm-dark));color:var(--ucm-gold);font:600 2rem 'Playfair Display',serif}
 .mcard .fc{background:#fff;border:3px solid var(--ucm-blue);transform:rotateY(180deg);font-size:1.35rem}
 .mcard.done .fc{background:var(--success-light);border-color:var(--success)}
 .mcard.wrong .fc{background:var(--root-light);border-color:var(--root-color)}
@@ -359,9 +359,9 @@ function g2Init(){
   g2={open:[],lock:false,pairs:0,tries:0};
   const cards=[]; G2.forEach((p,k)=>{cards.push({k,t:p[0]});cards.push({k,t:p[1]})});
   const grid=document.getElementById('g2grid'); grid.innerHTML='';
-  shuffle(cards).forEach(c=>{
+  shuffle(cards).forEach((c,i)=>{
     const d=document.createElement('div'); d.className='mcard'; d.dataset.k=c.k;
-    d.innerHTML='<div class="inner"><div class="bk">?</div><div class="fc">\\('+escH(c.t)+'\\)</div></div>';
+    d.innerHTML='<div class="inner"><div class="bk">'+(i+1)+'</div><div class="fc">\\('+escH(c.t)+'\\)</div></div>';
     d.addEventListener('click',()=>g2Flip(d)); grid.appendChild(d);
   });
   document.getElementById('g2msg').textContent=''; g2Score(); typeset(grid);
@@ -377,7 +377,7 @@ function g2Flip(d){
     if(g2.pairs===G2.length){msg.innerHTML=`🏆 ¡Memorice completo en ${g2.tries} intentos!`+(g2.tries<=9?' Excelente.':'')}
   } else {
     g2.lock=true; a.classList.add('wrong'); b.classList.add('wrong'); msg.className='gmsg bad'; msg.textContent='✗ No coinciden.';
-    setTimeout(()=>{a.classList.remove('flip','wrong');b.classList.remove('flip','wrong');g2.open=[];g2.lock=false},1100);
+    setTimeout(()=>{a.classList.remove('flip','wrong');b.classList.remove('flip','wrong');g2.open=[];g2.lock=false},3000);
   }
   g2Score();
 }
