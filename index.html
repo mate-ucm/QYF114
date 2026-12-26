@@ -97,6 +97,18 @@
     {
       "n": 1,
       "titulo": "Números reales",
+      "materiales": [
+        {
+          "tipo": "plan",
+          "titulo": "Plan clase a clase de la Unidad 1",
+          "archivo": "U1/plan/QYF114_U1_plan_clase_a_clase.pdf"
+        },
+        {
+          "tipo": "formulario",
+          "titulo": "Formulario de la Unidad 1",
+          "archivo": "U1/formulario/QYF114_U1_formulario.pdf"
+        }
+      ],
       "sesiones": [
         {
           "n": "S0",
@@ -301,6 +313,18 @@
     {
       "n": 2,
       "titulo": "Funciones reales",
+      "materiales": [
+        {
+          "tipo": "plan",
+          "titulo": "Plan clase a clase de la Unidad 2",
+          "archivo": "U2/plan/QYF114_U2_plan_clase_a_clase.pdf"
+        },
+        {
+          "tipo": "formulario",
+          "titulo": "Formulario de la Unidad 2",
+          "archivo": "U2/formulario/QYF114_U2_formulario.pdf"
+        }
+      ],
       "sesiones": [
         {
           "n": "S1",
@@ -429,6 +453,18 @@
       "n": 3,
       "titulo": "Funciones exponenciales y logarítmicas",
       "temas": "Función exponencial y exponencial natural. Logaritmos y sus leyes. Ecuaciones exponenciales y logarítmicas. Modelado.",
+      "materiales": [
+        {
+          "tipo": "plan",
+          "titulo": "Plan clase a clase de la Unidad 3",
+          "archivo": "U3/plan/QYF114_U3_plan_clase_a_clase.pdf"
+        },
+        {
+          "tipo": "formulario",
+          "titulo": "Formulario de la Unidad 3",
+          "archivo": "U3/formulario/QYF114_U3_formulario.pdf"
+        }
+      ],
       "sesiones": [
         {
           "n": "S1",
@@ -503,6 +539,18 @@
       "n": 4,
       "titulo": "Sucesiones y series",
       "temas": "Números naturales. Sucesiones y notación de suma. Sucesiones aritméticas y geométricas. Teorema del binomio.",
+      "materiales": [
+        {
+          "tipo": "plan",
+          "titulo": "Plan clase a clase de la Unidad 4",
+          "archivo": "U4/plan/QYF114_U4_plan_clase_a_clase.pdf"
+        },
+        {
+          "tipo": "formulario",
+          "titulo": "Formulario de la Unidad 4",
+          "archivo": "U4/formulario/QYF114_U4_formulario.pdf"
+        }
+      ],
       "sesiones": [
         {
           "n": "S1",
@@ -654,6 +702,10 @@ main{max-width:1100px;margin:0 auto;padding:20px 28px 40px}
 .gcol .docs{flex-direction:column;flex-wrap:nowrap}
 .gcol .docs .doc .f{margin-left:auto}
 .doc .lock{white-space:nowrap}
+.mats{background:#fff;border:1px solid var(--b);border-radius:12px;padding:12px 14px 14px;margin:8px 0 12px}
+.mats h3{margin:0 0 8px;font-size:1rem;color:var(--f)}
+.doc.falta{color:var(--muted);border-left:4px solid var(--border);background:#fafbfc}
+.doc.falta:hover{transform:none;box-shadow:none}.doc.falta .i{opacity:.6}
 .gdoc{border-top:1px solid var(--b);padding:14px 0 6px;margin-top:6px}
 .gdoc .docs{display:grid;grid-template-columns:1fr 1fr}
 @media (max-width:640px){.docs.gen,.gcols,.gdoc .docs{grid-template-columns:1fr}}
@@ -782,6 +834,7 @@ const FORMATOS = {
 const FMT_OTRO = {i:'📎',c:'#64748b'};
 function docHTML(d){
   const t=TIPOS[d.tipo]||TIPOS.otro, f=d.formato||fmt(d.archivo), F=FORMATOS[f]||FMT_OTRO;
+  if(!d.archivo) return `<span class="doc falta"><span class="i">${t.i}</span>${esc(d.titulo)} <span class="f">próximamente</span></span>`;
   if(d.imprimible){
     const p=fmt(d.imprimible), P=FORMATOS[p]||FMT_OTRO;
     return `<span class="doc par" style="border-left:4px solid ${F.c}" data-tipo="${esc(d.tipo)}">
@@ -834,11 +887,14 @@ function render(){
       return `<details class="unit prox c${u.n}" ${texto?'open':''}><summary><span class="u">U${u.n}</span><h2>${esc(u.titulo)}</h2><span class="cnt">Próximamente</span><span class="car">▶</span></summary>
         <div class="list"><p class="temas"><b>Contenidos:</b> ${esc(u.temas)}</p></div></details>`;
     }
-    if(!filas) return '';
-    const n=u.sesiones.reduce((a,s)=>a+visibles(s.docs).length,0);
+    /* Materiales de la unidad: un documento sin "archivo" se muestra como “próximamente” */
+    const mats=visibles(u.materiales).filter(d=>pasa(d,`materiales unidad ${u.n} ${u.titulo}`)&&(d.archivo||filtro==='todos'));
+    const mat=mats.length?`<section class="mats"><h3>📂 Materiales de la Unidad ${u.n}</h3><div class="docs">${mats.map(docHTML).join('')}</div></section>`:'';
+    if(!filas&&!mat) return '';
+    const n=u.sesiones.reduce((a,s)=>a+visibles(s.docs).length,visibles(u.materiales).filter(d=>d.archivo).length);
     return `<details class="unit c${u.n}" ${texto||filtro!=='todos'||u===(nx&&nx.u)||D.unidades.length===1?'open':''}>
       <summary><span class="u">U${u.n}</span><h2>${esc(u.titulo)}</h2><span class="cnt">${n} documento${n!==1?'s':''}</span><span class="car">▶</span></summary>
-      <div class="list">${filas}</div></details>`;
+      <div class="list">${mat}${filas}</div></details>`;
   }).join('');
   document.getElementById('units').innerHTML = html || '<div class="empty">No hay documentos que coincidan con la búsqueda.</div>';
 }
@@ -857,6 +913,7 @@ function exportar(){
   const d=JSON.parse(JSON.stringify(D));
   d.config.vista='estudiante';
   d.general=(d.general||[]).filter(x=>!x.docente);
+  d.unidades.forEach(u=>{ if(u.materiales) u.materiales=u.materiales.filter(x=>!x.docente); });
   d.unidades.forEach(u=>u.sesiones.forEach(s=>{ if(s.docs) s.docs=s.docs.filter(x=>!x.docente); }));
   const json=JSON.stringify(d,null,2).replace(/<\//g,'<\\/');
   const html=RAW.replace(/(<script id="datos" type="application\/json">)[\s\S]*?(<\/script>)/, `$1\n${json}\n$2`);
