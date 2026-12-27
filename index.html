@@ -807,6 +807,12 @@ main{max-width:1100px;margin:0 auto;padding:20px 28px 40px}
 .empty{color:var(--muted);text-align:center;padding:30px}
 footer{text-align:center;color:var(--muted);font-size:.8rem;padding:18px;border-top:1px solid var(--border)}
 @media (max-width:640px){.bar{position:static}.unit>summary{padding:12px 14px;gap:8px}.unit>summary h2{font-size:1.12rem}.unit>summary .cnt{white-space:nowrap;font-size:.78rem}.ses{grid-template-columns:60px 1fr}.hero h1{font-size:1.5rem}main,.bar .in{padding-left:14px;padding-right:14px}}
+/* Material general y mapa: lado a lado; el que se abre ocupa todo el ancho */
+.arriba{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}
+.arriba>div{min-width:0}
+.arriba>div:empty{display:none}
+.arriba>div:has(>details[open]),#general:empty+#mapa{grid-column:1/-1}
+@media (max-width:900px){.arriba{grid-template-columns:1fr}}
 /* Mapa del sitio */
 .cm{--s:#e4eef0;--f:#134e5a;--b:#bcd3d8}
 .mapa{padding:12px 20px 18px}
@@ -875,9 +881,8 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline
 
 <main>
   <div id="next"></div>
-  <div id="mapa"></div>
   <div id="selec"></div>
-  <div id="general"></div>
+  <div class="arriba"><div id="general"></div><div id="mapa"></div></div>
   <div id="units"></div>
 </main>
 <footer id="foot"></footer>
@@ -992,7 +997,7 @@ function render(){
       <summary><span class="u">U${u.n}</span><h2>${esc(u.titulo)}</h2><span class="cnt">${n} documento${n!==1?'s':''}</span><span class="car">▶</span></summary>
       <div class="list">${mat}${filas}</div></details>`;
   }).join('');
-  document.getElementById('units').innerHTML = html || '<div class="empty">No hay documentos que coincidan con la búsqueda.</div>';
+  document.getElementById('units').innerHTML = html || (g.length?'':'<div class="empty">No hay documentos que coincidan con la búsqueda.</div>');
 }
 
 /* ── Filtros por tipo ── */
@@ -1071,11 +1076,12 @@ function mapa(){
     const [a,i,u]=b.dataset.m.split(',').map(Number), x=MAPA.cols[a].f[i], L=x.L.filter(y=>!u||y.u===u);
     sel={n:x.n+(u?` · U${u}`:''),docs:new Set(L.map(y=>y.d))};
     filtro='todos'; texto=''; document.getElementById('q').value=''; chips(); render();
+    m.firstElementChild.open=false;
     const s=document.querySelector('.selec'); s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}); s.querySelector('button').focus({preventScroll:true}); };
 }
 function seleccion(){
   document.getElementById('selec').innerHTML=sel?`<div class="selec" role="status"><span>Mostrando: <b>${esc(sel.n)}</b> (${sel.docs.size})</span><button type="button" class="btn">Ver todo el sitio</button></div>`:'';
-  const b=document.querySelector('.selec button'); if(b) b.onclick=()=>{ sel=null; render(); document.getElementById('mapa').scrollIntoView({block:'center'}); };
+  const b=document.querySelector('.selec button'); if(b) b.onclick=()=>{ sel=null; render(); document.querySelector('.arriba').scrollIntoView({block:'center'}); };
 }
 
 /* ── Inicio ── */
