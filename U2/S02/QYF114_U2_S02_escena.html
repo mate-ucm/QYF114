@@ -107,8 +107,8 @@ input.a{width:6em}
 <body>
 <header class="band top"><div class="wrap">
 <h1>Modelos lineales y cuadráticos</h1>
-<p>Con dos puntos se construye una <b>recta</b>. Con el vértice y los cortes se construye una <b>parábola</b>. Mueve los puntos, cambia los números y avanza paso a paso.</p>
-<div class="tabs" role="tablist"><button role="tab" data-m="r">1. La recta</button><button role="tab" data-m="p">2. La parábola</button><button role="tab" data-m="t">3. ¿Qué modelo es?</button></div>
+<p>Con dos puntos se construye una <b>recta</b>. Con el vértice y los cortes se construye una <b>parábola</b>. Mueve los puntos, cambia los números y avanza paso a paso. En la última pestaña, <b>mueve un gráfico completo</b>.</p>
+<div class="tabs" role="tablist"><button role="tab" data-m="r">1. La recta</button><button role="tab" data-m="p">2. La parábola</button><button role="tab" data-m="t">3. ¿Qué modelo es?</button><button role="tab" data-m="m">4. Mueve el gráfico</button></div>
 </div></header>
 
 <main class="band"><div class="wrap stage">
@@ -139,11 +139,19 @@ input.a{width:6em}
     <div class="chk"><label><input type="checkbox" id="oDom"> <span>Usar solo \(x\) entre \(p\) y \(q\)</span></label></div>
     <div id="domBox" hidden><div class="coord"><span>\(p\)</span><input type="range" id="s_p" min="-10" max="9.5" step="0.5" aria-label="p"><input type="number" id="n_p" min="-10" max="9.5" step="0.5" aria-label="valor de p"></div><div class="coord"><span>\(q\)</span><input type="range" id="s_q" min="-9.5" max="10" step="0.5" aria-label="q"><input type="number" id="n_q" min="-9.5" max="10" step="0.5" aria-label="valor de q"></div></div>
   </section>
+  <section data-s="m">
+    <h3>La función de partida</h3>
+    <div class="pre" id="base"></div>
+    <h3 style="margin-top:16px">Los números de \(y=a\,f(x-h)+k\)</h3>
+    <div class="coord"><span>\(a\)</span><input type="range" id="s_ma" min="-3" max="3" step="0.5" aria-label="a"><input type="number" id="n_ma" min="-3" max="3" step="0.5" aria-label="valor de a"></div><div class="coord"><span>\(h\)</span><input type="range" id="s_mh" min="-6" max="6" step="0.5" aria-label="h"><input type="number" id="n_mh" min="-6" max="6" step="0.5" aria-label="valor de h"></div><div class="coord"><span>\(k\)</span><input type="range" id="s_mk" min="-6" max="6" step="0.5" aria-label="k"><input type="number" id="n_mk" min="-6" max="6" step="0.5" aria-label="valor de k"></div>
+    <p class="note">También puedes arrastrar el punto del gráfico.</p>
+    <div class="row"><button id="m0">Volver a \(y=f(x)\)</button></div>
+  </section>
   <section data-s="rp">
     <p class="note" style="margin-top:0">Ejemplos:</p>
     <div class="pre" id="pre"></div>
   </section>
-  <section data-s="rp">
+  <section data-s="rpm">
     <h3>Construir paso a paso</h3>
     <div class="row"><button id="play" class="hot">Paso a paso</button><button id="next">Paso siguiente</button><button id="full">Ver completo</button></div>
     <div class="row"><label for="vel">Velocidad</label><input type="range" id="vel" min="1" max="8" step="1" value="3" style="width:130px"></div>
@@ -167,6 +175,13 @@ input.a{width:6em}
       <div class="row"><button id="chk" class="hot">Comprobar</button><button id="show">Ver solución</button></div>
     </div>
     <p id="cmsg" class="msg" role="status"></p>
+  </section>
+  <section data-s="m">
+    <h3>Practica: acierta el gráfico</h3>
+    <p class="note">Aparece un gráfico segmentado. Mueve \(a\), \(h\) y \(k\) hasta que el tuyo quede encima. Antes de mover, piensa los tres números.</p>
+    <div class="row"><button id="gNew" class="hot">Nuevo gráfico</button><button id="gHint" hidden>Pista</button><button id="gEnd" hidden>Ver solución</button></div>
+    <p id="gmsg" class="msg" role="status"></p>
+    <p class="score" id="gscore"></p>
   </section>
   <section data-s="t">
     <h3>¿Qué modelo sigue la tabla?</h3>
@@ -201,6 +216,15 @@ input.a{width:6em}
       <li>Error frecuente: leer \((x+2)^2-3\) con vértice \((2,-3)\). Es \((-2,-3)\).</li>
     </ul>
   </div>
+  <div>
+    <div class="fx">\(y=a\,f(x-h)+k\)</div>
+    <ul class="facts">
+      <li>\(h\) corre el gráfico hacia los lados: a la derecha si \(h>0\), a la izquierda si \(h<0\).</li>
+      <li>\(k\) lo sube si \(k>0\) y lo baja si \(k<0\).</li>
+      <li>\(a\) multiplica las alturas. Si \(a<0\), además refleja el gráfico en el eje \(x\).</li>
+      <li>Error frecuente: creer que \(f(x+2)\) se corre a la derecha. Se corre a la <b>izquierda</b>.</li>
+    </ul>
+  </div>
 </div>
 <h2 style="margin-top:28px">Preguntas para la clase</h2>
 <div class="cols">
@@ -215,6 +239,10 @@ input.a{width:6em}
     <details><summary>6. Parábola. Cambia solo \(c\). ¿Qué le pasa al vértice?</summary><p>Sube o baja, pero no se mueve hacia los lados: \(h=-\frac{b}{2a}\) no depende de \(c\).</p></details>
     <details><summary>7. Parábola. Pon \(a=0\). ¿Qué gráfica aparece? ¿Por qué se pide \(a\neq0\)?</summary><p>Queda \(y=bx+c\), una recta. Sin el término \(x^2\), el modelo ya no es cuadrático.</p></details>
     <details><summary>8. Parábola. Elige el ejemplo «vértice fuera del intervalo». ¿Por qué el máximo no es \(k\)?</summary><p>Porque el vértice está en \(x=1\), fuera de \([2,4]\). En ese intervalo la parábola solo baja: el máximo es \(f(2)=2\) y el mínimo es \(f(4)=-6\).</p></details>
+  </div>
+  <div>
+    <details><summary>9. Mueve el gráfico. Con \(f(x)=x^2\), pon \(a=-1\), \(h=2\) y \(k=3\). ¿Dónde está el vértice? ¿Qué forma tiene la fórmula?</summary><p>En \((2,3)\). La fórmula \(y=-(x-2)^2+3\) es la forma canónica de la parábola.</p></details>
+    <details><summary>10. Mueve el gráfico. Con \(f(x)=\sqrt{x}\), ¿qué números cambian el dominio y cuáles el recorrido?</summary><p>Solo \(h\) cambia el dominio, que es \([h,+\infty)\). El recorrido depende de \(k\) y del signo de \(a\).</p></details>
   </div>
 </div>
 <p class="small" style="margin-top:14px">Los valores se mueven en pasos de \(0{,}5\). Elaborado con asistencia de Claude (Anthropic).</p>
@@ -251,10 +279,10 @@ function colors(){for(const k of ['ink','mute','line','card','bg','cx','cy','cz'
 function A(c,al){const m=c.match(/[\d.]+/g);return `rgba(${m[0]},${m[1]},${m[2]},${al})`}
 
 /* ---------- Estado ---------- */
-let mode='r',R=[1,3,3,7],Q=[1,-6,5],D=[0,4],Z={r:1,p:1,t:1},ctx='',chal=null,drag=null;
-const view0={r:[-7,11,-5,10.5],p:[-7,11,-7,10]};
+let mode='r',R=[1,3,3,7],Q=[1,-6,5],D=[0,4],M=[1,0,0],base=0,goal=null,gs=0,Z={r:1,p:1,t:1,m:1},ctx='',chal=null,drag=null;
+const view0={r:[-7,11,-5,10.5],p:[-7,11,-7,10],m:[-8,8,-7,7.4]};
 let anim={t:4,on:false,target:4,last:0};
-const N=()=>mode==='r'?4:5;
+const N=()=>mode==='r'?4:mode==='m'?3:5;
 const f=x=>Q[0]*x*x+Q[1]*x+Q[2];
 let tb=null,score=[0,0];
 const on=id=>$(id).checked;
@@ -305,7 +333,7 @@ function draw(){
   const dpr=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;if(!W)return;
   const w=Math.round(W*dpr),h=Math.round(H*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
   g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);used=[];setView();axes();
-  ({r:drawR,p:drawP,t:drawT})[mode]()}
+  ({r:drawR,p:drawP,t:drawT,m:drawM})[mode]()}
 
 function drawR(){
   const [x1,y1,x2,y2]=R,dx=x2-x1,dy=y2-y1,m=dy/dx,b=y1-m*x1,lab=on('oLab'),xa=ix(0),xb=ix(W),t=chal?0:anim.t;
@@ -339,6 +367,29 @@ function drawP(){
   if(t>=2){dot(h,k,9,K.cx,K.bg);if(lab)text(h,k,'V '+ptC(h,k),K.cx,12,a>0?24:-14)}
   if(dom&&t>=5){const {mn,mx}=ext();for(const [P,s] of [[mx,'máx'],[mn,'mín']]){dot(P[0],P[1],8,K.h,K.bg);text(P[0],P[1],s+' = '+fmt(P[1]),K.h,12,s==='máx'?-32:34)}}
 }
+/* ---------- Mueve el gráfico ---------- */
+const BASE=[{n:'x^2',f:x=>x*x,t:u=>u===''?'x^2':`(${u})^2`,lo:-1/0,q:'El vértice'},{n:'\\sqrt{x}',f:x=>Math.sqrt(Math.max(0,x)),t:u=>`\\sqrt{${u||'x'}}`,lo:0,q:'El punto inicial'},{n:'|x|',f:x=>Math.abs(x),t:u=>`|${u||'x'}|`,lo:-1/0,q:'El vértice'}];
+const movT=(a,h,k)=>{if(!a)return 'y='+F(k);const u=h?`x${h>0?'-':'+'}${F(Math.abs(h))}`:'';return 'y='+co(F(a),BASE[base].t(u))+(k?plus(F(k)):'')};
+function plotM(a,h,k,c,w,dash){const B=BASE[base],x0=Math.max(ix(0),B.lo+h);if(x0<ix(W))curve(x=>a*B.f(x-h)+k,x0,ix(W),c,w,dash)}
+function drawM(){
+  const [a,h,k]=M,t=anim.t,lab=on('oLab'),A1=1+(a-1)*pr(0),H1=h*pr(1),K1=k*pr(2);
+  plotM(1,0,0,A(K.ink,.55),2,[7,5]);if(!goal&&lab)text(0,0,'f',K.mute,-22,20);
+  if(goal)plotM(...goal,K.cx,4,[10,7]);
+  plotM(A1,H1,K1,K.acc,4);
+  if(!goal){if(t>1&&h){line(0,0,H1,0,K.cz,3.5);head(0,0,H1,0,K.cz);if(lab&&t>=2)text(h/2,0,'h = '+fmt(h),K.cz,-20,24)}
+    if(t>2&&k){line(h,0,h,K1,K.cy,3.5);head(h,0,h,K1,K.cy);if(lab&&t>=3)text(h,k/2,'k = '+fmt(k),K.cy,10,5)}}
+  dot(H1,K1,9,K.acc,K.bg);if(lab&&t>=3)text(h,k,ptC(h,k),K.acc,12,a>0?24:-14)}
+function readM(){
+  const [a,h,k]=M,B=BASE[base],q=B.q;
+  if(goal)return [`Tu gráfico: <b>${T(movT(a,h,k))}</b>`,[]];
+  const s1=a===0?`Con ${T('a=0')} todas las alturas valen ${T('0')}: queda una recta horizontal.`:a===1?'Las alturas no cambian.':a===-1?`Se refleja en el eje ${T('x')}.`:`${a<0?`Se refleja en el eje ${T('x')} y las`:'Las'} alturas se multiplican por ${T(F(Math.abs(a)))}: ${Math.abs(a)>1?'se estira':'se aplasta'}.`;
+  return [`${T('y=a\\,f(x-h)+k')}<br><b>${anim.t>=3?T(movT(a,h,k)):'?'}</b>`,[
+   ['d',`Paso 1. ${T('a='+F(a))}. <i>${s1}</i>`],
+   ['z',`Paso 2. ${T('h='+F(h))}. <i>${h?`Se corre ${T(F(Math.abs(h)))} a la ${h>0?'derecha':'izquierda'}: en la fórmula aparece ${T(`x${h>0?'-':'+'}${F(Math.abs(h))}`)}.`:'No se mueve hacia los lados.'}</i>`],
+   ['y',`Paso 3. ${T('k='+F(k))}. <i>${k?`${k>0?'Sube':'Baja'} ${T(F(Math.abs(k)))}.`:'No sube ni baja.'} ${q} queda en ${T(ptT(h,k))}.</i>`]]]}
+function endG(msg){goal=null;$('gHint').hidden=$('gEnd').hidden=true;for(const i of ['play','next','full','m0'])$(i).disabled=false;for(const b of $('base').children)b.disabled=false;put('gmsg',msg)}
+function checkG(){if(!goal||drag||goal.some((v,i)=>v!==M[i]))return;gs++;endG('¡Correcto! Es '+T(movT(...M))+'.');$('gscore').textContent='Gráficos acertados: '+gs}
+
 function drawT(){
   const {y,fn,shown}=tb;
   if(shown&&fn)curve(fn,ix(0),ix(W),K.acc,3.5);
@@ -352,7 +403,7 @@ function readout(){
   put('ctx',ctx.replace(/\\\((.*?)\\\)/g,(_,s)=>T(s)));$('ctx').hidden=!ctx||!!chal||mode==='t';
   if(mode==='t'){readT();return}
   let L,big;
-  if(mode==='r')[big,L]=readR();else [big,L]=readP();
+  if(mode==='r')[big,L]=readR();else if(mode==='m')[big,L]=readM();else [big,L]=readP();
   put('rD',big);
   put('steps',chal?'':L.map(([k,s],i)=>`<li data-k="${k}" class="${i>=N()?(anim.t>=N()?'ok':''):anim.t>=i+1?'ok':anim.on&&Math.floor(anim.t)===i?'on':''}">${i<N()&&anim.t<=i&&!(anim.on&&Math.floor(anim.t)===i)?`Paso ${i+1}.`:i>=N()&&anim.t<N()?'En el intervalo.':s}</li>`).join(''));
   const y=[0,1,2,3,4].map(x=>mode==='r'?(R[2]===R[0]?null:R[1]+(R[3]-R[1])/(R[2]-R[0])*(x-R[0])):f(x));
@@ -416,11 +467,11 @@ $('opt').onclick=e=>{const k=e.target.dataset.k;if(!k||tb.shown)return;tb.tries+
 
 /* ---------- Controles ---------- */
 let queued=false;function redraw(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;draw();readout()})}
-const KEYS={x1:[R,0],y1:[R,1],x2:[R,2],y2:[R,3],a:[Q,0],b:[Q,1],c:[Q,2],p:[D,0],q:[D,1]};
-const SRC=k=>'xy'.includes(k[0])?R:'pq'.includes(k)?D:Q;
+const KEYS={x1:[R,0],y1:[R,1],x2:[R,2],y2:[R,3],a:[Q,0],b:[Q,1],c:[Q,2],p:[D,0],q:[D,1],ma:[M,0],mh:[M,1],mk:[M,2]};
+const SRC=k=>k[0]==='m'?M:'xy'.includes(k[0])?R:'pq'.includes(k)?D:Q;
 function sync(){for(const k in KEYS){const v=SRC(k)[KEYS[k][1]];$('s_'+k).value=v;$('n_'+k).value=v}$('domBox').hidden=!on('oDom')}
 function setK(k,v){const s=$('s_'+k);v=Math.max(+s.min,Math.min(+s.max,Math.round(v*2)/2));SRC(k)[KEYS[k][1]]=v;
-  if(k==='p'&&D[1]<=v)D[1]=v+.5;if(k==='q'&&D[0]>=v)D[0]=v-.5;ctx='';sync();redraw()}
+  if(k==='p'&&D[1]<=v)D[1]=v+.5;if(k==='q'&&D[0]>=v)D[0]=v-.5;ctx='';sync();if(mode==='m'){anim.on=false;anim.t=N();checkG()}redraw()}
 for(const k in KEYS){$('s_'+k).oninput=e=>setK(k,+e.target.value);$('n_'+k).onchange=e=>{const v=parseFloat(e.target.value.replace(',','.'));if(!isNaN(v))setK(k,v);else sync()}}
 $('swap').onclick=()=>{R=[R[2],R[3],R[0],R[1]];sync();redraw()};
 $('pre').onclick=e=>{const b=e.target.closest('button');if(!b||chal)return;const p=PRE[mode][+b.dataset.i];
@@ -429,16 +480,25 @@ for(const id of ['oLab','oGrid','oCmp','oTab','oDom'])$(id).onchange=()=>{sync()
 const zoom=k=>{Z[mode]=k?Math.max(.4,Math.min(3,Z[mode]*k)):1;redraw()};
 $('v0').onclick=()=>zoom(0);$('zIn').onclick=()=>zoom(1.2);$('zOut').onclick=()=>zoom(1/1.2);
 
-function setMode(m){mode=m;ctx='';endChal('');anim.on=false;anim.t=N();
+function setMode(m){mode=m;ctx='';endChal('');if(goal)endG('');anim.on=false;anim.t=N();
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
   document.querySelectorAll('[data-s]').forEach(s=>s.hidden=!s.dataset.s.includes(m));
-  put('ttl',{r:'Recta por dos puntos <small>arrastra los puntos</small>',p:'Parábola <small>arrastra el vértice</small>',t:'Los puntos de la tabla'}[m]);
-  if(m!=='t'){$('pre').innerHTML=PRE[m].map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join('');
+  put('ttl',{r:'Recta por dos puntos <small>arrastra los puntos</small>',p:'Parábola <small>arrastra el vértice</small>',t:'Los puntos de la tabla',m:'Mueve el gráfico <small>arrastra el punto</small>'}[m]);
+  if(m==='m')baseB();else if(m!=='t'){$('pre').innerHTML=PRE[m].map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join('');
     put('cmpL','Comparar con '+T(m==='r'?'y=x':'y=x^2'));put('l1',T(m==='r'?'m=':'h='));put('l2',T(m==='r'?'b=':'k='));
     put('pTxt',m==='r'?`Aparecen dos puntos nuevos. Calcula ${T('m')} y ${T('b')}. Puedes escribir fracciones, como <b>3/2</b>.`:`Aparece una función nueva. Calcula su vértice ${T('(h,\\,k)')}. Puedes escribir fracciones, como <b>3/2</b>.`)}
   else if(!tb)newT();
   sync();redraw()}
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)};
+
+function baseB(){put('base',BASE.map((b,i)=>`<button type="button" data-i="${i}" class="${i===base?'hot':''}" aria-pressed="${i===base}">${T('f(x)='+b.n)}</button>`).join(''))}
+$('base').onclick=e=>{const b=e.target.closest('button');if(!b||goal)return;base=+b.dataset.i;baseB();anim.on=false;anim.t=N();redraw()};
+$('m0').onclick=()=>{M=[1,0,0];anim.on=false;anim.t=N();sync();redraw()};
+$('gNew').onclick=()=>{let n;do{base=ri(0,2);n=[pick([-2,-1,-1,1,1,2]),ri(-4,4),ri(-4,4)]}while(!n[1]&&!n[2]);M=[1,0,0];anim.on=false;anim.t=N();goal=n;baseB();
+  for(const i of ['play','next','full','m0'])$(i).disabled=true;for(const b of $('base').children)b.disabled=true;$('gHint').hidden=$('gEnd').hidden=false;
+  put('gmsg','La función de partida es '+T('f(x)='+BASE[base].n)+'.');sync();redraw()};
+$('gHint').onclick=()=>{if(!goal)return;const [a,h,k]=goal;put('gmsg',M[1]!==h||M[2]!==k?`Mira ${BASE[base].q.toLowerCase()} del gráfico segmentado: ¿en qué punto está? Ese punto es ${T('(h,\\,k)')}.`:Math.sign(M[0])!==Math.sign(a)?`${T('h')} y ${T('k')} están bien. ¿Hacia dónde abre? Revisa el signo de ${T('a')}.`:`${T('h')} y ${T('k')} están bien. Desde ese punto avanza ${T('1')} a la derecha: ¿cuánto sube o baja? Ese número es ${T('a')}.`)};
+$('gEnd').onclick=()=>{if(!goal)return;M=[...goal];endG('Es '+T(movT(...M))+'.');sync();anim.t=0;go(N())};
 
 /* ---------- Animación ---------- */
 function tick(now){if(!anim.on)return;const dt=Math.min(now-anim.last,100)/1000;anim.last=now;
@@ -470,19 +530,20 @@ $('show').onclick=()=>endChal(mode==='r'?'Esta es la construcción completa.':'E
 
 /* ---------- Arrastrar ---------- */
 function hit(e){const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,near=(u,v)=>Math.hypot(px(u)-x,py(v)-y)<26;
-  if(chal||mode==='t')return null;if(mode==='r')return near(R[2],R[3])?'P2':near(R[0],R[1])?'P1':null;
+  if(chal||mode==='t')return null;if(mode==='m')return near(M[1],M[2])?'M':null;if(mode==='r')return near(R[2],R[3])?'P2':near(R[0],R[1])?'P1':null;
   if(!Q[0]||anim.t<2)return null;const h=-Q[1]/(2*Q[0]);return near(h,f(h))?'V':null}
 cv.addEventListener('touchstart',e=>{if(hit(e.touches[0]))e.preventDefault()},{passive:false});
 cv.addEventListener('pointerdown',e=>{drag=hit(e);if(drag){cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'}});
 cv.addEventListener('pointermove',e=>{if(!drag){cv.style.cursor=hit(e)?'grab':'';return}
   const b=cv.getBoundingClientRect(),x=ix(e.clientX-b.left),y=iy(e.clientY-b.top),cl=(v,l)=>Math.max(-l,Math.min(l,Math.round(v*2)/2));ctx='';
-  if(drag==='V'){const a=Q[0],h=Math.round(x),k=Math.round(y*2)/2,B=-2*a*h||0,c=a*h*h+k;if(Math.abs(B)<=12&&Math.abs(c)<=15)Q=[a,B,c]}
+  if(drag==='M'){M[1]=cl(x,6);M[2]=cl(y,6);anim.on=false;anim.t=N()}
+  else if(drag==='V'){const a=Q[0],h=Math.round(x),k=Math.round(y*2)/2,B=-2*a*h||0,c=a*h*h+k;if(Math.abs(B)<=12&&Math.abs(c)<=15)Q=[a,B,c]}
   else{const o=drag==='P1'?0:2;R[o]=cl(x,10);R[o+1]=cl(y,10)}
   sync();redraw()});
-const up=()=>{drag=null;cv.style.cursor=''};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+const up=()=>{const d=drag;drag=null;cv.style.cursor='';if(d==='M'){checkG();redraw()}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 
 /* ---------- Inicio ---------- */
-const hashM=()=>({'#parabola':'p','#tabla':'t'})[location.hash]||'r';
+const hashM=()=>({'#parabola':'p','#tabla':'t','#mover':'m'})[location.hash]||'r';
 colors();setMode(hashM());addEventListener('hashchange',()=>setMode(hashM()));
 const themed=()=>{colors();redraw()};
 new MutationObserver(themed).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
