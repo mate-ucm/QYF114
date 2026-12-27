@@ -807,6 +807,23 @@ main{max-width:1100px;margin:0 auto;padding:20px 28px 40px}
 .empty{color:var(--muted);text-align:center;padding:30px}
 footer{text-align:center;color:var(--muted);font-size:.8rem;padding:18px;border-top:1px solid var(--border)}
 @media (max-width:640px){.bar{position:static}.unit>summary{padding:12px 14px;gap:8px}.unit>summary h2{font-size:1.12rem}.unit>summary .cnt{white-space:nowrap;font-size:.78rem}.ses{grid-template-columns:60px 1fr}.hero h1{font-size:1.5rem}main,.bar .in{padding-left:14px;padding-right:14px}}
+/* Mapa del sitio */
+.cm{--s:#e4eef0;--f:#134e5a;--b:#bcd3d8}
+.mapa{padding:12px 20px 18px}
+.mapa>p{margin:0 0 10px;color:var(--muted);font-size:.9rem}
+.mcols{display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch}
+.mcol{padding:0 20px;border-left:1px dashed #b5cdd2}
+.mcol:first-child{padding-left:0;border-left:none}.mcol:last-child{padding-right:0}
+.mcol h3{margin:0 0 4px;font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;color:var(--f)}
+.mfila{display:flex;align-items:baseline;gap:8px;padding:5px 0;border-bottom:1px dotted #c3d3d8;font-size:.95rem}
+.mfila b{margin-left:auto;font-weight:600}
+.mfila button{border:none;background:none;padding:3px 0;font:inherit;color:var(--text);text-align:left;cursor:pointer}
+.mfila button:hover{color:var(--f);text-decoration:underline}
+.mfila .us{font-size:.8rem;white-space:nowrap}.mfila .us button{color:#0f5f70;padding:3px 2px}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.selec{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#e4eef0;border:1px solid #bcd3d8;border-left:6px solid #134e5a;border-radius:12px;padding:10px 16px;margin-bottom:18px;scroll-margin-top:120px}
+.selec .btn{margin-left:auto}
+@media (max-width:760px){.mcols{grid-template-columns:1fr}.mcol,.mcol:last-child{padding:12px 0 0;border-left:none}.mcol:first-child{padding-top:0}}
 </style>
 </head>
 <body>
@@ -858,6 +875,8 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:18px;border-
 
 <main>
   <div id="next"></div>
+  <div id="mapa"></div>
+  <div id="selec"></div>
   <div id="general"></div>
   <div id="units"></div>
 </main>
@@ -914,6 +933,7 @@ function docHTML(d){
     data-tipo="${esc(d.tipo)}"><span class="i">${t.i}</span>${esc(d.titulo)}${f?` <span class="f" style="color:${F.c}">${f}</span>`:''}${d.docente?' <span class="lock">🔒 docente</span>':''}</a>`;
 }
 function pasa(d,ctx){
+  if(sel && !sel.docs.has(d)) return false;
   if(filtro!=='todos' && !GRUPOS[filtro].includes(d.tipo)) return false;
   if(!texto) return true;
   return (d.titulo+' '+d.tipo+' '+(ctx||'')).toLowerCase().includes(texto);
@@ -932,15 +952,16 @@ function comp(docs){
 }
 
 function render(){
+  seleccion();
   const nx=proxima();
   /* Próxima clase */
-  document.getElementById('next').innerHTML = nx&&!texto&&filtro==='todos' ? `<div class="next">
+  document.getElementById('next').innerHTML = nx&&!sel&&!texto&&filtro==='todos' ? `<div class="next">
     <div><div class="lab">${nx.f.getTime()===HOY.getTime()?'📍 Hoy':'⏭ Próxima clase'} · ${esc(nx.s.fecha)}</div>
     <div class="tt">${esc(nx.s.n)} · ${esc(nx.s.titulo)}</div><div class="lab" style="text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted)">Unidad ${nx.u.n}: ${esc(nx.u.titulo)}</div></div>
     <div class="docs">${visibles(nx.s.docs).map(docHTML).join('')||'<span class="soon">Material próximamente</span>'}</div></div>` : '';
   /* Material general */
   const g=visibles(D.general).filter(d=>pasa(d,'general'));
-  document.getElementById('general').innerHTML = g.length ? `<details class="unit c0" ${texto||filtro!=='todos'?'open':''}><summary><span class="u">★</span><h2>Material general del curso</h2><span class="cnt">${g.length} documento${g.length>1?'s':''}</span><span class="car">▶</span></summary>
+  document.getElementById('general').innerHTML = g.length ? `<details class="unit c0" ${sel||texto||filtro!=='todos'?'open':''}><summary><span class="u">★</span><h2>Material general del curso</h2><span class="cnt">${g.length} documento${g.length>1?'s':''}</span><span class="car">▶</span></summary>
     <div class="list">${columnas(g)}</div></details>` : '';
   /* Unidades */
   let total=0;
@@ -948,7 +969,7 @@ function render(){
     const filas=u.sesiones.map(s=>{
       const ctx=`${s.n} ${s.titulo} unidad ${u.n} ${u.titulo}`;
       const docs=visibles(s.docs).filter(d=>pasa(d,ctx)); total+=docs.length;
-      const sinFiltro=filtro==='todos'&&(!texto||ctx.toLowerCase().includes(texto));
+      const sinFiltro=!sel&&filtro==='todos'&&(!texto||ctx.toLowerCase().includes(texto));
       if(!docs.length && !sinFiltro) return '';
       const f=fecha(s.fecha), hoy=nx&&nx.s===s;
       return `<div class="ses ${esc(s.clase)} ${hoy?'hoy':''}">
@@ -958,16 +979,16 @@ function render(){
     }).join('');
     if(!u.sesiones.length){
       const t=`unidad ${u.n} ${u.titulo} ${u.temas||''}`.toLowerCase();
-      if(filtro!=='todos'||(texto&&!t.includes(texto))) return '';
+      if(sel||filtro!=='todos'||(texto&&!t.includes(texto))) return '';
       return `<details class="unit prox c${u.n}" ${texto?'open':''}><summary><span class="u">U${u.n}</span><h2>${esc(u.titulo)}</h2><span class="cnt">Próximamente</span><span class="car">▶</span></summary>
         <div class="list"><p class="temas"><b>Contenidos:</b> ${esc(u.temas)}</p></div></details>`;
     }
     /* Materiales de la unidad: un documento sin "archivo" se muestra como “próximamente” */
-    const mats=visibles(u.materiales).filter(d=>pasa(d,`materiales unidad ${u.n} ${u.titulo}`)&&(d.archivo||filtro==='todos'));
+    const mats=visibles(u.materiales).filter(d=>pasa(d,`materiales unidad ${u.n} ${u.titulo}`)&&(d.archivo||(!sel&&filtro==='todos')));
     const mat=mats.length?`<section class="mats"><h3>📂 Materiales de la Unidad ${u.n}</h3><div class="docs">${mats.map(docHTML).join('')}</div></section>`:'';
     if(!filas&&!mat) return '';
     const n=u.sesiones.reduce((a,s)=>a+visibles(s.docs).length,visibles(u.materiales).filter(d=>d.archivo).length);
-    return `<details class="unit c${u.n}" ${texto||filtro!=='todos'||u===(nx&&nx.u)||D.unidades.length===1?'open':''}>
+    return `<details class="unit c${u.n}" ${sel||texto||filtro!=='todos'||u===(nx&&nx.u)||D.unidades.length===1?'open':''}>
       <summary><span class="u">U${u.n}</span><h2>${esc(u.titulo)}</h2><span class="cnt">${n} documento${n!==1?'s':''}</span><span class="car">▶</span></summary>
       <div class="list">${mat}${filas}</div></details>`;
   }).join('');
@@ -980,7 +1001,7 @@ function chips(){
   [...visibles(D.general),...D.unidades.flatMap(u=>u.sesiones.flatMap(s=>visibles(s.docs)))].forEach(d=>usados.add(d.tipo));
   const lista=['todos',...Object.keys(GRUPOS).filter(t=>GRUPOS[t].some(x=>usados.has(x)))];
   document.getElementById('chips').innerHTML=lista.map(t=>`<button class="chip ${t===filtro?'on':''}" data-t="${t}">${t==='todos'?'Todos':TIPOS[t].i+' '+TIPOS[t].n}</button>`).join('');
-  document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{filtro=c.dataset.t;chips();render();});
+  document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{sel=null;filtro=c.dataset.t;chips();render();});
 }
 
 /* ── Exportar copia para estudiantes ── */
@@ -997,13 +1018,73 @@ function exportar(){
   a.download='index_estudiantes.html'; a.click(); URL.revokeObjectURL(a.href);
 }
 
+/* ── Mapa del sitio ──
+   Se arma solo con los datos de arriba: al agregar un documento, las cantidades cambian sin tocar nada aquí.
+   Cada documento se cuenta una vez, aunque aparezca en varias sesiones. */
+let sel=null;      // parte del mapa que se está mostrando
+const MAPA=(()=>{
+  const todos=[], vistos=new Set();
+  const suma=(L,donde,u)=>visibles(L).forEach(d=>{ if(d.archivo&&!vistos.has(d.archivo)){ vistos.add(d.archivo); todos.push({d,donde,u,t:d.tipo}); } });
+  suma(D.general,'general');
+  D.unidades.forEach(u=>{ suma(u.materiales,'unidad',u.n); u.sesiones.forEach(s=>suma(s.docs,s.clase,u.n)); });
+  const ses=x=>x.donde==='sesion', gen=x=>x.donde==='general', uni=x=>!ses(x)&&!gen(x), hoja=x=>/^Taller grupal/.test(x.d.titulo);
+  const G=[
+    ['Material general',[
+      ['','Documentos del curso',x=>gen(x)&&x.d.col===1],
+      ['','Para estudiar mejor',x=>gen(x)&&x.d.col===2],
+      ['','Solo para el docente',x=>gen(x)]]],
+    ['En cada sesión',[
+      ['📖','Apuntes de las sesiones',x=>ses(x)&&x.t==='apunte'],
+      ['🎮','Juegos para practicar',x=>ses(x)&&x.t==='juego'],
+      ['🎬','Escenas interactivas',x=>ses(x)&&x.t==='escena'],
+      ['📋','Diagnóstico y encuesta',x=>ses(x)&&(x.t==='evaluacion'||x.t==='otro')&&!hoja(x)],
+      ['👥','Talleres: enunciados',x=>ses(x)&&(x.t==='taller'||(x.t==='evaluacion'&&hoja(x)))],
+      ['⚡','Talleres: ingreso de respuestas (TGI)',x=>ses(x)&&x.t==='tgi'],
+      ['🖥️','Presentaciones y láminas',x=>ses(x)&&x.t==='presentacion'],
+      ['🎓','Versiones y apoyos docentes',x=>ses(x)&&x.t==='docente'],
+      ['🔑','Pautas de sesiones y talleres',x=>ses(x)&&x.t==='pauta'],
+      ['📜','Fuentes LaTeX',x=>ses(x)&&x.t==='latex'],
+      ['📎','Otros',x=>ses(x)]]],
+    ['En cada unidad',[
+      ['','Plan de clases de la unidad',x=>uni(x)&&x.t==='plan'],
+      ['','Formulario oficial de la unidad',x=>uni(x)&&x.t==='formulario'],
+      ['','Guía final de la unidad',x=>uni(x)&&x.t==='guia'],
+      ['','Taller evaluado',x=>uni(x)&&(x.t==='taller'||x.t==='tgi')],
+      ['','Prepruebas y pruebas',x=>uni(x)&&x.t==='evaluacion'],
+      ['','Soluciones y pautas',x=>uni(x)&&x.t==='pauta'],
+      ['','Fuentes LaTeX',x=>uni(x)&&x.t==='latex'],
+      ['','Otros',x=>uni(x)]]]
+  ];
+  const libres=new Set(todos);       // cada documento queda en una sola parte
+  const cols=G.map(([t,F])=>({t,f:F.map(([i,n,ok])=>{ const L=[...libres].filter(ok); L.forEach(x=>libres.delete(x)); return {i,n,L}; }).filter(x=>x.L.length)}));
+  return {total:todos.length,cols};
+})();
+function mapa(){
+  const fila=(x,a,b,c)=>{
+    const us=c===2?[...new Set(x.L.map(y=>y.u))]:[];
+    return `<div class="mfila"><button type="button" data-m="${a},${b}">${x.i?x.i+' ':''}${esc(x.n)}</button><b>${x.L.length}</b>${us.length?`<span class="us">${us.map(u=>`<button type="button" data-m="${a},${b},${u}" aria-label="${esc(x.n)} ${u}">U${u}</button>`).join(', ')}</span>`:''}</div>`; };
+  const m=document.getElementById('mapa');
+  m.innerHTML=`<details class="unit cm"><summary><span class="u">🗺️</span><h2>Mapa del sitio</h2><span class="cnt">${MAPA.total} recursos</span><span class="car">▶</span></summary>
+    <div class="mapa"><p>Todo lo que hay en el sitio, agrupado. Haz clic en un nombre para ir a esa parte.</p>
+    <div class="mcols">${MAPA.cols.map((c,a)=>`<section class="mcol"><h3>${c.t}</h3>${c.f.map((x,b)=>fila(x,a,b,a)).join('')}</section>`).join('')}</div></div></details>`;
+  m.onclick=e=>{ const b=e.target.closest('[data-m]'); if(!b) return;
+    const [a,i,u]=b.dataset.m.split(',').map(Number), x=MAPA.cols[a].f[i], L=x.L.filter(y=>!u||y.u===u);
+    sel={n:x.n+(u?` · U${u}`:''),docs:new Set(L.map(y=>y.d))};
+    filtro='todos'; texto=''; document.getElementById('q').value=''; chips(); render();
+    const s=document.querySelector('.selec'); s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}); s.querySelector('button').focus({preventScroll:true}); };
+}
+function seleccion(){
+  document.getElementById('selec').innerHTML=sel?`<div class="selec" role="status"><span>Mostrando: <b>${esc(sel.n)}</b> (${sel.docs.size})</span><button type="button" class="btn">Ver todo el sitio</button></div>`:'';
+  const b=document.querySelector('.selec button'); if(b) b.onclick=()=>{ sel=null; render(); document.getElementById('mapa').scrollIntoView({block:'center'}); };
+}
+
 /* ── Inicio ── */
 document.getElementById('tag').textContent=`${C.codigo} · ${C.carrera} · UCM`;
 document.getElementById('h1').textContent=`${C.curso}`;
 const v=document.getElementById('vista'); if(DOCENTE) v.textContent='🎓 Vista docente'; else { v.remove(); document.getElementById('q').placeholder='🔎 Buscar (ej.: decimales, taller, guía…)'; }
 document.getElementById('foot').textContent=`${C.curso} · ${C.codigo} · Universidad Católica del Maule · Depto. de Matemática, Física y Estadística`;
 if(DOCENTE) document.getElementById('export').onclick=exportar; else document.getElementById('export').remove();
-document.getElementById('q').oninput=e=>{texto=e.target.value.trim().toLowerCase();render();};
+document.getElementById('q').oninput=e=>{sel=null;texto=e.target.value.trim().toLowerCase();render();};
 document.getElementById('toggleAll').onclick=e=>{const all=[...document.querySelectorAll('details.unit')];const abrir=all.some(x=>!x.open);all.forEach(x=>x.open=abrir);e.target.textContent=abrir?'Contraer todo':'Expandir todo';};
-chips(); render();
+mapa(); chips(); render();
 </script></body></html>
