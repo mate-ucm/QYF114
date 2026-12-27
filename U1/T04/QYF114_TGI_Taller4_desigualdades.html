@@ -85,7 +85,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
   <div class="hrow">
     <div>
       <h1>TGI · Taller 4 · Orden, intervalos y desigualdades</h1>
-      <div class="sub">Matemáticas I · QYF 114 · UCM · Trabajo grupal formativo</div>
+      <div class="sub">Matemáticas I · QYF 114 · UCM · Trabajo autónomo formativo</div>
     </div>
     <div id="timer-wrap">⏱ <span id="timer-display">00:00</span></div>
   </div>
@@ -94,23 +94,24 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
 <main>
   <div class="steps">
     <div class="step active" id="st1">1) Registro</div>
-    <div class="step" id="st2">2) Respuestas del grupo</div>
+    <div class="step" id="st2">2) Respuestas</div>
     <div class="step" id="st3">3) Resultados</div>
   </div>
 
   <!-- ═══ PASO 1: REGISTRO ═══ -->
   <section id="sec-registro" class="card">
-    <h2 style="margin-top:0;color:var(--primary-700)">Registro del grupo</h2>
+    <h2 style="margin-top:0;color:var(--primary-700)">Registro</h2>
+    <p><b>Puedes trabajar solo o en grupo de hasta 4 integrantes.</b></p>
     <div class="info">
-      Resuelvan primero los problemas en el <b>enunciado impreso (PDF)</b>. Aquí ingresan solo las
-      <b>respuestas finales</b> de lo trabajado en clase: 4 de verdadero o falso y 8 de los problemas 1 a 4 (los problemas para la casa no se ingresan). Las preguntas aparecen
-      de una en una y <b>no se puede volver atrás</b>. Después de cada respuesta verán si acertaron y
+      Resuelve primero los problemas en el <b>enunciado impreso (PDF)</b>. Aquí se ingresan solo las
+      <b>respuestas finales</b> de estas preguntas: 4 de verdadero o falso y 8 de los problemas 1 a 4 (los problemas 5 a 7 no se ingresan). Las preguntas aparecen
+      de una en una y <b>no se puede volver atrás</b>. Después de cada respuesta se muestra si es correcta y
       la explicación.
     </div>
     <div id="integrantes">
       <label class="lbl">Integrante 1</label><input type="text" class="txt int" placeholder="Nombre y apellido">
-      <label class="lbl">Integrante 2</label><input type="text" class="txt int" placeholder="Nombre y apellido">
-      <label class="lbl">Integrante 3</label><input type="text" class="txt int" placeholder="Nombre y apellido">
+      <label class="lbl">Integrante 2 (opcional)</label><input type="text" class="txt int" placeholder="Nombre y apellido">
+      <label class="lbl">Integrante 3 (opcional)</label><input type="text" class="txt int" placeholder="Nombre y apellido">
       <label class="lbl">Integrante 4 (opcional)</label><input type="text" class="txt int" placeholder="Nombre y apellido">
     </div>
     <div class="row" style="justify-content:flex-end;margin-top:14px">
@@ -130,7 +131,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
       <legend>Pregunta 1 · Verdadero o falso (a)</legend>
       <p class="q-stem">Si \(x&lt;3\), entonces \(x^2&lt;9\).</p>
       <div class="vf-row"><div class="alt"><input type="radio" name="q1" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q1" value="F"><label>Falso</label></div></div>
-      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q1">Confirmar respuesta grupal</button></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q1">Confirmar respuesta</button></div>
       <div class="feedback-block hide" id="fb-q1"></div>
     </fieldset>
     <fieldset data-q="q2" data-type="vf" class="q-block hide" data-ans="V"
@@ -138,7 +139,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
       <legend>Pregunta 2 · Verdadero o falso (b)</legend>
       <p class="q-stem">Si \(-2&lt;x&lt;1\), entonces \(0\le x^2&lt;4\).</p>
       <div class="vf-row"><div class="alt"><input type="radio" name="q2" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q2" value="F"><label>Falso</label></div></div>
-      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q2">Confirmar respuesta grupal</button></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q2">Confirmar respuesta</button></div>
       <div class="feedback-block hide" id="fb-q2"></div>
     </fieldset>
     <fieldset data-q="q3" data-type="vf" class="q-block hide" data-ans="F"
@@ -146,7 +147,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
       <legend>Pregunta 3 · Verdadero o falso (c)</legend>
       <p class="q-stem">La solución de \(\dfrac1x&gt;1\) es \(x&lt;1\).</p>
       <div class="vf-row"><div class="alt"><input type="radio" name="q3" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q3" value="F"><label>Falso</label></div></div>
-      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q3">Confirmar respuesta grupal</button></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q3">Confirmar respuesta</button></div>
       <div class="feedback-block hide" id="fb-q3"></div>
     </fieldset>
     <fieldset data-q="q4" data-type="vf" class="q-block hide" data-ans="V"
@@ -154,7 +155,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
       <legend>Pregunta 4 · Verdadero o falso (d)</legend>
       <p class="q-stem">Si \(a&lt;b\), entonces \(\dfrac{a}{-2}&gt;\dfrac{b}{-2}\).</p>
       <div class="vf-row"><div class="alt"><input type="radio" name="q4" value="V"><label>Verdadero</label></div><div class="alt"><input type="radio" name="q4" value="F"><label>Falso</label></div></div>
-      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q4">Confirmar respuesta grupal</button></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q4">Confirmar respuesta</button></div>
       <div class="feedback-block hide" id="fb-q4"></div>
     </fieldset>
     <fieldset data-q="q5" data-type="mc" class="q-block hide"
@@ -167,7 +168,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
       <div class="alt"><input type="radio" name="q5" value="c"><label>\((-5,-2]\)</label></div>
       <div class="alt"><input type="radio" name="q5" value="d"><label>\((1,8]\)</label></div>
       <div class="alt"><input type="radio" name="q5" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
-      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q5">Confirmar respuesta grupal</button></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q5">Confirmar respuesta</button></div>
       <div class="feedback-block hide" id="fb-q5"></div>
     </fieldset>
     <fieldset data-q="q6" data-type="mc" class="q-block hide"
@@ -180,7 +181,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
       <div class="alt"><input type="radio" name="q6" value="c"><label>\((-3,3)\)</label></div>
       <div class="alt"><input type="radio" name="q6" value="d"><label>\((-\infty,3)\)</label></div>
       <div class="alt"><input type="radio" name="q6" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
-      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q6">Confirmar respuesta grupal</button></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q6">Confirmar respuesta</button></div>
       <div class="feedback-block hide" id="fb-q6"></div>
     </fieldset>
     <fieldset data-q="q7" data-type="num" class="q-block hide"
@@ -189,7 +190,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
       <div class="ctx"><b>Ventana terapéutica.</b> \(C(t)=-t^2+10t\) (mg/L). Eficaz si \(C\ge16\); tóxico si \(C&gt;24\).</div>
       <p class="q-stem">¿Cuántas horas dura el intervalo en que el antibiótico es eficaz?</p>
       <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q7" data-correct="6" data-tol="0.01" placeholder="Respuesta…"><span class="num-unit">h</span></div>
-      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q7">Confirmar respuesta grupal</button></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q7">Confirmar respuesta</button></div>
       <div class="feedback-block hide" id="fb-q7"></div>
     </fieldset>
     <fieldset data-q="q8" data-type="num" class="q-block hide"
@@ -198,7 +199,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
       <div class="ctx"><b>Ventana terapéutica.</b> \(C(t)=-t^2+10t\) (mg/L). Eficaz si \(C\ge16\); tóxico si \(C&gt;24\).</div>
       <p class="q-stem">¿Cuántas horas suma en total la ventana terapéutica (eficaz y no tóxico)?</p>
       <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q8" data-correct="4" data-tol="0.01" placeholder="Respuesta…"><span class="num-unit">h</span></div>
-      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q8">Confirmar respuesta grupal</button></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q8">Confirmar respuesta</button></div>
       <div class="feedback-block hide" id="fb-q8"></div>
     </fieldset>
     <fieldset data-q="q9" data-type="mc" class="q-block hide"
@@ -211,7 +212,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
       <div class="alt"><input type="radio" name="q9" value="c"><label>\(|G-85|\le30\)</label></div>
       <div class="alt"><input type="radio" name="q9" value="d"><label>\(|G-100|\le70\)</label></div>
       <div class="alt"><input type="radio" name="q9" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
-      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q9">Confirmar respuesta grupal</button></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q9">Confirmar respuesta</button></div>
       <div class="feedback-block hide" id="fb-q9"></div>
     </fieldset>
     <fieldset data-q="q10" data-type="num" class="q-block hide"
@@ -220,7 +221,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
       <div class="ctx"><b>Tolerancias.</b> Glucemia normal en ayunas: \(70\le G\le100\) mg/dL.</div>
       <p class="q-stem">En mmol/L (se divide por 18), ¿cuál es el límite superior del rango normal? (2 decimales)</p>
       <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q10" data-correct="5.56" data-tol="0.01" placeholder="Respuesta…"><span class="num-unit">mmol/L</span></div>
-      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q10">Confirmar respuesta grupal</button></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q10">Confirmar respuesta</button></div>
       <div class="feedback-block hide" id="fb-q10"></div>
     </fieldset>
     <fieldset data-q="q11" data-type="mc" class="q-block hide"
@@ -233,7 +234,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
       <div class="alt"><input type="radio" name="q11" value="c"><label>Para todo \(n\ge1\)</label></div>
       <div class="alt"><input type="radio" name="q11" value="d"><label>Solo para \(n\) impar</label></div>
       <div class="alt"><input type="radio" name="q11" value="e" data-na="1"><label>Ninguna de las anteriores</label></div>
-      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q11">Confirmar respuesta grupal</button></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q11">Confirmar respuesta</button></div>
       <div class="feedback-block hide" id="fb-q11"></div>
     </fieldset>
     <fieldset data-q="q12" data-type="num" class="q-block hide"
@@ -242,14 +243,14 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
       <div class="ctx"><b>¿Cuándo gana \(2^n\)?</b> Comparación de \(2^n\) con \(n^2\) para enteros positivos.</div>
       <p class="q-stem">¿Cuál es el menor entero \(n\) que cumple \(n^2-2n-1\ge0\)?</p>
       <div class="num-input-wrap"><input type="text" class="num-ans" data-q="q12" data-correct="3" data-tol="0" placeholder="Respuesta…"><span class="num-unit"></span></div>
-      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q12">Confirmar respuesta grupal</button></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn small" data-confirm="q12">Confirmar respuesta</button></div>
       <div class="feedback-block hide" id="fb-q12"></div>
     </fieldset>
   </section>
 
   <!-- ═══ PASO 3: RESULTADOS ═══ -->
   <section id="sec-resultados" class="card hide">
-    <h2 style="margin-top:0;color:var(--primary-700)">Resultados del grupo</h2>
+    <h2 style="margin-top:0;color:var(--primary-700)">Resultados</h2>
     <div id="lista-integrantes" class="muted"></div>
     <table class="res" id="tabla-resumen">
       <tr><th>Correctas</th><th>Puntos</th><th>Logro</th><th>Tiempo</th><th>Estado</th></tr>
@@ -260,7 +261,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
     <div class="row" style="justify-content:flex-end;margin-top:14px">
       <button class="btn success" onclick="generarPDF()">📄 Generar PDF</button>
     </div>
-    <p class="footer-note">Recuerden: en el papel, las afirmaciones de verdadero o falso deben quedar <b>justificadas</b>.</p>
+    <p class="footer-note">Recuerda: en el papel, las afirmaciones de verdadero o falso deben quedar <b>justificadas</b>.</p>
   </section>
 
   <div id="informe-pdf">
@@ -272,7 +273,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--primary-700);margin-t
 
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const CFG={minInt:2,maxInt:4,esquema:'puntaje',puntajeMax:null,decimalNota:1,feedback:true};
+const CFG={minInt:1,maxInt:4,esquema:'puntaje',puntajeMax:null,decimalNota:1,feedback:true};
 function mjxTypeset(nodes){
   if(window.MathJax && MathJax.typesetPromise) return nodes?MathJax.typesetPromise(nodes):MathJax.typesetPromise();
   return Promise.resolve();
@@ -317,7 +318,7 @@ function shuffleMC(){
 /* ── Registro ── */
 $('#btn-start').addEventListener('click',()=>{
   integrantes=$$('.int').map(i=>i.value.trim()).filter(Boolean);
-  if(integrantes.length<CFG.minInt){alert(`Ingresen al menos ${CFG.minInt} integrantes.`);return}
+  if(integrantes.length<CFG.minInt){alert('Escribe al menos un nombre para comenzar.');return}
   $$('.int').forEach(i=>i.disabled=true); $('#btn-start').disabled=true;
   $('#sec-registro').classList.add('hide'); $('#sec-evaluacion').classList.remove('hide');
   setStep(2); buildDots(); startTimer(); showOnly(qIds[0]);
@@ -345,12 +346,12 @@ $$('.q-block button[data-confirm]').forEach(btn=>{
     let ok=false;
     if(tipo==='mc'||tipo==='vf'){
       const sel=document.querySelector(`input[name="${qid}"]:checked`);
-      if(!sel){alert('Seleccionen una alternativa.');return}
+      if(!sel){alert('Elige una alternativa.');return}
       ok = tipo==='mc' ? sel.dataset.correct==='1' : sel.value===fs.dataset.ans;
       grupo.answers[qid] = tipo==='mc' ? (sel.nextElementSibling.querySelector('.opt-letter')?.textContent||'') + ' ' + sel.nextElementSibling.textContent.replace(/^[a-e]\)\s*/,'') : (sel.value==='V'?'Verdadero':'Falso');
     } else {
       const inp=document.querySelector(`.num-ans[data-q="${qid}"]`);
-      if(!inp.value.trim()){alert('Ingresen una respuesta numérica.');return}
+      if(!inp.value.trim()){alert('Escribe una respuesta numérica.');return}
       const v=parseNum(inp.value), c=parseFloat(inp.dataset.correct), tol=parseFloat(inp.dataset.tol??'0.01');
       ok=!isNaN(v)&&Math.abs(v-c)<=tol+1e-9; grupo.answers[qid]=inp.value;
     }
@@ -394,12 +395,12 @@ function grade(){
   return {puntos,correctas,max,logro:Math.round(100*puntos/max)};
 }
 function mensajeMotivacional(p){
-  if(p>=85) return '🎉 ¡Excelente trabajo! Dominan muy bien el tema.';
-  if(p>=55) return '👍 ¡Buen esfuerzo! Hay aspectos por reforzar: revisen las explicaciones de las preguntas falladas.';
-  return '💪 Sigan practicando: repasen el apunte de la Sesión 4 y los errores frecuentes.';
+  if(p>=85) return '🎉 ¡Excelente trabajo! Muy buen dominio del tema.';
+  if(p>=55) return '👍 ¡Buen esfuerzo! Hay aspectos por reforzar: conviene revisar las explicaciones de las preguntas falladas.';
+  return '💪 A seguir practicando: conviene repasar el apunte de la Sesión 4 y los errores frecuentes.';
 }
 function buildResults(){
-  $('#lista-integrantes').innerHTML='<b>Integrantes:</b> '+integrantes.join(' · ');
+  $('#lista-integrantes').innerHTML=(integrantes.length>1?'<b>Integrantes:</b> ':'<b>Estudiante:</b> ')+integrantes.join(' · ');
   $('#cell-corr').textContent=`${grupo.correctas} de ${qIds.length}`;
   $('#cell-puntos').textContent=`${grupo.puntos}/${grupo.max}`;
   $('#cell-nota').textContent=`${grupo.logro} %`;
@@ -418,7 +419,7 @@ function buildResults(){
 /* ── PDF ── */
 async function generarPDF(){
   $('#pdf-meta').textContent=`Generado: ${nowStamp()} · UCM`;
-  const nombres=integrantes.map((n,i)=>`<div style="margin:3px 0"><strong>${i+1}.</strong> ${n}</div>`).join('');
+  const nombres=integrantes.map((n,i)=>`<div style="margin:3px 0">${integrantes.length>1?`<strong>${i+1}.</strong> `:''}${n}</div>`).join('');
   const retro=qIds.map(q=>{
     const ok=grupo.correct[q], fb=$('#fb-'+q); let fbTxt='';
     if(fb){const cl=fb.cloneNode(true); cl.querySelector('.btn-continuar')?.closest('div')?.remove();
@@ -427,10 +428,10 @@ async function generarPDF(){
                :`<span style="background:#fef2f2;color:#991b1b;border:1px solid #fecaca;padding:2px 8px;border-radius:999px;font-size:.82rem;font-weight:700">✗ Incorrecta</span>`;
     return `<div style="margin-bottom:10px;padding:8px 12px;border:1px solid #e2e8f0;border-radius:10px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><strong style="font-size:.92rem">${qLabels[q]}</strong>${est}</div>
-      <div style="font-size:.9rem;color:#64748b;margin-top:4px">Respuesta del grupo: ${grupo.answers[q]}</div>${fbTxt}</div>`;
+      <div style="font-size:.9rem;color:#64748b;margin-top:4px">Respuesta: ${grupo.answers[q]}</div>${fbTxt}</div>`;
   }).join('');
   const cont=document.createElement('div');
-  cont.innerHTML=`<div style="margin-bottom:14px"><h3 style="margin:0 0 4px 0;color:#1e40af">Integrantes del equipo</h3>${nombres}</div>
+  cont.innerHTML=`<div style="margin-bottom:14px"><h3 style="margin:0 0 4px 0;color:#1e40af">${integrantes.length>1?'Integrantes':'Estudiante'}</h3>${nombres}</div>
     <div style="border:1px solid #e5e7eb;padding:10px;border-radius:12px">${$('#tabla-resumen').outerHTML}</div>
     ${$('#msg-motivacional').outerHTML}
     <div style="margin-top:14px"><h3 style="margin:0 0 8px 0;color:#1e40af">Retroalimentación por pregunta</h3>${retro}</div>`;
