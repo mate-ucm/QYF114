@@ -181,6 +181,7 @@ footer{text-align:center;color:var(--text-muted);font-size:.8rem;padding:1.2rem;
 .mcard .fc,.mcard .bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center}
 .mcard .bk{font-variant-numeric:lining-nums!important;background:linear-gradient(135deg,var(--ucm-blue),var(--ucm-dark));color:var(--ucm-gold);font:600 2rem 'Playfair Display',serif}
 .mcard .fc{background:#fff;border:3px solid var(--ucm-blue);transform:rotateY(180deg);font-size:1.35rem}
+@media (max-width:480px){.mem-grid{grid-template-columns:repeat(2,1fr)!important}.mcard .fc{font-size:1rem}}
 .mcard.done .fc{background:var(--success-light);border-color:var(--success)}
 .mcard.wrong .fc{background:var(--root-light);border-color:var(--root-color)}
 /* Relámpago */
