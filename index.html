@@ -24,6 +24,8 @@
 ║  • Una unidad con "sesiones": [] aparece como "Próximamente" y       ║
 ║    muestra sus "temas".                                              ║
 ║  • "imprimible": agrega un segundo botón con la versión en PDF.      ║
+║  • Profesores: lista "profesores" (seccion, nombre, correo,          ║
+║    consultas). Si "nombre" está vacío, no se muestra.                ║
 ║  • Cuidado con las comas: cada elemento va separado por coma, pero   ║
 ║    el último de una lista no la lleva.                               ║
 ╚══════════════════════════════════════════════════════════════════════╝
@@ -36,6 +38,16 @@
     "carrera": "Química y Farmacia",
     "vista": "estudiante"
   },
+  "inicio": [
+    { "t": "Al comenzar el curso", "d": "Mira [¿Cómo se organiza cada sesión?](General/esquema_sesion_QYF114.pdf) y [Siete ideas para estudiar mejor](General/QYF114_estudiar_mejor.pdf)." },
+    { "t": "En cada clase", "d": "Abre la unidad, busca la sesión y ten a mano su apunte." },
+    { "t": "Después de cada clase", "d": "Completa el apunte, resuelve el refuerzo (M7) y practica con el juego o la escena interactiva de la sesión." },
+    { "t": "Antes del taller evaluado y de la prueba", "d": "Para el taller, termina los refuerzos; para la prueba, resuelve la guía final. Lleva impreso y sin anotaciones el formulario oficial." }
+  ],
+  "profesores": [
+    { "seccion": "", "nombre": "Claudio del Pino O.", "correo": "cdelpino@ucm.cl", "consultas": "" },
+    { "seccion": "", "nombre": "", "correo": "", "consultas": "" }
+  ],
   "general": [
     {
       "tipo": "programa",
@@ -835,6 +847,15 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline
 .selec{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#e4eef0;border:1px solid #bcd3d8;border-left:6px solid #134e5a;border-radius:12px;padding:10px 16px;margin-bottom:18px;scroll-margin-top:120px}
 .selec .btn{margin-left:auto}
 @media (max-width:760px){.mcols{grid-template-columns:1fr}.mcol,.mcol:last-child{padding:12px 0 0;border-left:none}.mcol:first-child{padding-top:0}}
+/* Empieza aquí y profesores */
+.ci{--s:#fffbea;--f:#7b5a00;--b:#e9d9a6}
+.ini{display:grid;grid-template-columns:1.9fr 1fr;gap:6px 28px;padding:14px 20px 18px}
+.ini h3{margin:0 0 8px;font-size:1rem;color:var(--f)}
+.ini ol{margin:0;padding-left:22px}.ini li{margin:0 0 7px;line-height:1.45}
+.ini a{color:#1a4f86;font-weight:600}
+.prof{margin:0 0 10px;line-height:1.45}.prof b{display:block}
+.ini .tip{margin:0;color:var(--muted);font-size:.9rem;line-height:1.45}
+@media (max-width:760px){.ini{grid-template-columns:1fr;gap:16px}}
 </style>
 </head>
 <body>
@@ -885,6 +906,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline
 </div></div>
 
 <main>
+  <div id="inicio"></div>
   <div id="next"></div>
   <div id="selec"></div>
   <div class="arriba"><div id="general"></div><div id="mapa"></div></div>
@@ -961,7 +983,19 @@ function comp(docs){
   return L.length?`<div class="comp"><h4>Trabajo autónomo complementario</h4><div class="docs">${L.map(docHTML).join('')}</div></div>`:'';
 }
 
+/* Empieza aquí + profesores. Un profesor sin "nombre" no se muestra. En "d" se puede poner [texto](enlace). */
+function inicio(){
+  const L=D.inicio||[], P=(D.profesores||[]).filter(p=>p.nombre), caja=document.getElementById('inicio');
+  if(!L.length&&!P.length) return;
+  const enl=s=>esc(s).replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+  caja.innerHTML=`<details class="unit ci" open><summary><span class="u">👋</span><h2>Empieza aquí</h2><span class="car" style="margin-left:auto">▶</span></summary>
+    <div class="ini"><section><h3>Cómo usar este sitio</h3><ol>${L.map(x=>`<li><b>${esc(x.t)}.</b> ${enl(x.d)}</li>`).join('')}</ol></section>
+    <section><h3>¿A quién preguntar?</h3>${P.map(p=>`<p class="prof">${p.seccion?`Sección ${esc(p.seccion)}`:''}<b>${esc(p.nombre)}</b>${p.correo?`<a href="mailto:${esc(p.correo)}?subject=${encodeURIComponent('QYF 114: consulta')}">${esc(p.correo)}</a>`:''}${p.consultas?`<br>Consultas: ${esc(p.consultas)}`:''}</p>`).join('')}
+    <p class="tip">Al escribir, indica tu nombre, tu sección y el ejercicio.</p></section></div></details>`;
+}
+
 function render(){
+  document.getElementById('inicio').style.display = sel||texto||filtro!=='todos' ? 'none' : '';
   seleccion();
   const nx=proxima();
   /* Próxima clase */
@@ -1097,5 +1131,5 @@ document.getElementById('foot').textContent=`${C.curso} · ${C.codigo} · Univer
 if(DOCENTE) document.getElementById('export').onclick=exportar; else document.getElementById('export').remove();
 document.getElementById('q').oninput=e=>{sel=null;texto=e.target.value.trim().toLowerCase();render();};
 document.getElementById('toggleAll').onclick=e=>{const all=[...document.querySelectorAll('details.unit')];const abrir=all.some(x=>!x.open);all.forEach(x=>x.open=abrir);e.target.textContent=abrir?'Contraer todo':'Expandir todo';};
-mapa(); chips(); render();
+mapa(); chips(); inicio();render();
 </script></body></html>
