@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QYF 114 · Diagrama de flujo · U3 S1</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<style>
+:root{--azul:#1a3a5c;--osc:#0d1f30;--cl:#e8eef4;--oro:#c8a84b;--cafe:#7b3f00;--ambar:#fff3e0;--verde:#2d6a4f;--vcl:#d8f3dc;--rojo:#8b1a1a;--rcl:#fdecea;--tx:#1a1a2e;--bd:#b9c7d8}
+*{box-sizing:border-box}
+body{margin:0;font:19px/1.5 'Source Sans 3',system-ui,sans-serif;color:var(--tx);background:#fff}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:600;margin:0}
+header{background:var(--osc);color:#fff;padding:16px 28px}
+header h1{font-size:30px}header p{margin:2px 0 0}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:10px 28px;background:#fff;border-bottom:3px solid var(--oro);position:sticky;top:0;z-index:5}
+button{font:600 18px 'Source Sans 3',system-ui,sans-serif;border:2px solid var(--azul);background:#fff;color:var(--azul);padding:7px 15px;border-radius:7px;cursor:pointer}
+button:hover{background:var(--cl)}
+button.on,button.pr{background:var(--azul);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+#rec{display:grid;grid-template-columns:minmax(330px,1fr) minmax(480px,1.25fr);grid-template-areas:"c d" "p d";grid-template-rows:auto 1fr;gap:18px 30px;padding:20px 28px;max-width:1500px;margin:auto}
+#ctl{grid-area:c}#rg{grid-area:p}#dg{grid-area:d}
+h2{color:var(--azul);font-size:24px;margin-bottom:8px}
+.fila{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+#ej button{padding:5px 13px}
+#enun{font-size:21px;margin:10px 0 4px}
+#va{background:var(--cl);padding:10px 14px;border-radius:7px;font-size:21px;overflow-x:auto;min-height:60px}
+#ahora{border-left:6px solid var(--oro);padding:4px 0 4px 14px;margin:14px 0;min-height:96px}
+#ahora b.t{display:block;font-size:21px;color:var(--azul)}
+.ok{color:var(--verde);font-weight:700}.no{color:var(--rojo);font-weight:700}
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.rec{display:block;width:100%;max-width:430px;height:auto;margin-top:8px}
+#pasos{padding-left:26px;margin:0}#pasos li{margin:6px 0}
+#caja{overflow:auto;max-height:calc(100vh - 150px);border:1px solid var(--bd);border-radius:7px;position:relative}
+#caja svg{display:block;width:100%;min-width:600px;height:auto}
+svg text{font-family:'Source Sans 3',system-ui,sans-serif;font-size:19px;fill:var(--tx)}
+svg .e{fill:none;stroke:#5b6b7d;stroke-width:2}
+svg .e.on{stroke:var(--azul);stroke-width:5}
+svg .lb{font-weight:700;font-size:19px}
+svg g.n .f{stroke-width:2;transition:stroke-width .2s}
+svg g.n.act .f{stroke-width:6}svg g.n.act text{font-weight:700}
+svg.run g.n:not(.v){opacity:.45}
+.ley{align-items:center;display:flex;gap:18px;flex-wrap:wrap;font-size:17px;margin:0 0 8px}
+.ley svg{width:34px;height:18px;vertical-align:-3px;margin-right:5px}
+#caja.todo svg{min-width:0;max-height:calc(100vh - 175px)}#todo{padding:3px 12px;font-size:17px;margin-left:auto}
+#quiz{display:none;max-width:900px;margin:auto;padding:20px 28px}
+.q{border-top:1px solid var(--bd);padding:14px 0}.q label{display:block;margin:5px 0;cursor:pointer}
+.q input{width:18px;height:18px;margin-right:8px}
+footer{text-align:center;font-size:15px;color:#4a5568;padding:14px}
+#va{font-size:20px}
+@media(max-width:500px){#va{font-size:17px;padding:10px 6px}}
+@media(max-width:980px){#rec{display:block;padding:14px}#dg{margin:14px 0}#caja{max-height:55vh}header,nav{padding:10px 14px}header h1{font-size:25px}nav{gap:6px}nav button{padding:5px 10px;font-size:16px}#quiz{padding:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{nav,#ctl,#rg{display:none!important}#rec{display:block}#caja{max-height:none;overflow:visible;border:0}}
+</style>
+</head>
+<body>
+<header><h1>Diagrama de flujo: ¿qué modelo es?</h1><p>Matemáticas I, Química y Farmacia (QYF 114). Unidad 3, sesión 1.</p></header>
+<nav id="tabs"><button data-t="M">Recorre el diagrama</button><button data-t="Q">Ponte a prueba</button></nav>
+<main id="rec">
+<section id="ctl">
+ <h2 id="tit"></h2>
+ <div class="fila" id="ej" aria-label="Ejemplos"></div>
+ <div id="enun"></div>
+ <div id="va"></div>
+ <div id="ahora" aria-live="polite"></div>
+ <div class="fila"><span id="acc" class="fila" style="margin:0"></span><button id="rei">Empezar de nuevo</button></div>
+</section>
+<section id="dg">
+ <div class="ley"><span><svg viewBox="0 0 34 18"><path d="M8,1H26L33,9L26,17H8L1,9Z" fill="#fff3e0" stroke="#7b3f00" stroke-width="2"/></svg>pregunta</span><span><svg viewBox="0 0 34 18"><rect x="1" y="1" width="32" height="16" rx="3" fill="#e8eef4" stroke="#1a3a5c" stroke-width="2"/></svg>acción</span><span><svg viewBox="0 0 34 18"><rect x="1" y="1" width="32" height="16" rx="8" fill="#1a3a5c"/></svg>inicio y fin</span><button id="todo" aria-pressed="false">Ver completo</button></div>
+ <div id="caja"></div>
+</section>
+<section id="rg"><h2>Tu recorrido</h2><ol id="pasos"></ol></section>
+</main>
+<main id="quiz"><h2>Ponte a prueba</h2><p>Recorre el diagrama con lápiz y papel, y elige tu respuesta.</p><div class="fila"><button class="pr" id="nq">Nuevos ejercicios</button><b id="pt"></b></div><div id="qs"></div></main>
+<footer>Departamento de Matemática, Física y Estadística, UCM. Elaborado con asistencia de Claude (Anthropic).</footer>
+<script>
+const $=i=>document.getElementById(i), m=s=>'\\('+s+'\\)';
+function tx(el,h){h=h.replace(/\\\([\s\S]*?\\\)/g,t=>t.replace(/</g,'&lt;').replace(/>/g,'&gt;'));el.innerHTML=h;if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetClear([el]);MathJax.typesetPromise([el]).catch(()=>{})}}
+// ---------- geometría ----------
+const L=40,W=340,CX=L+W/2,R=L+W,S=440,SW=280,BX=742,H=62,P=98,Y=i=>14+i*P;
+const nodo=(id,t,col,fila,txt)=>({id,t,x:col?S:L,w:col?SW:W,y:Y(fila),txt});
+const baja=(a,b,l)=>({a,b,l,d:N=>`M${CX},${N[a].y+H}V${N[b].y-2}`,p:N=>[CX-32,N[a].y+H+22]});
+const lado=(a,b,l)=>({a,b,l,d:N=>`M${R},${N[a].y+H/2}H${S-2}`,p:N=>[R+18,N[a].y+H/2-8]});
+const bus=(a,b)=>({a,b,d:N=>`M${S+SW},${N[a].y+H/2}H${BX}V${N[b].y-18}H${CX}V${N[b].y-2}`});
+const bajaS=(a,b,l)=>({a,b,l,d:N=>`M${S+SW/2},${N[a].y+H}V${N[b].y-2}`,p:N=>[S+SW/2-24,N[a].y+H+22]});
+const vuelve=(a,b)=>({a,b,d:N=>`M${S+SW/2},${N[a].y+H}V${N[b].y-18}H${CX}V${N[b].y-2}`});
+const D={M:{tit:'De la tabla al modelo',h:Y(10)+H+14,
+ n:[nodo('ini','T',0,0,['INICIO']),nodo('d0','D',0,1,['¿Cambia el paso','entre los valores de x?']),nodo('p1','P',0,2,['Calcula las diferencias:','cada valor de y menos el anterior']),
+ nodo('d1','D',0,3,['¿Las diferencias son','constantes (o casi)?']),nodo('p2','P',0,4,['Calcula los cocientes: cada valor','de y dividido por el anterior']),
+ nodo('d2','D',0,5,['¿Los cocientes son','constantes (o casi)?']),nodo('p3','P',0,6,['Calcula las segundas diferencias:','diferencias de las diferencias']),
+ nodo('d3','D',0,7,['¿Las segundas diferencias','son constantes (o casi)?']),nodo('n','P',0,8,['No es ninguno de','estos tres modelos']),nodo('fin','T',0,10,['FIN']),
+ nodo('a0','P',1,1,['Trabaja con los valores de x','que tienen el mismo paso']),nodo('a1','P',1,3,['Modelo lineal','y = mx + b']),nodo('a2','P',1,5,['Modelo exponencial','y = C · aˣ']),
+ nodo('a3','P',1,7,['Modelo cuadrático','y = ax² + bx + c']),nodo('f','P',1,8,['Encuentra la fórmula']),nodo('v','P',1,9,['Compruébala con','otro dato de la tabla'])],
+ e:[baja('ini','d0'),baja('d0','p1','no'),baja('p1','d1'),baja('d1','p2','no'),baja('p2','d2'),baja('d2','p3','no'),baja('p3','d3'),baja('d3','n','no'),baja('n','fin'),
+ lado('d0','a0','sí'),lado('d1','a1','sí'),lado('d2','a2','sí'),lado('d3','a3','sí'),vuelve('a0','p1'),bajaS('a3','f'),bajaS('f','v'),vuelve('v','fin'),
+ ...['a1','a2'].map(a=>({a,b:'f',d:N=>`M${S+SW},${N[a].y+H/2}H${BX}V${N.f.y-18}H${S+SW/2}V${N.f.y-2}`}))]}};
+const COL={T:['#1a3a5c','#1a3a5c'],P:['#e8eef4','#1a3a5c'],D:['#fff3e0','#7b3f00']};
+function pinta(k){const d=D[k],N={};d.n.forEach(n=>N[n.id]=n);
+ let s=`<svg viewBox="0 0 756 ${d.h}" role="img" aria-label="Diagrama de flujo: ${d.tit}"><defs><marker id="f" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="11" refY="6" orient="auto"><path d="M0,0L12,6L0,12z" fill="#1a3a5c"/></marker></defs>`;
+ d.e.forEach(e=>{s+=`<path class="e" data-e="${e.a}-${e.b}" d="${e.d(N)}" marker-end="url(#f)"/>`});
+ d.e.forEach(e=>{if(e.l){const[x,y]=e.p(N);s+=`<text class="lb" x="${x}" y="${y}">${e.l}</text>`}});
+ d.n.forEach(n=>{const[f,c]=COL[n.t],cx=n.x+n.w/2,at=`class="f" fill="${f}" stroke="${c}"`,z=22;
+  const forma=n.t==='D'?`<path ${at} d="M${n.x+z},${n.y}H${n.x+n.w-z}L${n.x+n.w},${n.y+H/2}L${n.x+n.w-z},${n.y+H}H${n.x+z}L${n.x},${n.y+H/2}Z"/>`:n.t==='T'?`<rect ${at} x="${cx-85}" y="${n.y+8}" width="170" height="${H-8}" rx="27"/>`:`<rect ${at} x="${n.x}" y="${n.y}" width="${n.w}" height="${H}" rx="6"/>`;
+  const y0=n.y+H/2+6-(n.txt.length-1)*11+(n.t==='T'?4:0),largo=Math.max(...n.txt.map(t=>t.length)),fs=n.x===S&&largo>30?17:19;
+  s+=`<g class="n" id="n_${n.id}">${forma}<text text-anchor="middle" y="${y0}" style="${n.t==='T'?'fill:#fff;font-weight:700;letter-spacing:1px':''};font-size:${fs}px">${n.txt.map((t,i)=>`<tspan x="${cx}" dy="${i?22:0}">${t}</tspan>`).join('')}</text></g>`});
+ $('caja').innerHTML=s+'</svg>'}
+// ---------- ejemplos: [nodo, respuesta ('' si es acción), explicación, cómo va la expresión] ----------
+const ini=t=>['ini','',t], fin=t=>['fin','','<b>Llegaste al final.</b> '+t];
+const cf=v=>typeof v==='string'?v:String(v).replace('.','{,}').replace('-','{-}');
+const tab=(X,Yy,fil=[],vx='x',vy='y')=>'\\begin{array}{r|'+'r'.repeat(X.length)+'}'+[[vx,...X],[vy,...Yy]].map(r=>r.map(cf).join('&')).join('\\\\\\hline ')+fil.map(([t,k,...v])=>'\\\\'+(k===1?'\\hline ':'')+'\\text{'+t+'}'+'&'.repeat(k)+'&'+v.map(cf).join('&')).join('')+'\\end{array}';
+// gráfico de los datos con la curva del modelo
+const graf=(X,Yy,f)=>{const a=Math.min(...X),z=Math.max(...X),lo=Math.min(0,...Yy),hi=Math.max(...Yy),u=x=>40+300*(x-a)/(z-a),w=y=>150-130*(y-lo)/(hi-lo);let p='';
+ if(f)for(let i=0;i<=80;i++){const x=a+(z-a)*i/80;p+=(i?'L':'M')+u(x).toFixed(1)+','+w(f(x)).toFixed(1)}
+ return `<svg class="rec" viewBox="0 0 370 180" role="img" aria-label="Gráfico de los datos"><path d="M40,8V150H358" fill="none" stroke="#5b6b7d" stroke-width="2"/>${p?`<path d="${p}" fill="none" stroke="#1a3a5c" stroke-width="3"/>`:''}`+X.map((x,i)=>`<circle cx="${u(x)}" cy="${w(Yy[i])}" r="6" fill="#c8a84b" stroke="#0d1f30" stroke-width="2"/><text x="${u(x)}" y="173" text-anchor="middle" style="font-size:16px">${x}</text>`).join('')+'</svg>'};
+const NO0=['d0','no','El paso es siempre 1.'],DI='diferencias',CO='cocientes',SE='segundas';
+const E1=[[0,1,2,3,4],[500,480,460,440,420]],E2=[[0,1,2,3,4],[5,15,45,135,405]],E3=[[0,1,2,3,4],[4,3,6,13,24]],E4=[[0,1,2,3,4],[150,105,74,51,36]],E5=[[0,2,4,6,8],[7,13,19,25,31]],E6=[[0,3,6,9],[100,800,6400,51200]],E7=[[0,1,2,3,4],[0,1,8,27,64]],E8=[[0,1,2,3,5],[4,8,16,32,128]],E8b=[[0,1,2,3],[4,8,16,32]];
+const d2=[DI,1,-1,3,7,11],d7=[DI,1,1,7,19,37];
+const EJ={M:[
+{x:tab(...E1,[],'t','V'),c:'Una bolsa de suero tiene 500 mL. La tabla muestra el volumen \\(V\\), en mL, que queda después de \\(t\\) minutos.',p:[ini('Comenzamos con la tabla.'),NO0,['p1','','\\(480-500=-20\\), \\(460-480=-20\\), y así con los demás.',tab(...E1,[[DI,1,-20,-20,-20,-20]],'t','V')],['d1','sí','Todas las diferencias son \\(-20\\).'],
+ ['a1','','En cada minuto se suma lo mismo: \\(-20\\).'],['f','','El paso es 1, entonces \\(m=-20\\). El valor inicial es 500.'+graf(...E1,x=>500-20*x),'V=500-20t'],['v','','Con \\(t=4\\): \\(500-20\\cdot4=420\\). Coincide.'],fin('El modelo es lineal: \\(V=500-20t\\).')]},
+{x:tab(...E2),p:[ini('Comenzamos con la tabla.'),NO0,['p1','','A cada valor le restamos el anterior.',tab(...E2,[[DI,1,10,30,90,270]])],['d1','no','Las diferencias son 10, 30, 90 y 270.'],['p2','','\\(15\\div5=3\\), \\(45\\div15=3\\), y así con los demás.',tab(...E2,[[CO,1,3,3,3,3]])],['d2','sí','Todos los cocientes son 3.'],
+ ['a2','','En cada paso se multiplica por lo mismo: 3.'],['f','','El paso es 1, entonces \\(a=3\\). El valor inicial es \\(C=5\\).'+graf(...E2,x=>5*3**x),'y=5\\cdot3^x'],['v','','Con \\(x=4\\): \\(5\\cdot3^4=5\\cdot81=405\\). Coincide.'],fin('El modelo es exponencial: \\(y=5\\cdot3^x\\).')]},
+{x:tab(...E3),p:[ini('Comenzamos con la tabla.'),NO0,['p1','','A cada valor le restamos el anterior.',tab(...E3,[d2])],['d1','no','Las diferencias son \\(-1\\), 3, 7 y 11.'],['p2','','\\(3\\div4=0{,}75\\) y \\(6\\div3=2\\).',tab(...E3,[[CO,1,0.75,2,'2{,}17','1{,}85']])],['d2','no','Los dos primeros ya son distintos.'],
+ ['p3','','Restamos las diferencias: \\(3-(-1)=4\\), \\(7-3=4\\), \\(11-7=4\\).',tab(...E3,[d2,[SE,2,4,4,4]])],['d3','sí','Todas las segundas diferencias son 4.'],['a3','','Con paso 1, la segunda diferencia es \\(2a\\).'],
+ ['f','','\\(2a=4\\), entonces \\(a=2\\). Con \\(x=0\\), \\(c=4\\). Con \\(x=1\\), \\(2+b+4=3\\), entonces \\(b=-3\\).'+graf(...E3,x=>2*x*x-3*x+4),'y=2x^2-3x+4'],['v','','Con \\(x=4\\): \\(32-12+4=24\\). Coincide.'],fin('El modelo es cuadrático: \\(y=2x^2-3x+4\\).')]},
+{x:tab(...E4,[],'t','C'),c:'Datos medidos: concentración \\(C\\) de un fármaco en la sangre, en mg/L, después de \\(t\\) horas.',p:[ini('Comenzamos con la tabla. Como son datos medidos, basta que los valores sean casi constantes.'),NO0,['p1','','A cada valor le restamos el anterior.',tab(...E4,[[DI,1,-45,-31,-23,-15]],'t','C')],['d1','no','Van de \\(-45\\) a \\(-15\\): cambian mucho.'],
+ ['p2','','\\(105\\div150=0{,}70\\), \\(74\\div105\\approx0{,}70\\), y así con los demás.',tab(...E4,[[CO,1,'0{,}70','0{,}70','0{,}69','0{,}71']],'t','C')],['d2','sí','Son casi iguales: todos están cerca de 0,70.'],['a2','','Cada hora queda cerca del 70 % de lo anterior.'],['f','','El paso es 1, entonces \\(a\\approx0{,}7\\). El valor inicial es 150.'+graf(...E4,x=>150*.7**x),'C=150\\cdot(0{,}7)^t'],
+ ['v','','Con \\(t=4\\): \\(150\\cdot(0{,}7)^4\\approx36{,}0\\). En la tabla hay 36: el modelo sirve.'],fin('El modelo es exponencial: se elimina cerca del 30 % cada hora.')]},
+{x:tab(...E5),p:[ini('Comenzamos con la tabla.'),['d0','no','El paso es siempre 2. No es 1, pero no cambia.'],['p1','','A cada valor le restamos el anterior.',tab(...E5,[[DI,1,6,6,6,6]])],['d1','sí','Todas las diferencias son 6.'],['a1','','La diferencia es 6 cada vez que \\(x\\) aumenta en 2.'],
+ ['f','','Cuidado: \\(m\\) no es 6. Es la diferencia dividida por el paso: \\(m=\\frac62=3\\). Además, \\(b=7\\).'+graf(...E5,x=>3*x+7),'y=3x+7'],['v','','Con \\(x=8\\): \\(3\\cdot8+7=31\\). Coincide.'],fin('El modelo es lineal: \\(y=3x+7\\). Con \\(m=6\\) la comprobación falla: \\(6\\cdot8+7=55\\).')]},
+{x:tab(...E6,[],'t','N'),c:'Número \\(N\\) de bacterias de un cultivo después de \\(t\\) horas.',p:[ini('Comenzamos con la tabla.'),['d0','no','El paso es siempre 3.'],['p1','','A cada valor le restamos el anterior.',tab(...E6,[[DI,1,700,5600,44800]],'t','N')],['d1','no','Crecen mucho.'],['p2','','\\(800\\div100=8\\), \\(6400\\div800=8\\), \\(51\\,200\\div6400=8\\).',tab(...E6,[[CO,1,8,8,8]],'t','N')],['d2','sí','Todos los cocientes son 8.'],
+ ['a2','','Se multiplica por 8 cada 3 horas.'],['f','','Cuidado: \\(a\\) no es 8. En 3 horas se multiplica 3 veces por \\(a\\): \\(a^3=8\\), entonces \\(a=2\\).'+graf(...E6,x=>100*2**x),'N=100\\cdot2^t'],['v','','Con \\(t=6\\): \\(100\\cdot2^6=100\\cdot64=6400\\). Coincide.'],fin('El modelo es exponencial: \\(N=100\\cdot2^t\\). La población se duplica cada hora.')]},
+{x:tab(...E7),p:[ini('Comenzamos con la tabla.'),NO0,['p1','','A cada valor le restamos el anterior.',tab(...E7,[d7])],['d1','no','Las diferencias son 1, 7, 19 y 37.'],['p2','','El primer cociente sería \\(1\\div0\\), que no existe.',tab(...E7,[[CO,1,'\\text{no existe}',8,'3{,}38','2{,}37']])],['d2','no','Además, un modelo \\(C\\cdot a^x\\) nunca vale 0.'],
+ ['p3','','\\(7-1=6\\), \\(19-7=12\\), \\(37-19=18\\).',tab(...E7,[d7,[SE,2,6,12,18]])],['d3','no','Son 6, 12 y 18.'],['n','','No es lineal, ni exponencial, ni cuadrático.'+graf(...E7,null)],fin('Esta tabla es de \\(y=x^3\\), otro tipo de modelo. Decir «ninguno de los tres» también es una respuesta.')]},
+{x:tab(...E8),p:[ini('Comenzamos con la tabla.'),['d0','sí','De 0 a 3 el paso es 1, pero de 3 a 5 el paso es 2.'],['a0','','Dejamos \\(x=5\\) para el final y usamos 0, 1, 2 y 3.',tab(...E8b)],['p1','','A cada valor le restamos el anterior.',tab(...E8b,[[DI,1,4,8,16]])],['d1','no','Las diferencias son 4, 8 y 16.'],['p2','','Dividimos cada valor por el anterior.',tab(...E8b,[[CO,1,2,2,2]])],['d2','sí','Todos los cocientes son 2.'],
+ ['a2','','En cada paso se multiplica por 2.'],['f','','\\(a=2\\) y \\(C=4\\).'+graf(...E8,x=>4*2**x),'y=4\\cdot2^x'],['v','','Usamos el dato que dejamos aparte. Con \\(x=5\\): \\(4\\cdot2^5=4\\cdot32=128\\). Coincide.'],fin('Con la tabla completa, el último cociente habría sido \\(128\\div32=4\\), y parecería que no es exponencial.')]}]};
+let T='M',i=0,k=0,pend=false;
+const NM={Mp1:'Calcula las diferencias',Mp2:'Calcula los cocientes',Mp3:'Calcula las segundas diferencias',Ma1:'Modelo lineal',Ma2:'Modelo exponencial',Ma3:'Modelo cuadrático',Md1:'¿Son constantes las diferencias?',Md2:'¿Son constantes los cocientes?',Md3:'¿Son constantes las segundas diferencias?'};
+const nom=id=>NM[T+id]||D[T].n.find(n=>n.id===id).txt.join(' ');
+function abre(t){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+ $('rec').style.display=t==='Q'?'none':'';$('quiz').style.display=t==='Q'?'block':'none';if(t==='Q'){if(!Q.length)nuevo();return}
+ T=t;$('tit').textContent=D[t].tit;pinta(t);$('ej').innerHTML=EJ[t].map((_,j)=>`<button data-j="${j}" aria-label="Ejemplo ${j+1}">${j+1}</button>`).join('');
+ $('ej').insertAdjacentHTML('afterbegin','<span>Ejemplo:</span>');$('ej').querySelectorAll('button').forEach(b=>b.onclick=()=>elige(+b.dataset.j));elige(0)}
+function elige(j){i=j;k=0;$('ej').querySelectorAll('button').forEach((b,q)=>b.classList.toggle('on',q===j));const e=EJ[T][j];
+ $('enun').style.display=e.c?'':'none';tx($('enun'),e.c||'');tx($('va'),m('\\displaystyle '+e.x));$('pasos').innerHTML='';pinta(T);$('caja').scrollTop=0;
+ $('ahora').innerHTML=`<b class="t">¿Qué modelo corresponde a esta tabla?</b>Avanza paso a paso. En cada pregunta decides tú.`;
+ bot([['Comenzar',()=>paso(),1]])}
+function bot(l){$('acc').innerHTML='';l.forEach(([t,f,p])=>{const b=document.createElement('button');b.textContent=t;if(p)b.className='pr';b.onclick=f;$('acc').appendChild(b)})}
+function marca(){const p=EJ[T][i].p,ids=p.slice(0,k+1).map(q=>q[0]);$('caja').firstChild.classList.add('run');
+ D[T].n.forEach(n=>{const g=$('n_'+n.id);g.classList.toggle('v',ids.includes(n.id));g.classList.toggle('act',n.id===p[k][0])});
+ const pares=ids.slice(1).map((b,q)=>ids[q]+'-'+b);document.querySelectorAll('.e').forEach(e=>e.classList.toggle('on',pares.includes(e.dataset.e)));
+ const lb=document.querySelector('svg .lb');document.querySelectorAll('.e.on').forEach(e=>lb.before(e));
+ const c=$('caja'),r=$('n_'+p[k][0]).getBoundingClientRect(),q=c.getBoundingClientRect();
+ c.scrollTo({top:c.scrollTop+r.top-q.top-c.clientHeight/2+r.height/2,left:c.scrollLeft+r.left-q.left-(c.clientWidth-r.width)/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function paso(){const s=EJ[T][i].p[k];marca();if(s[1]){$('ahora').innerHTML=`<b class="t">${nom(s[0])}</b><span id="fb"></span>`;
+  bot([['Sí',()=>resp('sí'),1],['No',()=>resp('no'),1],['Mostrar',()=>resp(s[1],1)]])}else listo('')}
+function resp(r,ver){const s=EJ[T][i].p[k];if(r!==s[1]){$('fb').innerHTML='<span class="no">No coincide.</span> Mira de nuevo la tabla.';return}
+ listo(`<span class="ok">${ver?'La respuesta es':'Correcto:'} ${s[1]}.</span> `)}
+function listo(pre){const P=EJ[T][i].p,s=P[k],esFin=k===P.length-1;
+ tx($('ahora'),`<b class="t">${nom(s[0])}</b>${pre}${s[2]}`);if(s[3])tx($('va'),m('\\displaystyle '+s[3]));
+ const li=document.createElement('li');$('pasos').appendChild(li);tx(li,s[0]==='ini'||esFin?`<b>${nom(s[0])}.</b> ${s[2]}`:`<b>${nom(s[0])}${s[1]?'':'.'}</b> ${s[1]?`<b class="ok">${s[1][0].toUpperCase()+s[1].slice(1)}.</b> `:''}${s[2]}`);
+ if(esFin)bot(i<EJ[T].length-1?[['Siguiente ejemplo',()=>elige(i+1),1]]:[['Ponte a prueba',()=>abre('Q'),1]]);else bot([['Siguiente paso',()=>{k++;paso()},1]])}
+$('todo').onclick=()=>{const v=$('caja').classList.toggle('todo');$('todo').textContent=v?'Ver ampliado':'Ver completo';$('todo').setAttribute('aria-pressed',v);if(!v&&document.querySelector('svg.run'))marca()};
+$('rei').onclick=()=>elige(i);
+// ---------- ponte a prueba ----------
+const g=(X,Yy,o,w)=>({t:`¿Qué fórmula corresponde a esta tabla?<div style="margin:8px 0">\\(${tab(X,Yy)}\\)</div>`,o:o.map(t=>t[0]==='N'?t:'\\('+t+'\\)'),a:0,w}),U=[0,1,2,3],DD=[0,2,4,6],NN='Ninguna de estas fórmulas';
+const PQ=[g(U,[10,7,4,1],['y=10-3x','y=10x-3','y=10\\cdot(0{,}7)^x','y=10+3x'],'La diferencia es \\(-3\\) y el valor inicial es 10.'),
+ g(U,[2,8,32,128],['y=2\\cdot4^x','y=8^x','y=6x+2','y=4\\cdot2^x'],'El cociente es 4 y el valor inicial es 2.'),
+ g(U,[1,2,5,10],['y=x^2+1','y=2^x','y=x+1','y=2x^2+1'],'Las diferencias son 1, 3 y 5; las segundas diferencias son 2.'),
+ g(U,[64,32,16,8],['y=64\\cdot\\left(\\frac12\\right)^x','y=64-32x','y=64\\cdot2^x','y=32\\cdot\\left(\\frac12\\right)^x'],'El cociente es \\(\\frac12\\) y el valor inicial es 64.'),
+ g(DD,[5,9,13,17],['y=2x+5','y=4x+5','y=2x+9','y=5\\cdot2^x'],'La diferencia es 4, pero el paso es 2: \\(m=\\frac42=2\\).'),
+ g(DD,[3,12,48,192],['y=3\\cdot2^x','y=3\\cdot4^x','y=9x+3','y=12^x'],'El cociente es 4 con paso 2: \\(a^2=4\\), entonces \\(a=2\\).'),
+ g(U,[0,2,6,12],['y=x^2+x','y=2x','y=2x^2','y=2^x'],'Las segundas diferencias son 2, entonces \\(a=1\\). Con \\(x=1\\), \\(1+b=2\\): \\(b=1\\).'),
+ g(U,[1,3,11,31],[NN,'y=2x+1','y=3^x','y=x^2+x+1'],'Ni las diferencias (2, 8, 20), ni los cocientes, ni las segundas diferencias (6, 12) son constantes.')];
+const mez=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};let Q=[];
+function nuevo(){Q=mez(PQ).slice(0,6).map(q=>({...q,ord:mez([0,1,2,3]),st:''}));
+ tx($('qs'),Q.map((q,j)=>`<div class="q"><div>${j+1}. ${q.t}</div>${q.ord.map(o=>`<label><input type="radio" name="q${j}" value="${o}">${q.o[o]}</label>`).join('')}<div class="fila"><button data-r="${j}">Revisar</button><button data-s="${j}">Ver respuesta</button></div><div id="r${j}" aria-live="polite"></div></div>`).join(''));
+ document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const j=+b.dataset.r,c=document.querySelector(`input[name=q${j}]:checked`),q=Q[j];
+  if(!c)$('r'+j).textContent='Elige una alternativa.';else if(+c.value===q.a){if(!q.st)q.st='ok';tx($('r'+j),'<span class="ok">Correcto.</span> '+q.w)}else $('r'+j).innerHTML='<span class="no">No coincide.</span> Recorre de nuevo el diagrama.';punt()});
+ document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const j=+b.dataset.s,q=Q[j];if(!q.st)q.st='visto';tx($('r'+j),`<b>Respuesta: ${q.o[q.a]}.</b> ${q.w}`);punt()});punt()}
+function punt(){$('pt').textContent=`Correctas: ${Q.filter(q=>q.st==='ok').length} de ${Q.length}`}
+$('nq').onclick=nuevo;document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>abre(b.dataset.t));
+abre(location.hash==='#prueba'?'Q':'M');
+</script>
+</body>
+</html>
