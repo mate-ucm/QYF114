@@ -44,7 +44,6 @@ textarea{resize:vertical}.campo{margin-bottom:18px}.nota{font-size:.88em;margin:
 </style>
 <main><form id="f">
 <fieldset><legend>¿Qué necesitas?</legend><div class="ops" id="modos"></div></fieldset>
-<div class="campo"><label class="lb" for="tema">Tema</label><select id="tema"></select><p class="nota" id="rep"></p></div>
 <div id="ejs" hidden>
 <fieldset><legend>Tipo de ejercicio</legend><div class="fila" id="tipos"></div></fieldset>
 <fieldset><legend>Nivel</legend><div class="fila" id="niveles"></div></fieldset>
@@ -135,9 +134,9 @@ resuelve:'Explica cada paso con lenguaje sencillo y comprueba el resultado.',
 pista:'No me des la solución: solo la primera idea.',
 revisa:'Dime cuál es mi primer error y dame una pista, sin resolverlo.',
 ejercicios:'No me des las respuestas: espera las mías y corrígelas.'};
-const MODOS=[['explica','Explícame un concepto','¿Qué te gustaría entender? (opcional)','Ejemplo: ¿por qué no existe el logaritmo de un número negativo?'],
+const MODOS=[['explica','Explícame un concepto','¿Qué te gustaría entender?','Ejemplo: ¿por qué no existe el logaritmo de un número negativo?'],
 ['resuelve','Ayúdame con un ejercicio','Escribe el ejercicio','Ejemplo: Resuelve 3·2^x − 5 = 40'],
-['ejercicios','Prepárame ejercicios','¿Algo especial? (opcional)','Ejemplo: que uno sea sobre mezclas de soluciones'],
+['ejercicios','Prepárame ejercicios','¿Sobre qué tema?','Ejemplo: ecuaciones exponenciales, con uno sobre vida media'],
 ['revisa','Revisa mi desarrollo','Escribe el ejercicio y lo que hiciste, paso a paso','Ejemplo: Simplificar (x+5)/5. Yo cancelé los 5 y me dio x + 1']];
 const TIPOS=['Verdadero o falso','De desarrollo','Problemas aplicados','Corrige a la IA','Mezcla'],NIV=['Afianza','Conecta','Profundiza','De los tres'],AY=['Paso a paso completo','Solo una pista'];
 const QT=['verdadero o falso, con justificación','de desarrollo','problemas aplicados a química, farmacia o salud','«Corrige a la IA» (una solución con un solo error, para que yo lo encuentre)','mezcla de verdadero o falso con justificación, desarrollo y problemas aplicados'],QN=['Afianza (básico)','Conecta (intermedio)','Profundiza (desafiante)','variado, de básico a desafiante'];
@@ -161,10 +160,8 @@ Ahora es tu turno: elige qué necesitas y un tema.`;
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const radios=(id,n,a,sel)=>$(id).innerHTML=a.map((t,i)=>`<label><input type="radio" name="${n}" id="${n}${i}" value="${i}"${i===sel?' checked':''}>${esc(t)}</label>`).join('');
 radios('modos','modo',MODOS.map(m=>m[1]),0);radios('tipos','tipo',TIPOS,0);radios('niveles','niv',NIV,0);radios('ayudas','ay',AY,0);
-$('tema').innerHTML='<option value="">No sé qué tema es / varios temas</option>'+TEMAS.map((u,i)=>`<optgroup label="${esc(u[0])}">${u[1].map((t,j)=>`<option value="${i}-${j}">${esc(t[0])}</option>`).join('')}</optgroup>`).join('');
-$('tema').value='0-2';
 const val=n=>+document.querySelector(`input[name=${n}]:checked`).value;
-const tema=()=>{const v=$('tema').value;if(!v)return null;const[i,j]=v.split('-');return TEMAS[i][1][j]};
+const tema=()=>null;
 
 /* Texto con fórmulas -> HTML seguro */
 function md(t){
@@ -187,19 +184,17 @@ $('seg').innerHTML=SEG.map(s=>`<button type="button">${s}</button>`).join('');
 function ajusta(){
   const k=MODOS[val('modo')],t=tema();$('ejs').hidden=k[0]!=='ejercicios';$('ayuda').hidden=k[0]!=='resuelve';
   $('ltxt').textContent=k[2];$('txt').placeholder=k[3];$('txt').rows=/resuelve|revisa/.test(k[0])?5:3;
-  $('rep').innerHTML=t?`Repasa en: <a href="${SITIO+t[2]}" target="_blank" rel="noopener">apunte ${esc(t[1])}</a>`:'';
   $('comoes').hidden=estado!=='copia';
   $("nueva").hidden=estado==="copia";$("tit").textContent=estado==="copia"?"Cómo se ve una respuesta":"Conversación";
 }
 function arma(){
   const k=MODOS[val('modo')][0],t=tema(),x=$('txt').value.trim(),n=$('cant').value;
-  if(/resuelve|revisa/.test(k)&&!x)return{error:k==='revisa'?'Escribe el ejercicio y tu desarrollo.':'Escribe el ejercicio que quieres resolver.'};
-  if(k==='explica'&&!t&&!x)return{error:'Elige un tema o escribe qué quieres entender.'};
+  if(!x)return{error:{explica:'Escribe qué quieres entender.',resuelve:'Escribe el ejercicio que quieres resolver.',ejercicios:'Escribe el tema de los ejercicios.',revisa:'Escribe el ejercicio y tu desarrollo.'}[k]};
   const T=t?t[0]:'';let v;
   if(k==='explica')v=x?`Explícame${T?` (tema: ${T})`:''}: ${x}`:`Explícame este concepto: ${T}`;
   if(k==='resuelve')v=`${val('ay')?'Dame solo una pista para este ejercicio':'Resuélveme este ejercicio paso a paso'}:\n${x}`;
   if(k==='revisa')v=`Revisa mi desarrollo:\n${x}`;
-  if(k==='ejercicios')v=`Prepárame ${n} ${n==='1'?'ejercicio':'ejercicios'} sobre ${T||'los temas del curso'}. Tipo: ${QT[val('tipo')]}. Nivel: ${QN[val('niv')]}.${x?' '+x:''}`;
+  if(k==='ejercicios')v=`Prepárame ${n} ${n==='1'?'ejercicio':'ejercicios'} sobre ${x}. Tipo: ${QT[val('tipo')]}. Nivel: ${QN[val('niv')]}.`;
   return{v,como:COMO[k==='resuelve'&&val('ay')?'pista':k],ref:t?`TEMA ELEGIDO: ${t[0]} (sesión ${t[1]}). Referencia del curso: ${t[3]}`:`TEMAS DEL CURSO: ${TEMAS.flatMap(u=>u[1].map(z=>`${z[0]} (${z[1]})`)).join('; ')}`};
 }
 const aviso=t=>$('otra').textContent=t;
@@ -249,7 +244,7 @@ $('f').addEventListener('change',ajusta);
 let k=1;try{k=+localStorage.getItem('tutor-letra')||1}catch(e){}
 const letra=d=>{k=Math.min(1.6,Math.max(.9,k+d));document.documentElement.style.setProperty('--k',k);try{localStorage.setItem('tutor-letra',k)}catch(e){}};
 $('mas').addEventListener('click',()=>letra(.1));$('menos').addEventListener('click',()=>letra(-.1));letra(0);
-const IDS=['tema','cant','txt','rta'],RD=['modo','tipo','niv','ay'];
+const IDS=['cant','txt','rta'],RD=['modo','tipo','niv','ay'];
 const inicia=d=>{if(d?.H){H=d.H;REF=d.REF;IDS.forEach((i,j)=>$(i).value=d.c[j]);RD.forEach((n,j)=>$(n+d.r[j]).checked=true)}ajusta();dibuja()};
 const hot=window.claude?.hot;hot?.snapshot(()=>({H,REF,c:IDS.map(i=>$(i).value),r:RD.map(val)}));
 hot?.ready?hot.ready(inicia):inicia(hot?.data??{});
