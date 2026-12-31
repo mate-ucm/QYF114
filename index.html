@@ -45,6 +45,7 @@
     { "t": "Antes del taller evaluado y de la prueba", "d": "Para el taller, termina los refuerzos; para la prueba, resuelve la guía final. Lleva impreso y sin anotaciones el formulario oficial." }
   ],
   "asistente": "https://consultas-matematicas-qyf114.ccc123ddd.chatgpt.site/",
+  "asistente_qr": "General/QYF114_asistente_qr.png",
   "telegram": "https://t.me/+0xbIbz0W5EBkNGI5",
   "telegram_qr": "General/QYF114_telegram_qr.png",
   "profesores": [
@@ -877,9 +878,11 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline
 .ini ol{margin:0;padding-left:22px}.ini li{margin:0 0 7px;line-height:1.45}
 .ini a{color:#1a4f86;font-weight:600}
 .prof{margin:0 0 10px;line-height:1.45}.prof b{display:block}
-.qr{display:flex;align-items:center;gap:12px;margin-top:6px;color:var(--muted);font-size:.9rem}.qr img{border:1px solid var(--border);border-radius:8px}
-.ini .tip{margin:0;color:var(--muted);font-size:.9rem;line-height:1.45}
-@media (max-width:760px){.ini{grid-template-columns:1fr;gap:16px}.qr{display:none}}
+.ini h3.tg{margin-top:16px}.tgc{display:flex;align-items:center;gap:14px;line-height:1.45}.tgc img{flex:none;border:1px solid var(--border);border-radius:8px}.tgc span{display:block;color:var(--muted);font-size:.95rem}
+.ini .tip{margin:-6px 0 14px;color:var(--muted);font-size:.9rem;line-height:1.45}
+.asis{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0;padding:12px 14px;background:#e8eef4;border:1px solid #b9cadb;border-left:5px solid #1a3a5c;border-radius:8px;line-height:1.4}.asis-t{display:block;color:#1a3a5c;font-size:1.05rem;margin-bottom:3px}.asis span{display:block}.asis img{flex:none;border:1px solid #b9cadb;border-radius:6px;background:#fff}
+.asis a.asis-b{display:inline-block;margin-top:9px;padding:8px 16px;background:#1a3a5c;color:#fff;font-weight:700;text-decoration:none;border-radius:6px}.asis a.asis-b:hover{background:#0d1f30}
+@media (max-width:760px){.asis img{display:none}.ini{grid-template-columns:1fr;gap:16px}.tgc img,.tgc span{display:none}}
 </style>
 </head>
 <body>
@@ -1013,11 +1016,9 @@ function inicio(){
   if(!L.length&&!P.length) return;
   const enl=s=>esc(s).replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
   caja.innerHTML=`<details class="unit ci" open><summary><span class="u">👋</span><h2>Empieza aquí</h2><span class="car" style="margin-left:auto">▶</span></summary>
-    <div class="ini"><section><h3>Cómo usar este sitio</h3><ol>${L.map(x=>`<li><b>${esc(x.t)}.</b> ${enl(x.d)}</li>`).join('')}</ol></section>
+    <div class="ini"><section><h3>Cómo usar este sitio</h3><ol>${L.map(x=>`<li><b>${esc(x.t)}.</b> ${enl(x.d)}</li>`).join('')}</ol>${D.telegram?`<h3 class="tg">Grupo de Telegram del curso</h3><div class="tgc">${D.telegram_qr?`<img src="${esc(D.telegram_qr)}" width="112" height="112" alt="Código QR del grupo de Telegram del curso">`:''}<div><a href="${esc(D.telegram)}" target="_blank" rel="noopener">Unirse al grupo</a><span>También puedes escanear el código con tu celular.</span></div></div>`:''}</section>
     <section><h3>¿A quién preguntar?</h3>${P.map(p=>`<p class="prof">${p.seccion?`Sección ${esc(p.seccion)}`:''}<b>${esc(p.nombre)}</b>${p.correo?`<a href="mailto:${esc(p.correo)}?subject=${encodeURIComponent('QYF 114: consulta')}">${esc(p.correo)}</a>`:''}${p.consultas?`<br>Consultas: ${esc(p.consultas)}`:''}</p>`).join('')}
-    ${D.asistente?`<p class="prof"><b>Asistente de información del curso</b><a href="${esc(D.asistente)}" target="_blank" rel="noopener">Hacer una consulta</a><br>Fechas, evaluaciones, asistencia y documentos. No resuelve ejercicios.</p>`:''}
-    ${D.telegram?`<p class="prof"><b>Grupo de Telegram del curso</b><a href="${esc(D.telegram)}" target="_blank" rel="noopener">Unirse al grupo</a>${D.telegram_qr?`<span class="qr"><img src="${esc(D.telegram_qr)}" width="120" height="120" alt="Código QR del grupo de Telegram del curso">Escanéalo con tu celular</span>`:''}</p>`:''}
-    <p class="tip">Al escribir un correo, indica tu nombre, tu sección y el ejercicio.</p></section></div></details>`;
+    <p class="tip">Al escribir un correo, indica tu nombre, tu sección y el ejercicio.</p>${D.asistente?`<div class="asis"><div><b class="asis-t">💬 Asistente de información del curso</b><span>Fechas, evaluaciones, asistencia y documentos. No resuelve ejercicios.</span><a class="asis-b" href="${esc(D.asistente)}" target="_blank" rel="noopener">Hacer una consulta</a></div>${D.asistente_qr?`<img src="${esc(D.asistente_qr)}" width="112" height="112" alt="Código QR del asistente de información del curso">`:''}</div>`:''}</section></div></details>`;
 }
 
 function render(){
