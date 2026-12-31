@@ -46,6 +46,8 @@
   ],
   "asistente": "https://consultas-matematicas-qyf114.ccc123ddd.chatgpt.site/",
   "asistente_qr": "General/QYF114_asistente_qr.png",
+  "tutor": "General/QYF114_tutor_contenidos.html",
+  "tutor_qr": "General/QYF114_tutor_qr.png",
   "telegram": "https://t.me/+0xbIbz0W5EBkNGI5",
   "telegram_qr": "General/QYF114_telegram_qr.png",
   "profesores": [
@@ -1018,7 +1020,7 @@ function inicio(){
   caja.innerHTML=`<details class="unit ci" open><summary><span class="u">👋</span><h2>Empieza aquí</h2><span class="car" style="margin-left:auto">▶</span></summary>
     <div class="ini"><section><h3>Cómo usar este sitio</h3><ol>${L.map(x=>`<li><b>${esc(x.t)}.</b> ${enl(x.d)}</li>`).join('')}</ol>${D.telegram?`<h3 class="tg">Grupo de Telegram del curso</h3><div class="tgc">${D.telegram_qr?`<img src="${esc(D.telegram_qr)}" width="112" height="112" alt="Código QR del grupo de Telegram del curso">`:''}<div><a href="${esc(D.telegram)}" target="_blank" rel="noopener">Unirse al grupo</a><span>También puedes escanear el código con tu celular.</span></div></div>`:''}</section>
     <section><h3>¿A quién preguntar?</h3>${P.map(p=>`<p class="prof">${p.seccion?`Sección ${esc(p.seccion)}`:''}<b>${esc(p.nombre)}</b>${p.correo?`<a href="mailto:${esc(p.correo)}?subject=${encodeURIComponent('QYF 114: consulta')}">${esc(p.correo)}</a>`:''}${p.consultas?`<br>Consultas: ${esc(p.consultas)}`:''}</p>`).join('')}
-    <p class="tip">Al escribir un correo, indica tu nombre, tu sección y el ejercicio.</p>${D.asistente?`<div class="asis"><div><b class="asis-t">💬 Asistente de información del curso</b><span>Fechas, evaluaciones, asistencia y documentos. No resuelve ejercicios.</span><a class="asis-b" href="${esc(D.asistente)}" target="_blank" rel="noopener">Hacer una consulta</a></div>${D.asistente_qr?`<img src="${esc(D.asistente_qr)}" width="112" height="112" alt="Código QR del asistente de información del curso">`:''}</div>`:''}</section></div></details>`;
+    <p class="tip">Al escribir un correo, indica tu nombre, tu sección y el ejercicio.</p>${D.asistente?`<div class="asis"><div><b class="asis-t">💬 Asistente de información del curso</b><span>Fechas, evaluaciones, asistencia y documentos. No resuelve ejercicios.</span><a class="asis-b" href="${esc(D.asistente)}" target="_blank" rel="noopener">Hacer una consulta</a></div>${D.asistente_qr?`<img src="${esc(D.asistente_qr)}" width="112" height="112" alt="Código QR del asistente de información del curso">`:''}</div>`:''}${D.tutor?`<div class="asis" style="margin-top:12px;border-left-color:#c8a84b"><div><b class="asis-t">🧮 Tutor de contenidos</b><span>Explica conceptos, ayuda con ejercicios, prepara práctica y revisa tu desarrollo. Usa IA: puede equivocarse.</span><a class="asis-b" href="${esc(D.tutor)}" target="_blank" rel="noopener">Preguntar al tutor</a></div>${D.tutor_qr?`<img src="${esc(D.tutor_qr)}" width="112" height="112" alt="Código QR del tutor de contenidos">`:''}</div>`:''}</section></div></details>`;
 }
 
 function render(){
